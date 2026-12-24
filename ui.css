@@ -175,7 +175,7 @@ canvas#game-canvas {
     position: absolute;
     z-index: 8;
     right: 0;
-    bottom: 0;
+    bottom: calc(var(--say) * 5); /* clear of the picture's edge */
     padding: calc(var(--say) * 5);
     color: var(--tan);
     font-weight: 700;

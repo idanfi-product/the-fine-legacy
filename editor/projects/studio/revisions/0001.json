@@ -2,7 +2,7 @@
   "metadata": {
     "format": { "version": "1" },
     "scene": { "id": "studio", "name": "Ma'ayan Baruch - Sculpture Studio" },
-    "revision": { "number": 1, "written": "2026-12-24T22:20:03.657Z", "by": "author" }
+    "revision": { "number": 1, "written": "2026-12-24T23:10:40.062Z", "by": "author" }
   },
   "packs": { "manifests": ["packs/fine/pack.json", "packs/studio/pack.json"] },
   "layers": {
@@ -35,22 +35,22 @@
       "collision": { "shape": { "box": [2.25, 20] }, "group": "obstacle" }
     },
     "giant_mask_plinth": {
-      "name": "Giant Stone Mask & Figures",
-      "location": [4.8, 15.05],
-      "sprite": { "resource": "fine:blocker", "scale": [7.8, 3.9] },
-      "collision": { "shape": { "box": [7.8, 3.9] }, "group": "obstacle" }
+      "name": "Giant Stone Mask, Tall Head & Grey Torso",
+      "location": [4.2, 13.475],
+      "sprite": { "resource": "fine:blocker", "scale": [6.6, 1.95] },
+      "collision": { "shape": { "box": [6.6, 1.95] }, "group": "obstacle" }
     },
     "tool_pots": {
-      "name": "Tool Pots",
-      "location": [3.375, 17.2],
-      "sprite": { "resource": "fine:blocker", "scale": [4.95, 1.4] },
-      "collision": { "shape": { "box": [4.95, 1.4] }, "group": "obstacle" }
+      "name": "Tool Pots & Low Stone",
+      "location": [3.5, 17.2],
+      "sprite": { "resource": "fine:blocker", "scale": [5.2, 1.4] },
+      "collision": { "shape": { "box": [5.2, 1.4] }, "group": "obstacle" }
     },
     "elephant_pedestal": {
       "name": "Elephant Pedestal",
-      "location": [10.05, 14],
-      "sprite": { "resource": "fine:blocker", "scale": [5.1, 1.8] },
-      "collision": { "shape": { "box": [5.1, 1.8] }, "group": "obstacle" }
+      "location": [9.9, 14.275],
+      "sprite": { "resource": "fine:blocker", "scale": [5.4, 2.35] },
+      "collision": { "shape": { "box": [5.4, 2.35] }, "group": "obstacle" }
     },
     "mid_sculptures": {
       "name": "Boulder Sculptures",
@@ -81,13 +81,19 @@
       "location": [20.9, 14.9],
       "sprite": { "resource": "fine:figure", "scale": [0.8362, 0.8362] },
       "collision": { "shape": { "box": [2.4, 0.6] }, "group": "obstacle" }
+    },
+    "ox_rider": {
+      "name": "Figure Riding the Ox",
+      "location": [3.05, 15.875],
+      "sprite": { "resource": "fine:blocker", "scale": [4.3, 1.25] },
+      "collision": { "shape": { "box": [4.3, 1.25] }, "group": "obstacle" }
     }
   },
   "player": {
     "fine:player": {
       "location": [27, 15.2],
       "name": "David's grandchild",
-      "sprite": { "resource": "fine:hero", "scale": [1.17, 1.17] },
+      "sprite": { "resource": "fine:hero", "scale": [1.85, 1.85] },
       "collision": { "shape": { "box": [1.3, 0.6] }, "group": "player" },
       "movement": { "speed": 7.25, "blockedBy": ["obstacle"] }
     }

@@ -186,6 +186,17 @@ class Room {
         throw new Error(`there is nowhere to stand in "${this.id}"`);
     }
 
+    // For a scene the player does not control: stand anywhere, even outside the picture,
+    // and walk through what is normally in the way.
+    offstage(x, y) {
+        this.at = { x, y };
+        if (this.ready) this.player.setLocation(x / TILE, y / TILE);
+        return this.at;
+    }
+    setSolid(solid) {
+        if (this.ready) this.player.getComponent('movement').setBlockedBy(solid ? ['obstacle'] : []);
+    }
+
     position() {
         if (!this.ready) return this.at;
         const [x, y] = this.player.getLocation();

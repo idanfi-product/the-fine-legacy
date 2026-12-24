@@ -116,45 +116,45 @@
       }
     },
     "giant_mask_plinth": {
-      "name": "Giant Stone Mask & Figures",
+      "name": "Giant Stone Mask, Tall Head & Grey Torso",
       "location": [
-        4.8,
-        15.05
+        4.2,
+        13.475
       ],
       "sprite": {
         "resource": "fine:blocker",
         "scale": [
-          7.8,
-          3.9
+          6.6,
+          1.95
         ]
       },
       "collision": {
         "shape": {
           "box": [
-            7.8,
-            3.9
+            6.6,
+            1.95
           ]
         },
         "group": "obstacle"
       }
     },
     "tool_pots": {
-      "name": "Tool Pots",
+      "name": "Tool Pots & Low Stone",
       "location": [
-        3.375,
+        3.5,
         17.2
       ],
       "sprite": {
         "resource": "fine:blocker",
         "scale": [
-          4.95,
+          5.2,
           1.4
         ]
       },
       "collision": {
         "shape": {
           "box": [
-            4.95,
+            5.2,
             1.4
           ]
         },
@@ -164,21 +164,21 @@
     "elephant_pedestal": {
       "name": "Elephant Pedestal",
       "location": [
-        10.05,
-        14
+        9.9,
+        14.275
       ],
       "sprite": {
         "resource": "fine:blocker",
         "scale": [
-          5.1,
-          1.8
+          5.4,
+          2.35
         ]
       },
       "collision": {
         "shape": {
           "box": [
-            5.1,
-            1.8
+            5.4,
+            2.35
           ]
         },
         "group": "obstacle"
@@ -294,6 +294,29 @@
           "box": [
             2.4,
             0.6
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "ox_rider": {
+      "name": "Figure Riding the Ox",
+      "location": [
+        3.05,
+        15.875
+      ],
+      "sprite": {
+        "resource": "fine:blocker",
+        "scale": [
+          4.3,
+          1.25
+        ]
+      },
+      "collision": {
+        "shape": {
+          "box": [
+            4.3,
+            1.25
           ]
         },
         "group": "obstacle"
