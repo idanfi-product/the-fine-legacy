@@ -685,7 +685,7 @@
                     name: 'Gantry Crane Hoist',
                     // It works over at the crate once it has rolled there
                     get x() { return flags.slabLifted ? 352 : 146; }, set x(v) {}, y: 0, w: 94, get h() { return flags.slabLifted ? 165 : 175; }, set h(v) {},
-                    walkTo: { x: 276, y: 284 }, lean: true,
+                    walkTo: { x: 272, y: 284 }, hand: { x: 314, y: 219 }, also: { x: 303, y: 126, w: 24, h: 108 }, lean: true,
                     defaultVerb: 'Use',
                     verbs: {
                         'Look at': () => !flags.hoistUnlocked
@@ -764,7 +764,7 @@
                     id: 'giantMask',
                     name: 'Giant Stone Mask',
                     x: 6, y: 112, w: 92, h: 98,
-                    walkTo: { x: 136, y: 350 }, lean: true,
+                    walkTo: { x: 136, y: 350 }, lift: [-24, -32], lean: true,
                     defaultVerb: 'Look at',
                     verbs: {
                         'Look at': () => flags.keyTaken
@@ -911,7 +911,7 @@
                 },
                 {
                     id: 'deskLampJhb', name: 'Desk Lamp',
-                    x: 58, y: 120, w: 40, h: 64, walkTo: { x: 104, y: 284 }, defaultVerb: 'Use',
+                    x: 58, y: 120, w: 40, h: 64, walkTo: { x: 138, y: 284 }, lean: true, defaultVerb: 'Use',
                     verbs: {
                         'Look at': () => flags.lampOn ? 'The bulb is old, bright and very hot.' : 'A brass desk lamp with an orange shade. It is off.',
                         'Use': () => toggleLamp(), 'Push': () => toggleLamp(), 'Pull': () => toggleLamp()
@@ -924,7 +924,7 @@
                 },
                 {
                     id: 'deskJhb', name: 'Writing Desk',
-                    x: 52, y: 166, w: 152, h: 102, walkTo: { x: 126, y: 284 }, defaultVerb: 'Open',
+                    x: 52, y: 166, w: 152, h: 102, walkTo: { x: 176, y: 284 }, defaultVerb: 'Open',
                     verbs: {
                         'Look at': () => flags.blankPageFound ? 'An old writing desk. A few envelopes and a red tin are all that is left in the drawer.' : 'An old writing desk. The middle drawer is open a crack.',
                         'Open': () => openDesk(), 'Pull': () => openDesk(), 'Use': () => openDesk(),
@@ -1579,7 +1579,7 @@
                 },
                 {
                     id: 'sNote', name: 'Note on the Door', gone: () => flags.doorOpened,
-                    x: 92, y: 226, w: 14, h: 22, walkTo: { x: 118, y: 297 }, defaultVerb: 'Look at',
+                    x: 92, y: 226, w: 14, h: 22, walkTo: { x: 122, y: 297 }, defaultVerb: 'Look at',
                     verbs: { 'Look at': () => readDoorNote(), 'Pick up': () => readDoorNote(), 'Open': () => readDoorNote() }
                 },
                 {
@@ -1755,7 +1755,7 @@
             hotspots: [
                 {
                     id: 'nTimetable', name: 'School Shuttle Timetable', gone: () => flags.timetableTaken,
-                    x: 46, y: 120, w: 28, h: 44, walkTo: { x: 146, y: 349 }, lean: true, defaultVerb: 'Look at',
+                    x: 184, y: 137, w: 28, h: 32, walkTo: { x: 252, y: 290 }, lean: true, defaultVerb: 'Look at',
                     verbs: { 'Look at': () => takeTimetable(), 'Pick up': () => takeTimetable(), 'Pull': () => takeTimetable() }
                 },
                 {
@@ -2162,7 +2162,7 @@
             hotspots: [
                 {
                     id: 'tCarton', name: 'Big Carton',
-                    x: 166, y: 250, w: 66, h: 42, walkTo: { x: 262, y: 318 }, defaultVerb: 'Open',
+                    x: 166, y: 250, w: 66, h: 42, walkTo: { x: 262, y: 318 }, act: 'pick', defaultVerb: 'Open',
                     verbs: {
                         'Look at': () => flags.schoolBoxFound ? 'The box with the bus is open. The other boxes can keep their secrets.' : 'A big carton on the bottom shelf. Inside are four small boxes. No labels, only little drawings: a leaf, a bus, a bell and a snowman.',
                         'Open': () => openBoxes(), 'Use': () => openBoxes(), 'Pull': () => openBoxes(), 'Pick up': () => openBoxes(), 'Push': 'It is holding up the shelf, or the shelf is holding up the box. Best not to ask.'
@@ -4847,7 +4847,7 @@
             waypoints: [],
             pendingAction: null,
             stepTimer: 0,
-            actionTimer: 0   // > 0 shows the bent "reach" pose
+            actionTimer: 0   // > 0 while he does something with his hands (see HERO_ACTIONS)
         },
 
         keysDown: {},
@@ -5187,7 +5187,7 @@
                 p.pendingAction = null;
                 faceHotspot(act.spot);
                 if (handsOn) {
-                    startAction(heroActionFor(act.verb, act.spot, act.item));
+                    startAction(heroActionFor(act.verb, act.spot, act.item), act.spot.lift);
                 }
                 if (act.item) {
                     useItemOnHotspot(act.item, act.spot, act.verb);
@@ -5202,10 +5202,11 @@
 
     // HOW FAR HE CAN REACH. Look at and Talk to work from anywhere; everything else needs a hand
     // on the thing. A spot marked `lean` is behind furniture and he stretches over it; `far` is
-    // for ways out and remarks where he touches nothing.
+    // for ways out and remarks where he touches nothing. `hand` is the one place he touches it.
     const HANDS_ON = ['Pick up', 'Use', 'Open', 'Push', 'Pull', 'Give', 'Close'];
     function outOfReach(spot, x, y) {
         const k = playerScale(y);
+        if (spot.hand) spot = { x: spot.hand.x - 6, y: spot.hand.y - 10, w: 12, h: 20, lean: spot.lean };
         return Math.max(0,
             Math.max(0, spot.x - x, x - spot.x - spot.w) - (spot.lean ? 47 : 25) * k,
             (y - 135 * k) - (spot.y + spot.h), // above his raised hand
@@ -5225,7 +5226,7 @@
     }
 
     function faceHotspot(spot) {
-        const cx = spot.x + spot.w / 2;
+        const cx = spot.hand ? spot.hand.x : spot.x + spot.w / 2;
         if (Math.abs(cx - engine.player.x) > 4) engine.player.facing = Math.sign(cx - engine.player.x);
     }
 
@@ -5293,6 +5294,7 @@
         const lx = x - 24 * k, ly = top + (26 + 44) * k;
         px(lx - 3 * k, ly - 3 * k, 6 * k, 6 * k, '#111');
         px(lx - 2 * k, ly - 2 * k, 4 * k, 4 * k, flags.hoistUnlocked ? '#22c55e' : Math.floor(time * 2) % 2 ? '#7f1d1d' : '#ef4444');
+        drawHoistControl(time);
         // The low beam in front of the window hides the chains behind it
         const bg = world.yard.background;
         if (bg && p.along < 0.95) {
@@ -5300,6 +5302,21 @@
             ctx.save(); ctx.beginPath(); ctx.moveTo(152, 95); ctx.lineTo(318, 114); ctx.lineTo(330, 116); ctx.lineTo(330, 131); ctx.lineTo(152, 114.5); ctx.closePath(); ctx.clip();
             ctx.drawImage(bg, 150 * q, 90 * q, 185 * q, 45 * q, 150, 90, 185, 45); ctx.restore();
         }
+    }
+
+    // The box he works the hoist with: it hangs from the low beam, and stays there when the hoist rolls away.
+    function drawHoistControl(time) {
+        const busy = hoistPose().moving, sway = Math.sin(time * 0.9) * 0.4, x = 314 + sway;
+        ctx.strokeStyle = '#15110f'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(313, 124); ctx.quadraticCurveTo(311, 165, x, 205); ctx.stroke();
+        px(x - 2.5, 202, 5, 5, '#26201c');
+        px(x - 7, 206, 14, 27, '#17120d'); px(x - 6, 207, 12, 25, '#d9a514'); px(x - 6, 207, 3, 25, '#f2c838'); px(x + 4, 207, 2, 25, '#a87a0c');
+        const lit = flags.hoistUnlocked ? '#22c55e' : Math.floor(time * 2) % 2 ? '#7f1d1d' : '#ef4444';
+        px(x - 2.5, 209, 5, 4, '#17120d'); px(x - 1.5, 210, 3, 2, lit); glow(x, 211, 7, flags.hoistUnlocked ? '34, 197, 94' : '239, 68, 68', 0.35);
+        blob(x, 217.5, 2.8, 2.8, '#17120d'); blob(x, 217.5, 1.9, 1.9, busy ? '#f5f5f4' : '#3f3f46');
+        blob(x, 223.5, 2.8, 2.8, '#17120d'); blob(x, 223.5, 1.9, 1.9, '#3f3f46');
+        px(x - 1.5, 228, 3, 3, '#17120d');
+        if (flags.hoistUnlocked) { px(x - 0.6, 228.5, 1.2, 7, '#8a8f98'); blob(x, 237, 2.3, 2.3, '#8a8f98'); blob(x, 237, 1, 1, '#17120d'); }
     }
 
     // The crate itself is engine art; this paints its puzzle state on top.
@@ -5388,8 +5405,8 @@
         ctx.restore();
     }
 
-    // HERO ACTIONS, facing right. An action that isn't listed here shows the bent "reach" pose.
-    // `foot` is where he stands inside a frame; the sheet has the same scale as hero-sheet-2.
+    // HERO ACTIONS, facing right. `foot` is where he stands inside a frame; the sheet has the
+    // same scale as hero-sheet-2. Until it has loaded he simply stands there.
     const HERO_ACTIONS = {
         file: 'hero-actions', fw: 340, fh: 350, foot: [170, 339.5],
         rows: {
@@ -5397,20 +5414,24 @@
             pick: { row: 1, fps: 8, seq: [0, 1, 2, 2, 2, 3] },
             push: { row: 2, fps: 6, seq: [0, 1, 2, 3, 2, 3] },
             give: { row: 3, fps: 7, seq: [0, 1, 2, 3, 3, 3, 3, 2] },
+            reach: { row: 3, fps: 8, seq: [0, 1, 2, 3, 3, 3, 2, 0] },
             read: { row: 4, fps: 1.5, seq: [0, 1, 2, 1, 3] }
         }
     };
+    // By where the thing is on his body: above his held-out hand, at chest height, or near the floor.
     function heroActionFor(verb, spot, item) {
-        const y = spot.y + spot.h / 2, tall = 112 * playerScale();
+        const k = playerScale(), palm = engine.player.y - 75 * k;
+        const top = spot.hand ? spot.hand.y - 4 : spot.y, bottom = spot.hand ? spot.hand.y + 4 : spot.y + spot.h;
+        if (spot.act) return spot.act;
         if (verb === 'Give') return 'give';
-        if (y < engine.player.y - tall * 0.85 && spot.h < 120) return 'up';
-        if (!item && (verb === 'Push' || verb === 'Pull')) return 'push';
-        if (verb === 'Pick up' && y > engine.player.y - tall * 0.25) return 'pick'; // on the floor, not on a table
-        return 'use';
+        if (verb === 'Push' && !item && !spot.hand) return 'push';
+        if (bottom < palm - 8 * k) return 'up';
+        if (top > palm && (top + bottom) / 2 > engine.player.y - 28 * k) return 'pick';
+        return 'reach';
     }
-    function startAction(name) {
+    function startAction(name, lift) {
         const a = art(HERO_ACTIONS.file) && HERO_ACTIONS.rows[name];
-        engine.player.action = a ? { ...a, t: a.seq.length / a.fps } : null;
+        engine.player.action = a ? { ...a, lift, t: a.seq.length / a.fps } : null;
         engine.player.actionTimer = a ? engine.player.action.t : 0.7;
     }
     // Draws him in place of the engine's sprite; false means the engine should draw him.
@@ -5421,7 +5442,9 @@
         const { fw, fh, foot } = HERO_ACTIONS, k = r.w / 165;
         const i = a.seq[Math.max(0, Math.min(a.seq.length - 1, Math.floor((a.t - p.actionTimer) * a.fps)))];
         ctx.save();
-        ctx.translate(r.x + r.w / 2, r.y + r.h * 0.965);
+        // `lift`: he steps up on something for it, and down again
+        const at = a.t - p.actionTimer, up = a.lift ? smooth(Math.min(1, at / 0.25, p.actionTimer / 0.25)) : 0;
+        ctx.translate(r.x + r.w / 2 + (a.lift ? a.lift[0] * up : 0), r.y + r.h * 0.965 + (a.lift ? a.lift[1] * up : 0));
         ctx.scale(p.facing === -1 ? -1 : 1, 1);
         ctx.drawImage(img, i * fw, a.row * fh, fw, fh, -foot[0] * k, -foot[1] * k, fw * k, fh * k);
         ctx.restore();
@@ -5565,9 +5588,19 @@
             glow(570, 205, 60, '255, 200, 110', 0.16 + 0.03 * Math.sin(time * 2));
         },
         noamroom(time) {
-            if (flags.timetableTaken) for (const y of [121, 141]) cloneArt(46, y, 25, 20, 46, 101);
+            // The timetable hangs on a nail over the bed
+            px(197, 140, 2, 2, '#d6d3d1');
+            if (!flags.timetableTaken) {
+                px(187, 142, 23, 26, 'rgba(0, 0, 0, 0.35)'); px(186, 141, 23, 26, '#e8dcb8'); px(186, 141, 23, 5, '#b45309'); px(197, 141, 2, 2, '#57493a');
+                for (let i = 0; i < 6; i++) { px(188, 148 + i * 3, 6, 1.2, '#57493a'); px(196, 148 + i * 3, 11, 1.2, i === 3 ? '#b91c1c' : '#8a7a5c'); }
+            }
             if (flags.scriptTaken) { ctx.fillStyle = '#4a2716'; ctx.beginPath(); ctx.moveTo(62, 272); ctx.lineTo(114, 276); ctx.lineTo(92, 306); ctx.lineTo(34, 300); ctx.fill(); }
-            if (flags.cassetteTaken) px(590, 217, 13, 6, '#0b0a0c');
+            // The tape in the player, and the empty player with its lid up
+            ctx.save(); ctx.translate(597, 226); ctx.rotate(0.3);
+            px(-11, -7, 22, 14, '#1c1a20'); px(-11, -7, 22, 1.2, '#5b5866');
+            if (flags.cassetteTaken) { px(-8, -4, 16, 9, '#050506'); px(-9, -13, 18, 6, 'rgba(148, 163, 184, 0.75)'); px(-9, -13, 18, 1, '#cbd5e1'); }
+            else { px(-8, -4.5, 16, 10, '#efe4c4'); px(-8, -4.5, 16, 2.5, '#c2410c'); px(-6, -0.5, 12, 4, '#3f3a34'); blob(-3.2, 1.5, 1.5, 1.5, '#efe4c4'); blob(3.2, 1.5, 1.5, 1.5, '#efe4c4'); }
+            ctx.restore();
             glow(536, 136, 90, '255, 190, 100', 0.10 + 0.02 * Math.sin(time * 1.7));
             glow(94, 200, 70, '150, 235, 255', 0.13 + 0.05 * Math.sin(time * 11) * Math.sin(time * 3.1));
             if (time % 1 < 0.5) px(82, 186, 5, 2, '#0e7490');
@@ -6100,8 +6133,7 @@
         world[room.id].render(ctx, {
             scale: hidden ? 0.001 : scale,
             facing: engine.player.facing,
-            pose: engine.player.actionTimer > 0 ? 'reach'
-                : engine.dialogueTimer > 0 && !engine.dialogueSpeaker ? 'talk'
+            pose: engine.dialogueTimer > 0 && !engine.dialogueSpeaker ? 'talk'
                 : time % 4.2 < 0.13 ? 'blink' : null,
             looks: {
                 basalt_figure: flags.ironstonePlaced ? 'fine:figure-whole' : 'fine:figure',
@@ -6285,7 +6317,8 @@
     });
 
     function findHotspotAt(pt) {
-        return getCurrentRoom().hotspots.find(s => !(s.gone && s.gone()) && pt.x >= s.x && pt.x <= s.x + s.w && pt.y >= s.y && pt.y <= s.y + s.h) || null;
+        const on = (r) => r && pt.x >= r.x && pt.x <= r.x + r.w && pt.y >= r.y && pt.y <= r.y + r.h;
+        return getCurrentRoom().hotspots.find(s => !(s.gone && s.gone()) && (on(s) || on(s.also))) || null; // `also`: a second part of the same thing
     }
 
     canvas.addEventListener('mousemove', (e) => {
@@ -7944,7 +7977,7 @@
         if (next.walk) p.waypoints = next.walk.map(([x, y]) => ({ x, y }));
         if (next.say) say(next.say);
         if (next.light) {
-            p.actionTimer = 0.7;
+            startAction('up');
             it.lightAt = it.time;
             playClick();
         }
@@ -8206,7 +8239,7 @@
             renderInventory, loadRoom, leaveIntro, finishIntro, openCurtain, skipLine, setVoice, applyVolume, utter, stopVoice
         });
         try {
-            const { loadWorld } = await import('./world.js?v=1224');
+            const { loadWorld } = await import('./world.js?v=1226');
             world = await loadWorld(Object.keys(ROOMS), engine.currentRoomId, (id) => {
                 if (id === engine.currentRoomId) Object.assign(engine.player, world[id].position());
             });
@@ -8216,6 +8249,8 @@
             return;
         }
         for (const id of Object.keys(ROOMS)) Object.assign(ROOMS[id], world[id].geometry);
+        // Everything that moves, fetched quietly now so that nothing pops in at its first use
+        for (const name of new Set([HERO_ACTIONS.file, 'hero-sheet-2', 'yard-slab', 'hoist-motor', 'hoist-hook', 'hoist-chain-1', 'hoist-chain-2', CRATE_LID.file, 'kilkenny-2-photo-frames', 'study-carton-open', 'study-carton-gone', 'study-fish', 'scarsdale-mailbox', 'scarsdale-mailbox-open', 'dolphin', 'stone-star', ...RESULT_ART.map(a => a.file)])) art(name);
         const { x, y, facing } = getCurrentRoom().spawn;
         Object.assign(engine.player, world[engine.currentRoomId].place(x, y), { facing });
         preloadDefaultAssets();
