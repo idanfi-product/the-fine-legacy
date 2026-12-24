@@ -23,21 +23,24 @@
     // help with: done(flags, bag). Each has a nudge, a clearer hint, and the answer.
     // =====================================================================
     const HINTS = [
-        // Act I
-        { done: f => f.keyTaken, say: ["Somebody in Grandpa's studio is hiding something in plain sight.", 'Look the giant stone mask in the eye. The left one.', 'Pick up the Giant Stone Mask. You get an iron key.'] },
-        { done: f => f.hoistUnlocked, say: ['An iron key has to open something made of iron.', 'Out in the courtyard, the crane has a control box with a small keyhole.', 'In the courtyard, use the Iron Key on the Gantry Crane Hoist.'] },
-        { done: f => f.slabLifted, say: ['The crate in the courtyard has something heavy on top.', 'The crane is humming now, but nobody has told it what to lift.', 'Choose Use, then the Gantry Crane Hoist, then the Heavy Slab on the crate.'] },
-        { done: f => f.crateOpened, say: ['The slab is off. What was it sitting on?', 'The 1948 crate has waited long enough.', 'Open the 1948 Shipping Crate.'] },
-        { done: f => f.ironstonePlaced, say: ['One of the figures in the studio is holding up nothing at all.', "The ironstone from the crate would fit in somebody's hands.", 'In the studio, use the Rough Ironstone on the Carved Basalt Figure.'] },
-        { done: f => f.journalRead, say: ['You have a key to a flat, but where is the flat?', 'The crate held a family journal too.', 'Open the Family Journal in your bag.'] },
-        { done: f => f.kilkennyVisited, say: ['The journal names a place far to the south.', 'There is an old map in your bag, and it has a new mark on it.', 'Open the Old Map and choose Johannesburg. Then use the Flat Key on the Entrance.'] },
-        { done: f => f.hazelNoteFound, say: ['Something in the flat does not hang quite right.', 'Pictures on a wall can have things behind them.', 'Pull the Photograph.'] },
-        { done: f => f.blankPageFound, say: ["Hazel's note says where Arthur left his letter.", 'The drawer of the writing desk is open a crack.', 'Open the Writing Desk.'] },
-        { done: f => f.liliesleafOpen, say: ["A blank page isn't always blank. Hazel says to keep it warm.", 'The desk lamp gets hot when it is on.', 'Use the Desk Lamp to switch it on. Then use the Blank Page on the Desk Lamp.'] },
-        { done: f => f.liliesleafVisited, say: ["Arthur's letter tells you where to go next.", 'The farm is on your map now.', 'Open the Old Map and choose Liliesleaf.'] },
-        { done: f => f.shedOpened, say: ["The shed wants four numbers. Arthur's letter is about a year.", 'Which year did David and Arthur leave together? It is on the crate at home.', 'Open the Shed Door. Turn the wheels to 1, 9, 4, 8, then choose Pull.'] },
-        { done: f => f.planFound, say: ['Hazel wrote: "Always under the thing you\'re standing on."', 'The middle veranda step sounds hollow, and you have a trowel.', 'Use the Trowel on the Veranda Steps.'] },
-        { done: f => f.act1Complete, say: ['You found a plan. Have you read it?', 'It is in your bag.', 'Open the Escape Plan, then continue to London.'] },
+        // Act I: several threads at once. `needs` says when a step can be done, `near` what belongs to it,
+        // so the player gets help with whatever they had their hands on last.
+        { done: f => f.keyTaken, near: ['giantMask', 'birthdayCard'], room: 'studio', say: ['The birthday card quotes something Grandpa always told the family.', 'He said to look everybody in the eye. Somebody in the studio has very big ones.', 'In the studio, pick up the Giant Stone Mask. You get an iron key.'] },
+        { done: f => f.hoistUnlocked, needs: f => f.keyTaken, near: ['gantryCrane', 'hoistKey', 'heavySlab', 'crate1948Spot'], room: 'yard', say: ['An iron key has to open something made of iron.', 'Out in the courtyard, the crane has a control box with a small keyhole.', 'In the courtyard, use the Iron Key on the Gantry Crane Hoist.'] },
+        { done: f => f.slabLifted, needs: f => f.hoistUnlocked, near: ['gantryCrane', 'heavySlab', 'crate1948Spot'], room: 'yard', say: ['The crate in the courtyard has something heavy on top.', 'The crane is humming now, but nobody has told it what to lift.', 'Choose Use, then the Gantry Crane Hoist, then the Heavy Slab on the crate.'] },
+        { done: f => f.crateOpened, needs: f => f.slabLifted, near: ['gantryCrane', 'heavySlab', 'crate1948Spot'], room: 'yard', say: ['The slab is off. What was it sitting on?', 'The 1948 crate has waited long enough.', 'Open the 1948 Shipping Crate.'] },
+        { done: f => f.ironstonePlaced, needs: f => f.crateOpened, near: ['basaltFigure', 'ironstone', 'crate1948Spot', 'kDoor'], room: 'studio', say: ['The note on the ironstone says it has been put down long enough.', 'One of the figures in the studio is holding up nothing at all.', 'In the studio, use the Rough Ironstone on the Carved Basalt Figure. You get a key.'] },
+        { done: (f, bag) => f.sackSearched || f.journalRead || bag.includes('journal'), near: ['toolSacks'], room: 'studio', say: ['Not everything in the studio is made of stone.', 'One of the sacks on the studio wall hangs heavier than the others.', 'In the studio, open the Hanging Sacks. You get a journal and an old map.'] },
+        { done: f => f.journalRead, needs: (f, bag) => bag.includes('journal'), near: ['journal', 'oldMap', 'toolSacks'], room: 'studio', say: ['You are carrying a book you have not read.', 'The family journal says where Grandpa left his things.', 'Open the Family Journal in your bag.'] },
+        { done: f => f.kilkennystreetVisited || f.kilkennyVisited, needs: f => f.journalRead, near: ['journal', 'oldMap'], room: 'studio', say: ['The journal names a place far to the south.', 'There is an old map in your bag, and it has a mark on it.', 'Open the Old Map and choose Johannesburg.'] },
+        { done: f => f.kilkennyVisited, needs: f => f.journalRead && f.ironstonePlaced, near: ['kDoor', 'flatKey', 'basaltFigure'], room: 'kilkennystreet', say: ['You have a door key now. Which door was locked?', "The journal calls it Hazel's key, and Hazel lived at Kilkenny Court.", 'In Johannesburg, use the Flat Key on the Entrance.'] },
+        { done: f => f.hazelNoteFound, needs: f => f.kilkennyVisited, near: ['familyPhoto'], room: 'kilkenny', say: ['Something in the flat does not hang quite right.', 'Pictures on a wall can have things behind them.', 'Pull the Photograph.'] },
+        { done: f => f.blankPageFound, needs: f => f.kilkennyVisited, near: ['deskJhb', 'hazelNote'], room: 'kilkenny', say: ['Where would you keep a letter?', 'The drawer of the writing desk is open a crack.', 'Open the Writing Desk.'] },
+        { done: f => f.liliesleafOpen, needs: f => f.blankPageFound, near: ['blankPage', 'deskJhb', 'deskLampJhb', 'jhbBooks', 'hazelNote', 'lemon'], room: 'kilkenny', say: ["A blank page isn't always blank. Look at what Arthur liked to read.", 'Some inks only show when they get hot. Hazel nearly lost the curtains that way.', 'Use the Desk Lamp to switch it on. Then use the Blank Page on the Desk Lamp.'] },
+        { done: f => f.liliesleafVisited, needs: f => f.liliesleafOpen, near: ['arthurLetter', 'taxi', 'cabDriver', 'oldMap'], room: 'kilkennystreet', say: ["Arthur's letter tells you where to go next.", 'It is not on the map, and it is too far to walk. Somebody down in the street knows the roads.', "Read Arthur's Letter. Then open the Taxi outside Kilkenny Court and say: Liliesleaf."] },
+        { done: f => f.shedOpened, needs: f => f.liliesleafVisited, near: ['shedDoor', 'arthurLetter'], room: 'liliesleaf', say: ["The shed wants four numbers. Arthur's letter is about a year.", 'Which year did David and Arthur sail? It is painted on the crate at home.', 'Open the Shed Door. Turn the wheels to 1, 9, 4, 8, then choose Pull.'] },
+        { done: f => f.planFound, needs: f => f.shedOpened, near: ['verandaSteps', 'trowel', 'hazelNote'], room: 'liliesleaf', say: ['Hazel wrote about looking for her earrings, and where she was standing.', 'Somebody has mended the middle veranda step, and you have a trowel.', 'Use the Trowel on the Veranda Steps.'] },
+        { done: f => f.act1Complete, needs: f => f.planFound, near: ['escapePlan'], room: 'liliesleaf', say: ['You found a plan. Have you read it?', 'It is in your bag.', 'Open the Escape Plan, then continue to London.'] },
         // Act II
         { done: f => f.undergroundVisited, say: ['The plan leads to London.', 'London is on your map.', 'Open the Old Map and choose London.'] },
         { done: f => f.homeVisited, say: ["Grandpa's plan said: the family's house first.", 'The house is just up the stairs from the station.', 'Open the Way Out.'] },
@@ -179,6 +182,8 @@
             for (const [key, value] of Object.entries(s.flags)) {
                 if (key !== '__proto__' && (value === null || typeof value !== 'object')) flags[key] = value;
             }
+            // Saved before the taxi, when the letter opened the farm by itself
+            if (!('letterRead' in s.flags) && flags.liliesleafOpen) flags.letterRead = true;
             engine.inventory = [...new Set(s.inventory)].filter(id => Object.hasOwn(ITEMS, id));
             game.leaveIntro();
             game.loadRoom(s.room, { x: s.x, y: s.y, facing: s.facing === -1 ? -1 : 1 });
@@ -413,7 +418,7 @@
         const TIPS = [
             { id: 'walk', text: `${Tap} the floor to walk.` },
             { id: 'look', text: coarse ? 'Tap something in the picture to take a look at it.' : 'Point at something to see its name. Click it to take a look.' },
-            { id: 'verb', text: `To do more, ${Tap.toLowerCase()} one of the words under the picture first. Try <b class="verb">Open</b>, then your card.` },
+            { id: 'verb', text: `To do more, ${Tap.toLowerCase()} one of the words under the picture first.` },
             { id: 'help', text: 'Stuck? <b>Hint</b> gives you a nudge. <b>Look around</b> names everything.' }
         ];
         const tip = add(wrap, 'div', { id: 'tip', hidden: true });
@@ -464,8 +469,19 @@
 
         const canOpen = () => started && !engine.modalOpen && !engine.intro && !engine.journey && !engine.editMode;
 
+        // In Act I, the open step whose things were touched last; before that, one in this room.
+        function nextStep() {
+            const first = HINTS.find(h => !h.done(flags, engine.inventory));
+            if (!first || !first.near || flags.act1Complete) return first;
+            const open = HINTS.filter(h => h.near && !h.done(flags, engine.inventory) && (!h.needs || h.needs(flags, engine.inventory)));
+            if (!open.length) return first;
+            const last = h => Math.max(0, ...h.near.map(id => (engine.touched || {})[id] || 0));
+            const best = open.reduce((a, b) => last(b) > last(a) ? b : a);
+            return last(best) ? best : open.find(h => h.room === engine.currentRoomId) || best;
+        }
+
         function showHint() {
-            const step = NO_HINTS.includes(engine.currentRoomId) ? null : HINTS.find(h => !h.done(flags, engine.inventory));
+            const step = NO_HINTS.includes(engine.currentRoomId) ? null : nextStep();
             if (!step) {
                 game.showModal(`<h2>A hint</h2><p>No hint for this one. Look at everything, and try your things on whatever looks lonely.</p>
                     <div class="modal-btns"><button class="ed-btn primary" data-close>Back to it</button></div>`);
@@ -567,6 +583,46 @@
         const down = button(arrows, arrow(true), '', () => page(1));
         up.setAttribute('aria-label', 'Earlier items');
         down.setAttribute('aria-label', 'More items');
+
+        // The same arrows beside a list of things to say, only when it is longer than the panel
+        const choices = el('dialogue-choices');
+        const choiceArrows = document.createElement('div');
+        choiceArrows.id = 'choice-scroll';
+        choiceArrows.hidden = true;
+        choices.after(choiceArrows);
+        const turn = (dir) => {
+            const row = choices.firstElementChild ? choices.firstElementChild.offsetHeight : 0;
+            choices.scrollBy({ top: dir * Math.max(row, choices.clientHeight - row), behavior: calm.matches ? 'auto' : 'smooth' });
+        };
+        const choiceUp = button(choiceArrows, arrow(false), '', () => turn(-1));
+        const choiceDown = button(choiceArrows, arrow(true), '', () => turn(1));
+        choiceUp.setAttribute('aria-label', 'Earlier choices');
+        choiceDown.setAttribute('aria-label', 'More choices');
+        function updateChoices() {
+            // Up to the last choice: below it there is only empty stone.
+            const last = choices.lastElementChild;
+            const end = last ? last.offsetTop + last.offsetHeight : 0;
+            const long = !!engine.choicesOpen && end - choices.clientHeight > 2;
+            choices.classList.toggle('long', long);
+            choiceArrows.hidden = !long;
+            choiceUp.disabled = choices.scrollTop < 2;
+            choiceDown.disabled = choices.scrollTop + choices.clientHeight > end - 2;
+        }
+        new MutationObserver((changes) => {
+            if (changes.some(c => c.type === 'childList')) { choices.classList.remove('long'); choices.scrollTop = 0; }
+            updateChoices();
+        }).observe(choices, { childList: true, attributes: true, attributeFilter: ['style'] });
+        choices.addEventListener('scroll', updateChoices, { passive: true });
+        // Up and down go through the list; Enter picks.
+        function stepChoice(dir) {
+            const all = [...choices.children];
+            const at = all.indexOf(document.activeElement);
+            const top = all.findIndex(b => b.offsetTop >= choices.scrollTop - 2);
+            const next = all[at < 0 ? Math.max(0, top) : Math.max(0, Math.min(all.length - 1, at + dir))];
+            if (!next) return;
+            next.focus({ preventScroll: true });
+            next.scrollIntoView({ block: 'nearest' });
+        }
         function updateArrows() {
             up.disabled = grid.scrollTop < 2;
             down.disabled = grid.scrollTop + grid.clientHeight > grid.scrollHeight - 4;
@@ -712,7 +768,16 @@
         // KEYS (index.html handles walking, choices, V and Esc's older jobs)
         // =================================================================
         function key(e) {
-            if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return false;
+            if (e.metaKey || e.ctrlKey || e.altKey) return false;
+            if (engine.choicesOpen && !engine.modalOpen) {
+                if (e.code === 'ArrowUp' || e.code === 'ArrowDown') {
+                    e.preventDefault();
+                    stepChoice(e.code === 'ArrowUp' ? -1 : 1);
+                    return true;
+                }
+                if (e.code === 'Digit0' && !e.repeat && choices.children[9]) { choices.children[9].click(); return true; }
+            }
+            if (e.repeat) return false;
             if (e.code === 'Escape') {
                 if (engine.modalOpen || engine.choicesOpen || engine.selectedVerb || engine.selectedItem) return false;
                 if (!spots.hidden) hideSpots(); else showMenu();
@@ -759,8 +824,8 @@
         }
 
         // The box can change without the picture's size changing, and that moves the picture.
-        const resized = new ResizeObserver(() => { measure(); updateArrows(); });
-        for (const part of [canvas, wrap, grid]) resized.observe(part);
+        const resized = new ResizeObserver(() => { measure(); updateArrows(); updateChoices(); });
+        for (const part of [canvas, wrap, grid, choices]) resized.observe(part);
         measure();
         addEventListener('resize', measure);
         // The letters arrive a moment after the page: measure again, and redraw what is painted with them.

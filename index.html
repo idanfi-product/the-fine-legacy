@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>The Fine Legacy</title>
-    <link rel="stylesheet" href="ui.css?v=1232">
+    <link rel="stylesheet" href="ui.css?v=1234">
 </head>
 <body>
 
@@ -128,7 +128,7 @@
             'Forty years! Where did they all go?',
             'Grandpa David always said that a stone only shows you what is inside it when you are patient enough to really look. He was patient with stone, and he was patient with all of us.',
             'Before he passed, he asked us to give you this card on your fortieth, and to send you back to Ma\'ayan Baruch. He said he left something there for you, something he started carrying from Johannesburg in 1948.',
-            'His only hint: "Start in the studio, and look the old mask in the eye."'
+            'And you know what he always told us: "Look everybody in the eye. It is only polite, and you would be surprised what some of them are keeping."'
         ],
         signature: 'With all our love,\nThe Family'
     };
@@ -140,14 +140,19 @@
         keyTaken: false,        // Studio: key taken from the giant mask's eye
         hoistUnlocked: false,   // Courtyard: hoist control box unlocked with the key
         slabLifted: false,      // Courtyard: hoist used with the iron slab; it hangs above the crate
-        crateOpened: false,     // Courtyard: 1948 crate opened, ironstone + map found
+        crateOpened: false,     // Courtyard: 1948 crate opened, ironstone found
         ironstonePlaced: false, // Studio: ironstone placed in the basalt figure's hands
-        journalRead: false,     // The family journal names Kilkenny Court; with the flat key, Johannesburg opens
+        sackSearched: false,    // Studio: journal and old map found in the hanging sacks
+        journalRead: false,     // The family journal names Kilkenny Court; Johannesburg opens
+        lemonTaken: false,      // Three things that are never needed
+        brushTaken: false,
+        hairpinTaken: false,
         kilkennystreetVisited: false,
         hazelNoteFound: false,  // Kilkenny Court: note behind the photograph
         blankPageFound: false,  // Kilkenny Court: Arthur's blank page from the desk
         lampOn: false,          // Kilkenny Court: desk lamp
-        liliesleafOpen: false,  // Kilkenny Court: Arthur's letter made readable; Liliesleaf opens
+        liliesleafOpen: false,  // Kilkenny Court: Arthur's letter made readable
+        letterRead: false,      // The letter names the farm; now he can tell the taxi driver
         shedOpened: false,      // Liliesleaf: padlock set to 1948, trowel found
         padlock: '0000',        // Liliesleaf: how the four wheels stand
         planFound: false,       // Liliesleaf: escape plan found under the veranda step
@@ -206,6 +211,7 @@
         laidScript: false,
         laidYearbook: false,
         starStep: 0,            // Poppy: cities joined so far
+        starPicks: '',          // and which, in order
         chartJoined: false,     // Poppy: joined in the right order
         act4Complete: false,    // Jerusalem opens
 
@@ -214,7 +220,8 @@
         storyStep: 0,           // Jerusalem: true things told so far
         toolsTraded: false,     // Jerusalem: three true things; Rishpon opens
         plateRead: false,       // Rishpon: the plate on the mechanism
-        dialsSet: 0,            // Rishpon: how many dials are right so far
+        dialsSet: 0,            // Rishpon: how many dials he has turned so far
+        dialPicks: '',          // and to what
         dialsSolved: false,     // Rishpon: 1948, 40, 3; Eilat opens
         boardRead: false,       // Eilat: how to call the dolphin
         whistleTaken: false,    // Eilat: whistle from the hut
@@ -288,7 +295,7 @@
             name: 'Rough Ironstone',
             icon: 'rock',
             verbs: {
-                'Look at': "A rough lump of rust-red ironstone, about the size of a loaf of bread. The note said: 'For the one who holds things up.'"
+                'Look at': "A rough lump of rust-red ironstone, about the size of a loaf of bread. There's a note tied to it: 'This has been put down long enough. D.'"
             }
         },
         oldMap: {
@@ -458,6 +465,19 @@
             name: "Arthur's Letter",
             icon: 'letter',
             verbs: { 'Look at': () => { showArthurLetter(); }, 'Open': () => { showArthurLetter(); } }
+        },
+        // Picked up along the way, and never needed
+        lemon: {
+            label: 'Lemon', name: 'Small Lemon', icon: 'lemon',
+            verbs: { 'Look at': "A small, hard lemon. I can't see a lemon tree anywhere.", 'Open': "I'm not that thirsty.", 'Use': 'I throw it up and catch it. I do that twice, to be sure.' }
+        },
+        brush: {
+            label: 'Brush', name: 'Flat Brush', icon: 'brush',
+            verbs: { 'Look at': 'A flat brush, stiff with stone dust. The handle is worn to the shape of a thumb.', 'Use': 'I brush the dust off my sleeves. Now it is on my trousers.' }
+        },
+        hairpin: {
+            label: 'Hairpin', name: 'Hairpin', icon: 'hairpin',
+            verbs: { 'Look at': 'A hairpin. In films, this opens anything.', 'Open': 'I bend it open. I bend it back. It was better before.', 'Use': 'I put it in my hair. It falls out.' }
         },
         trowel: {
             label: 'Trowel',
@@ -654,6 +674,11 @@
             name: 'Dolphin', x: 400, y: 190, color: '#a5f3fc',
             voice: { names: ['Samantha'], pitch: 2, rate: 1.8 }
         },
+        // He waits in the street and at the farm, so he is in a different place in each.
+        themba: {
+            name: 'Themba', get x() { return cabPlace().mouth.x; }, get y() { return cabPlace().mouth.y; }, color: '#fcd9a4',
+            voice: { names: ['Reed (English (US))', 'Daniel', 'Google UK English Male'], pitch: 0.85, rate: 0.95 }
+        },
         // Only heard, when their cards and letters are read out.
         david: { name: 'Grandpa David', voice: { names: ['Daniel', 'Reed (English (UK))', 'Google UK English Male'], pitch: 0.85, rate: 0.82 } },
         hazel: { name: 'Hazel', voice: { names: ['Flo (English (UK))', 'Karen', 'Google UK English Female'], pitch: 1, rate: 0.95 } },
@@ -767,6 +792,117 @@
                         'Open': () => { loadRoom('studio', { x: 560, y: 302, facing: -1 }); },
                         'Use': () => { loadRoom('studio', { x: 560, y: 302, facing: -1 }); }
                     }
+                },
+                {
+                    id: 'ropeEnd', name: "Rope from the Beam",
+                    x: 284, y: 126, w: 15, h: 60, walkTo: { x: 272, y: 284 }, hand: { x: 291, y: 178 }, lean: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A rope with a hook on the end, hanging from the beam. It looks like it does something.",
+                        'Pull': () => nextOf('rope', ROPE_LINES),
+                        'Use': () => nextOf('rope', ROPE_LINES),
+                        'Push': "It swings away. It swings back. We could do this all day.",
+                        'Pick up': "The other end belongs to the roof."
+                    }
+                },
+                {
+                    id: 'chainBundle', name: "Chains on the Beam",
+                    x: 252, y: 100, w: 24, h: 38, walkTo: { x: 272, y: 284 }, far: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A bundle of chain, wound round the beam years ago by somebody who meant to come back to it.",
+                        'Pull': "I can't get up there. My jumping days were all in the nineties.",
+                        'Use': "I can't get up there. My jumping days were all in the nineties."
+                    }
+                },
+                {
+                    id: 'ropeTangle', name: "Tangle of Rope",
+                    x: 80, y: 152, w: 46, h: 92, walkTo: { x: 272, y: 290 }, far: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A tangle of rope as big as a person. Somebody started to untangle it once. You can see where they stopped.",
+                        'Pull': "I pull one end. The whole thing gets a little smaller, and a lot worse.",
+                        'Use': "I don't need rope. Nobody has ever needed that rope.",
+                        'Pick up': "All of it comes, or none of it. None of it."
+                    }
+                },
+                {
+                    id: 'blueTarp', name: "Blue Tarpaulin",
+                    x: 145, y: 176, w: 76, h: 56, walkTo: { x: 272, y: 290 }, far: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A blue tarpaulin with something lumpy underneath. In this place that could be anybody.",
+                        'Open': "I lift one corner. A second tarpaulin.",
+                        'Pull': "I lift one corner. A second tarpaulin.",
+                        'Pick up': "I lift one corner. A second tarpaulin.",
+                        'Push': "Lumpy. It does not push back, which is a relief."
+                    }
+                },
+                {
+                    id: 'sawHorse', name: "Sawhorse",
+                    x: 40, y: 245, w: 80, h: 94, walkTo: { x: 272, y: 320 }, far: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A sawhorse, notched along the top like the edge of a stamp. Every notch was a day of work.",
+                        'Use': "I put one foot on it, like a man about to saw something. I take my foot off.",
+                        'Push': "It walks one step, on all four legs."
+                    }
+                },
+                {
+                    id: 'boulders', name: "Boulders",
+                    x: 166, y: 232, w: 88, h: 112, walkTo: { x: 272, y: 320 }, far: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Boulders from the fields. The way I see it the sculptures are already in there. These ones are just shy.",
+                        'Push': "I lean on it, for the look of the thing.",
+                        'Pull': "No.",
+                        'Pick up': "I pick up a small one instead, and put it back. It wasn't ready.",
+                        'Talk to': "Anybody in there? Not yet, says nobody.",
+                        'Open': "That takes a chisel, forty years, and him."
+                    }
+                },
+                {
+                    id: 'twinStones', name: "Two Round Stones",
+                    x: 265, y: 226, w: 54, h: 32, walkTo: { x: 300, y: 290 }, lean: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Two round stones, leaning on each other like old friends after a wedding.",
+                        'Push': "They have been leaning longer than I have been standing.",
+                        'Pick up': "One at a time? They would never forgive me."
+                    }
+                },
+                {
+                    id: 'yardWindow', name: "Studio Window",
+                    x: 240, y: 126, w: 12, h: 46, walkTo: { x: 272, y: 284 }, far: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "The studio window. I can see a stone face looking out, and in the glass, me looking in.",
+                        'Open': "Painted shut, from both sides."
+                    }
+                },
+                {
+                    id: 'stoneTable', name: "Stone Table",
+                    x: 482, y: 230, w: 76, h: 44, walkTo: { x: 540, y: 296 }, lean: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A stone table, and on it a bottle, with a ring under it for every summer.",
+                        'Use': "I knock on the table. It is the most solid thing I have done all day.",
+                        'Push': "It was here before the house.",
+                        'Open': "The bottle? Whatever was in it has gone out by itself.",
+                        'Pick up': "The bottle is stuck to the table. The table is stuck to the planet."
+                    }
+                },
+                {
+                    id: 'standStone', name: "Stone on a Stand",
+                    x: 560, y: 226, w: 34, h: 52, walkTo: { x: 584, y: 296 }, lean: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A small stone on a stand of its own. As far as I can tell, nobody has carved it. Somebody just thought it should be looked at.",
+                        'Pick up': "It has a stand. I have a satchel. It is better off here.",
+                        'Push': "I turn it a little. The other side is good too.",
+                        'Talk to': "I look at it, as asked. It is a good stone."
+                    }
+                },
+                {
+                    id: 'bigVase', name: "Old Vase",
+                    x: 610, y: 222, w: 30, h: 56, walkTo: { x: 596, y: 296 }, lean: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A tall old vase, or a short old tree trunk. From here it is happy to be both.",
+                        'Open': "I call into it. It says hello in my voice, only deeper.",
+                        'Talk to': "I call into it. It says hello in my voice, only deeper.",
+                        'Push': "It wobbles. I hold my breath, and then the vase.",
+                        'Pick up': "I would need a bigger satchel, and a better reason."
+                    }
                 }
             ],
             exits: [
@@ -828,6 +964,222 @@
                     }
                 },
                 {
+                    id: 'toolSacks', name: "Hanging Sacks",
+                    x: 135, y: 20, w: 68, h: 186, walkTo: { x: 130, y: 303 }, hand: { x: 168, y: 172 }, lean: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': () => flags.sackSearched || engine.inventory.includes('journal') ? 'Straps, sacks and a coil of something. All of it empty, all of it dusty.' : 'Straps, sacks and a coil of something, on nails. Most of them hang like old coats. One hangs like a coat with somebody in it.',
+                        'Pick up': () => searchSacks(),
+                        'Open': () => searchSacks(),
+                        'Use': () => searchSacks(),
+                        'Pull': () => searchSacks(),
+                        'Push': "They swing. The dust doesn't."
+                    }
+                },
+                {
+                    id: 'tallHead', name: "Tall Stone Head",
+                    x: 98, y: 85, w: 34, h: 112, walkTo: { x: 126, y: 305 }, lean: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A long, narrow face, as if it had been drawn from far away. It is looking over my shoulder.",
+                        'Push': "It leans an idea in my direction. I stop.",
+                        'Pick up': "We are the same height. It would be undignified.",
+                        'Talk to': "I tell it a joke. It has heard it.",
+                        'Use': "I look where it is looking. Wall. A good wall, though."
+                    }
+                },
+                {
+                    id: 'yellowMask', name: "Mask with a Wide Hat",
+                    x: 196, y: 142, w: 70, h: 34, walkTo: { x: 300, y: 330 }, far: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A yellow face under a hat the size of a table. Whoever that was, it never rained on him.",
+                        'Pick up': "The hat alone would need two people.",
+                        'Talk to': "I ask who made the hat. It is keeping that one under it.",
+                        'Use': "I look it in the eye. I see chisel marks, and me, very small."
+                    }
+                },
+                {
+                    id: 'elephants', name: "Stone Elephants",
+                    x: 160, y: 176, w: 76, h: 72, walkTo: { x: 128, y: 318 }, lean: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Two elephants on one block of stone. They are walking close together, the way people do when the path is long.",
+                        'Pick up': "Together they weigh about as much as elephants.",
+                        'Push': "I push. The elephants, being elephants, do not notice.",
+                        'Pull': "They go where they like.",
+                        'Talk to': "I ask if they remember him. The big one looks as if it does.",
+                        'Use': "I pat the big one. It is warmer than I expected."
+                    }
+                },
+                {
+                    id: 'oxRider', name: "Rider with Raised Arms",
+                    x: 46, y: 206, w: 74, h: 76, walkTo: { x: 130, y: 336 }, lean: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Somebody riding an ox with both arms in the air. It is either a victory or a very fast ox.",
+                        'Pick up': "He is busy.",
+                        'Push': "The ox has four feet on the ground. I have two.",
+                        'Talk to': "I raise my arms too. For a second we are both winning.",
+                        'Use': "I look into his hands, both of them. Air."
+                    }
+                },
+                {
+                    id: 'potBrush', name: "Pot of Tools",
+                    x: 0, y: 284, w: 42, h: 74, walkTo: { x: 90, y: 296 }, hand: { x: 34, y: 306 }, lean: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': () => flags.brushTaken ? 'Chisels, files and rasps, all standing head down. One gap.' : 'Chisels, files, rasps and a flat brush, all standing head down.',
+                        'Pick up': () => takeBrush(),
+                        'Use': () => takeBrush(),
+                        'Open': "It is a pot. It was born open.",
+                        'Push': "It rattles like a drawer full of spoons."
+                    }
+                },
+                {
+                    id: 'workBench', name: "Low Stone with Tools",
+                    x: 44, y: 318, w: 142, h: 40, walkTo: { x: 190, y: 352 }, lean: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A hammer, a branch and a lot of stone dust, exactly where somebody put them down to go and have lunch.",
+                        'Pick up': "He put it down there. I would only have to put it back.",
+                        'Use': "I tap the stone once with the hammer. It makes a very small, very final sound.",
+                        'Push': "A little dust falls off. I feel I have joined in."
+                    }
+                },
+                {
+                    id: 'brownHorse', name: "Brown Horse",
+                    x: 201, y: 279, w: 75, h: 77, walkTo: { x: 300, y: 346 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A horse about as high as my knee, polished by a great many passing hands.",
+                        'Use': "I pat it. There is a shiny place exactly where everybody pats it.",
+                        'Pick up': "It is short, but it is all stone.",
+                        'Push': "Horses do not go sideways.",
+                        'Pull': "I lead it by the nose. We both stay here.",
+                        'Open': "I knock on it, in case of Greeks. Solid.",
+                        'Talk to': "I click my tongue. Nothing. It must be a different sort of horse."
+                    }
+                },
+                {
+                    id: 'smallRider', name: "Small Horse and Rider",
+                    x: 308, y: 276, w: 56, h: 66, walkTo: { x: 376, y: 340 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A small rider, leaning forward. He has been about to arrive for fifty years.",
+                        'Pick up': "He comes with the horse, and the horse comes with the floor.",
+                        'Push': "I give them a push for luck. They keep their own time.",
+                        'Talk to': "I ask how far it is. He is not stopping for directions."
+                    }
+                },
+                {
+                    id: 'openArms', name: "Figure with Open Arms",
+                    x: 270, y: 232, w: 52, h: 84, walkTo: { x: 376, y: 300 }, lean: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Small, sturdy, and arms wide open. Somebody has just come home, or just scored.",
+                        'Pick up': "I'd have to let it hug me first.",
+                        'Push': "It doesn't take offence.",
+                        'Talk to': "I say it's good to see it too.",
+                        'Use': "I give it a hug. It is a bit one-sided."
+                    }
+                },
+                {
+                    id: 'darkSitter', name: "Seated Dark Figure",
+                    x: 252, y: 180, w: 54, h: 96, walkTo: { x: 300, y: 336 }, lean: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A dark figure, sitting and thinking. It makes me want to lower my voice.",
+                        'Talk to': "I stand next to it for a moment. It is very good company.",
+                        'Push': "It is thinking. I know better.",
+                        'Pick up': "I would have to interrupt."
+                    }
+                },
+                {
+                    id: 'totem', name: "Standing Figure",
+                    x: 306, y: 162, w: 20, h: 62, walkTo: { x: 376, y: 300 }, far: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Thin, straight, and the only one in here with good posture. I stand up a little.",
+                        'Push': "It would take the whole shelf with it.",
+                        'Talk to': "It has the look of somebody waiting for a bus."
+                    }
+                },
+                {
+                    id: 'paleFace', name: "Big Pale Face",
+                    x: 330, y: 148, w: 42, h: 55, walkTo: { x: 376, y: 300 }, far: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A big pale face, listening. Or asleep. I have been told I do the same.",
+                        'Talk to': "I whisper, just in case.",
+                        'Push': "I will not be the one to wake it."
+                    }
+                },
+                {
+                    id: 'whiteMask', name: "White Mask",
+                    x: 366, y: 108, w: 24, h: 37, walkTo: { x: 376, y: 300 }, far: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A white mask, high up, with two round holes for eyes. I look in. Wall.",
+                        'Pick up': "It is up there for a reason, and the reason is nephews.",
+                        'Talk to': "It looks surprised that I asked."
+                    }
+                },
+                {
+                    id: 'roundHead', name: "Figure with a Round Head",
+                    x: 372, y: 150, w: 42, h: 46, walkTo: { x: 376, y: 300 }, far: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A round head on a square plinth, and an expression somewhere in between.",
+                        'Push': "It is quite a serious plinth.",
+                        'Talk to': "I compliment the plinth. The head takes it well."
+                    }
+                },
+                {
+                    id: 'hatchFigure', name: "Figure with Fine Lines",
+                    x: 449, y: 154, w: 14, h: 112, walkTo: { x: 470, y: 304 }, far: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Hundreds of fine lines, every one cut by hand. I count to sixty and lose my place.",
+                        'Use': "I run a finger along one line. It goes all the way round and comes back."
+                    }
+                },
+                {
+                    id: 'recliner', name: "Reclining Figure",
+                    x: 464, y: 180, w: 90, h: 98, walkTo: { x: 506, y: 300 }, lean: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Somebody lying back on a block of stone, perfectly comfortable. It must have taken months to look that lazy.",
+                        'Use': "I would lie down too, but one of us has to keep going.",
+                        'Push': "It is not getting up for me.",
+                        'Pick up': "Not from that position. My position, I mean.",
+                        'Talk to': "I ask if it is comfortable. It has never moved, so I think that is a yes."
+                    }
+                },
+                {
+                    id: 'lockedCabinet', name: "Brown Cabinet",
+                    x: 558, y: 166, w: 38, h: 74, walkTo: { x: 566, y: 298 }, lean: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A brown metal cabinet with a small round lock. It has been painted shut at least twice, in two different browns.",
+                        'Open': () => nextOf('cabinet', CABINET_LINES),
+                        'Use': () => nextOf('cabinet', CABINET_LINES),
+                        'Pull': () => nextOf('cabinet', CABINET_LINES),
+                        'Push': "It pushes back.",
+                        'Pick up': "It is attached to the floor, and to the past.",
+                        'Talk to': "I knock. I wait. I feel a bit silly."
+                    }
+                },
+                {
+                    id: 'crownPot', name: "Pot with a Crown",
+                    x: 564, y: 140, w: 32, h: 25, walkTo: { x: 566, y: 298 }, far: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A pot with a rim like a crown. The king of the shelf.",
+                        'Open': "I put my hand in. A dead moth and a drawing pin. I take my hand out.",
+                        'Pick up': "I lift it, look under it, and put it back exactly on its ring of dust."
+                    }
+                },
+                {
+                    id: 'rootStone', name: "Knotted Sculpture",
+                    x: 606, y: 280, w: 34, h: 42, walkTo: { x: 560, y: 326 }, lean: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "It might be a root, or two people hugging, or a very old potato. I like it.",
+                        'Push': "It rocks a little, and settles again exactly where it was.",
+                        'Pick up': "I get my arms round it. So that is how it feels to be the other person."
+                    }
+                },
+                {
+                    id: 'studioLamp', name: "Striplight",
+                    x: 340, y: 62, w: 55, h: 18, walkTo: { x: 396, y: 304 }, far: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A striplight. It hums in B flat, or I do.",
+                        'Use': "I leave it on. The dark in here has had long enough.",
+                        'Pull': "I leave it on. The dark in here has had long enough."
+                    }
+                },
+                {
                     id: 'wallSilhouettes',
                     name: 'Painted Wall Silhouettes',
                     x: 210, y: 80, w: 380, h: 80,
@@ -841,7 +1193,7 @@
                     id: 'courtyardExitSpot',
                     name: 'Exit to Courtyard',
                     x: 600, y: 86, w: 40, h: 175,
-                    walkTo: { x: 590, y: 295 },
+                    walkTo: { x: 566, y: 298 }, far: true,
                     defaultVerb: 'Open',
                     verbs: {
                         'Look at': "The doorway back out to the Ma'ayan Baruch courtyard.",
@@ -871,6 +1223,16 @@
             fx: {},
             hotspots: [
                 {
+                    id: 'cabDriver', name: 'Driver',
+                    x: 574, y: 256, w: 50, h: 30, walkTo: { x: 425, y: 337 }, far: true, defaultVerb: 'Talk to',
+                    get verbs() { return DRIVER_LINES; }, get onItem() { return DRIVER_ITEMS; }
+                },
+                {
+                    id: 'taxi', name: 'Taxi',
+                    x: 446, y: 243, w: 194, h: 116, walkTo: { x: 425, y: 337 }, far: true, defaultVerb: 'Use',
+                    get verbs() { return CAB_LINES; }, get onItem() { return DRIVER_ITEMS; }
+                },
+                {
                     id: 'kSteps', name: 'Marble Steps',
                     x: 262, y: 300, w: 158, h: 26, walkTo: { x: 240, y: 338 }, defaultVerb: 'Look at',
                     verbs: { 'Look at': 'Three marble steps, each worn down in the middle like a spoon. Ninety years of people coming home.', 'Use': 'I put my foot where everybody else put theirs. It fits.' }
@@ -878,7 +1240,7 @@
                 {
                     id: 'kDoor', name: 'Entrance',
                     x: 279, y: 186, w: 124, h: 114, walkTo: { x: 342, y: 330 }, defaultVerb: 'Open',
-                    verbs: { 'Look at': 'Wooden double doors, behind a steel gate that is standing open. The flat is upstairs.', 'Open': () => enterFlat(), 'Use': () => enterFlat(), 'Push': () => enterFlat(), 'Talk to': 'I ring. Somewhere upstairs, a bell. Nobody comes down.' },
+                    verbs: { 'Look at': () => flags.kilkennyVisited ? 'Wooden double doors, behind a steel gate that is standing open. The flat is upstairs.' : 'Wooden double doors, behind a steel gate that is standing open. A row of bells, and one good solid lock.', 'Open': () => enterFlat(), 'Use': () => enterFlat(), 'Push': () => enterFlat(), 'Talk to': 'I ring. Somewhere upstairs, a bell. Nobody comes down.' },
                     onItem: { flatKey: () => enterFlat(true) }
                 },
                 {
@@ -909,12 +1271,22 @@
                 {
                     id: 'kGate', name: 'Shop Gate',
                     x: 0, y: 184, w: 46, h: 134, walkTo: { x: 52, y: 338 }, defaultVerb: 'Look at',
-                    verbs: { 'Look at': 'A little corner shop, shut for the day.', 'Open': 'Closed. I was only going to buy lemons.' }
+                    verbs: { 'Look at': 'A little corner shop, shut for the day.', 'Open': 'Closed. The bell on the string tinkles, all the same.', 'Use': 'I press my nose to the glass. Tins, brooms, and a cat with keys to the place.', 'Push': 'Shut. It would like me to know that it is Shut.' }
+                },
+                {
+                    id: 'kLemon', name: 'Something Yellow', gone: () => flags.lemonTaken,
+                    x: 189, y: 317, w: 22, h: 16, walkTo: { x: 222, y: 336 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': 'A lemon, sitting on the pavement as if it had an appointment.', 'Pick up': () => takeLemon(), 'Use': () => takeLemon(), 'Push': 'It rolls. It rolls back. The street is not quite level.' }
+                },
+                {
+                    id: 'kPipe', name: 'Drainpipe',
+                    x: 606, y: 20, w: 22, h: 158, walkTo: { x: 590, y: 336 }, hand: { x: 616, y: 232 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': 'It goes all the way up, past every window. At eleven I would have climbed it.', 'Use': 'I get both feet off the ground, for nearly a second.', 'Pull': 'It creaks. We agree to forget this happened.', 'Push': 'It creaks. We agree to forget this happened.', 'Talk to': 'I say hello into the bottom of it. Somewhere upstairs, a bath says hello.' }
                 },
                 {
                     id: 'kRoad', name: 'Down the Street',
-                    x: 594, y: 180, w: 46, h: 180, walkTo: { x: 612, y: 340 }, defaultVerb: 'Use',
-                    verbs: { 'Look at': 'Down the hill, and wherever the map says next.', 'Use': () => { showMap(); }, 'Open': () => { showMap(); } }
+                    x: 594, y: 180, w: 46, h: 63, walkTo: { x: 612, y: 340 }, defaultVerb: 'Use',
+                    verbs: { 'Look at': 'Down the hill, and round the corner, and after that it is all map.', 'Use': () => { showMap(); }, 'Open': () => { showMap(); } }
                 }
             ],
             exits: []
@@ -986,7 +1358,7 @@
                     verbs: {
                         'Look at': 'A riempie bench: a dark wooden frame, and a seat woven out of leather thongs. It has held a great many long conversations.',
                         'Use': "If I sit down now I'll wake up tomorrow.",
-                        'Pick up': 'I check under the cushion. Eleven cents and a hairpin.'
+                        'Pick up': () => takeHairpin(), 'Pull': () => takeHairpin()
                     }
                 },
                 {
@@ -1057,6 +1429,16 @@
             fx: {},
             hotspots: [
                 {
+                    id: 'cabDriver', name: 'Driver',
+                    x: 108, y: 266, w: 38, h: 24, walkTo: { x: 250, y: 275 }, far: true, defaultVerb: 'Talk to',
+                    get verbs() { return DRIVER_LINES; }, get onItem() { return DRIVER_ITEMS; }
+                },
+                {
+                    id: 'taxi', name: 'Taxi',
+                    x: 14, y: 257, w: 210, h: 87, walkTo: { x: 250, y: 275 }, far: true, defaultVerb: 'Use',
+                    get verbs() { return CAB_LINES; }, get onItem() { return DRIVER_ITEMS; }
+                },
+                {
                     id: 'shedDoor', name: 'Shed Door',
                     x: 466, y: 218, w: 36, h: 76, walkTo: { x: 446, y: 306 }, lean: true, defaultVerb: 'Open',
                     verbs: {
@@ -1126,15 +1508,30 @@
                     verbs: { 'Look at': "A jacaranda in full purple. Grandpa could never carve a colour, and I think it annoyed him." }
                 },
                 {
+                    id: 'farmBarrels', name: 'Water Barrels',
+                    x: 30, y: 180, w: 46, h: 52, walkTo: { x: 250, y: 240 }, far: true, defaultVerb: 'Look at',
+                    verbs: { 'Look at': 'Barrels, for rainwater. A frog in there disagrees with me about whose they are.', 'Open': 'Dark, wet, and somebody in there says no.', 'Talk to': 'I say good morning. Croak, says the barrel.' }
+                },
+                {
+                    id: 'farmTrees', name: 'Bluegum Trees',
+                    x: 196, y: 0, w: 176, h: 58, walkTo: { x: 300, y: 224 }, far: true, defaultVerb: 'Look at',
+                    verbs: { 'Look at': 'Bluegums, as tall as a church. They have been whispering since I got here, and it might be about me.', 'Talk to': 'I whisper back. They stop.' }
+                },
+                {
+                    id: 'farmCrates2', name: 'Boxes by the Shed',
+                    x: 527, y: 242, w: 56, h: 54, walkTo: { x: 460, y: 306 }, far: true, defaultVerb: 'Look at',
+                    verbs: { 'Look at': 'More boxes, round the side of the shed. One has an old apple label. No apples.', 'Open': "I can see into them from here. They are full of other boxes." }
+                },
+                {
                     id: 'farmFence', name: 'Fence',
                     x: 236, y: 268, w: 250, h: 92, walkTo: { x: 330, y: 280 }, defaultVerb: 'Look at',
                     verbs: { 'Look at': 'A farm fence. It kept the cows in, and not much else out.', 'Push': "It's older than me. I'll be polite to it." }
                 },
                 {
                     id: 'farmRoad', name: 'Road Out',
-                    x: 0, y: 294, w: 236, h: 66, walkTo: { x: 250, y: 262 }, far: true, defaultVerb: 'Open',
+                    x: 0, y: 292, w: 236, h: 68, walkTo: { x: 250, y: 275 }, far: true, defaultVerb: 'Open',
                     verbs: {
-                        'Look at': 'The gravel road back to Johannesburg, and wherever the map says next.',
+                        'Look at': 'The gravel road we came in on. The dust has nearly settled.',
                         'Open': () => { showMap(); }, 'Use': () => { showMap(); }
                     }
                 }
@@ -1473,8 +1870,8 @@
                 },
                 {
                     id: 'vRadiator', name: 'Radiator',
-                    x: 562, y: 208, w: 68, h: 148, walkTo: { x: 484, y: 349 }, defaultVerb: 'Look at',
-                    verbs: { 'Look at': 'A cast-iron radiator, ticking and gurgling. It heats the kettle, the basement and probably half of Bloomsbury.' }
+                    x: 562, y: 208, w: 68, h: 148, walkTo: { x: 487, y: 350 }, lean: true, hand: { x: 566, y: 250 }, defaultVerb: 'Look at',
+                    verbs: { 'Use': 'I warm my hands. It is like holding hands with a dragon.', 'Push': 'It gurgles, but it stays.', 'Look at': 'A cast-iron radiator, ticking and gurgling. It heats the kettle, the basement and probably half of Bloomsbury.' }
                 },
                 {
                     id: 'vCrates', name: 'Specimen Crates',
@@ -1721,7 +2118,7 @@
                     verbs: {
                         'Look at': () => flags.catMoved
                             ? 'Spinoza, asleep on a sheepskin. He has everything he wants.'
-                            : "A big ginger cat, fast asleep on a stack of papers. The collar says 'SPINOZA'. There's a key underneath him.",
+                            : "A big ginger cat, fast asleep on a stack of papers. The collar says 'SPINOZA'. There's something underneath him.",
                         'Pick up': 'I try to lift him. He becomes twice as heavy. I did not know cats could do that.',
                         'Push': 'He opens one eye, puts a paw on the key, and goes back to sleep.',
                         'Talk to': '"Hello, Spinoza." He considers the question deeply, and does not answer.',
@@ -2018,7 +2415,8 @@
                     verbs: {
                         'Look at': () => flags.reelGiven ? 'Behind the curtain a whole room is laughing at the right moments.' : "The big screen is behind that curtain. Everybody's sitting in there, waiting for a film.",
                         'Open': () => enterCinema(), 'Use': () => enterCinema()
-                    }
+                    },
+                    onItem: { soundReel: () => { sayLines([['doorkeeper', 'Ah, ah. Anything round and shiny goes through me first.']]); } }
                 },
                 {
                     id: 'fPosters', name: 'Film Posters',
@@ -2384,7 +2782,7 @@
                     id: 'rMachine', name: 'Wall Mechanism',
                     x: 392, y: 102, w: 84, h: 132, walkTo: { x: 366, y: 292 }, defaultVerb: 'Use',
                     verbs: {
-                        'Look at': () => { flags.plateRead = true; return flags.dialsSolved ? 'The gears are still turning, slowly, very pleased with themselves.' : "Gears, and three dials. A brass plate: '1. The year I left. 2. The shelf I kept. 3. The stops in between. D.F.'"; },
+                        'Look at': () => { flags.plateRead = true; return flags.dialsSolved ? 'The gears are still turning, slowly, very pleased with themselves.' : "Gears, and three dials. A brass plate: '1. The year I left. 2. The shelf I kept. 3. The stops on the red line, from our house to the Museum. D.F.'"; },
                         'Use': () => setDials(), 'Push': () => setDials(), 'Pull': () => setDials(), 'Open': () => setDials()
                     },
                     onItem: { tools: "It isn't stuck. It's stubborn." }
@@ -2478,7 +2876,7 @@
                     id: 'oScope', name: 'Big Telescope',
                     x: 244, y: 72, w: 156, h: 240, walkTo: { x: 262, y: 300 }, defaultVerb: 'Use',
                     verbs: { 'Look at': () => flags.deskCalibrated ? 'The telescope hums, and waits to be told where to look.' : "A telescope as big as a bus. It's fast asleep.", 'Use': () => aimTelescope(), 'Push': () => aimTelescope() },
-                    onItem: { starChart: () => aimTelescope() }
+                    onItem: { starChart: () => aimTelescope(), lens: 'I hold it up against the telescope. The right family, definitely. But out here there is no place to put it in.' }
                 },
                 {
                     id: 'oStar', name: 'Stone Star', gone: () => !flags.cabinetOpen || flags.starTaken,
@@ -3235,9 +3633,36 @@
         if (!flags.slabLifted) return "The lid won't budge. Whoever put that slab there meant it.";
         flags.crateOpened = true;
         addItem('ironstone');
-        addItem('oldMap');
+        return "I lever the lid off. Straw, a smell like 1948, and one lump of ironstone with a note tied to it.";
+    }
+
+    function searchSacks() {
+        // In games saved before this, the journal came out of the crate
+        if (flags.sackSearched || engine.inventory.includes('journal')) return 'Straps, dust, and one glove. The other glove will be somewhere in 1970.';
+        flags.sackSearched = true;
         addItem('journal');
-        return "I lever the lid off. In the straw: a lump of ironstone, a map of the world, and a family journal. A note on the stone says: 'For the one who holds things up. - D.'";
+        addItem('oldMap');
+        return "I put my arm in up to the shoulder. A family journal, with an old map of the world folded into the back.";
+    }
+
+    function takeLemon() {
+        flags.lemonTaken = true;
+        addItem('lemon');
+        return 'A lemon. Somebody must have dropped it. I look around, and then it is mine.';
+    }
+
+    function takeBrush() {
+        if (flags.brushTaken) return 'One brush is enough. I am not that kind of sculptor.';
+        flags.brushTaken = true;
+        addItem('brush');
+        return 'I take the flat one. It fits my hand as if I had been here before.';
+    }
+
+    function takeHairpin() {
+        if (flags.hairpinTaken) return 'Still eleven cents. I leave them for the next person who sits down.';
+        flags.hairpinTaken = true;
+        addItem('hairpin');
+        return 'I check under the cushion. Eleven cents and a hairpin. I leave the money and take the hairpin.';
     }
 
     function placeIronstone() {
@@ -3246,25 +3671,21 @@
         sayLines([
             [null, "I lift the ironstone into the figure's raised hands. It fits perfectly, like it was carved for it."],
             [null, "Something clicks deep inside the plinth... and a little drawer slides open. A door key!"]
-        ], () => { addItem('flatKey'); joburgHint(); });
+        ], () => { addItem('flatKey'); });
         return null;
     }
 
     // =========================================================================
     // 3a. PUZZLE ACTIONS (ACT I, CONTINUED: JOHANNESBURG)
     // =========================================================================
-    const joburgOpen = () => flags.ironstonePlaced && flags.journalRead;
-
-    function joburgHint() {
-        if (joburgOpen()) say('Kilkenny Court, Johannesburg. That is a long way to go for one door.');
-        else if (flags.ironstonePlaced) say('A door key. It must open something, somewhere.');
-    }
+    const joburgOpen = () => flags.journalRead;
 
     // --- Kilkenny Court ---
     const leaveFlat = () => enterRoom('kilkennystreet', { x: 344, y: 338, facing: 1 });
 
     function enterFlat(withKey) {
-        if (!withKey && !flags.kilkennyVisited && engine.inventory.includes('flatKey')) return 'Locked. I rattle it, politely.';
+        // With the drawer in the studio open and no key in the bag, somebody has jumped here: let them in.
+        if (!withKey && !flags.kilkennyVisited && (engine.inventory.includes('flatKey') || !flags.ironstonePlaced)) return nextOf('flatDoor', LOCKED_LINES);
         loadRoom('kilkenny');
         if (flags.kilkennyVisited) return null;
         flags.kilkennyVisited = true;
@@ -3274,6 +3695,97 @@
         ]);
         return null;
     }
+
+    const CABINET_LINES = {
+        0: 'Locked. A very small lock, for such a wide cabinet.',
+        1: 'Still locked. Something slides about inside when I shake it.',
+        2: 'I try it with my fingernails. It is locked, and I have nine good fingernails.',
+        3: 'I put my ear to it. It is quiet, in a smug sort of way.',
+        4: 'I ask it nicely. It has been asked nicely before.',
+        5: 'Every studio has one cabinet like this. The key is always in the other coat.'
+    };
+    const ROPE_LINES = {
+        0: 'I pull. High up in the roof something goes clack. I wait.',
+        1: 'Clack. Something has definitely happened, to somebody, somewhere.',
+        2: 'I pull it twice, quickly, like a code. Clack, clack. No reply.',
+        3: 'I hang on it with all my weight. The roof gives me a look.',
+        4: 'Clack. I think this rope is only here to be pulled.'
+    };
+
+    // Good ideas that don't work: item + thing, and item + item
+    const TRY_LINES = {
+        'hoistKey+studioDoorSpot': 'Wrong key for this door. Also, this door is open.',
+        'hoistKey+lockedCabinet': 'The key is bigger than the lock. It is bigger than some doors.',
+        'flatKey+lockedCabinet': 'It goes in halfway and gets shy.',
+        'hairpin+lockedCabinet': 'I bend the hairpin, and wiggle, and listen. It works exactly like in the films, up to the part where it opens.',
+        'trowel+lockedCabinet': 'I get the blade in the gap. The cabinet and I look at each other. I take it out again.',
+        'hairpin+gantryCrane': 'I poke the hairpin into the keyhole. This lock was made for somebody with bigger ideas.',
+        'flatKey+gantryCrane': 'Much too small. It rattles around in there like a pea.',
+        'ironstone+gantryCrane': 'It could lift this. So can I.',
+        'brush+heavySlab': 'Now it is a clean heavy slab.',
+        'hoistKey+heavySlab': 'I tap the slab with the key. A lovely note. No lock.',
+        'hoistKey+toolSacks': 'I drop the key in and fish it out again. It took longer than I would like to admit.',
+        'brush+basaltFigure': 'I brush the dust off its shoulders. It has the face of somebody who asked for something else.',
+        'lemon+basaltFigure': 'I put the lemon in its hands. It rolls off. It wanted something with more weight behind it.',
+        'journal+basaltFigure': 'I read it a page. It listens with its arms up.',
+        'ironstone+oxRider': 'His arms are up, but they are wide apart. It drops, and I catch it, and we say no more about it.',
+        'ironstone+openArms': 'Its arms are open, not up. The stone slides straight through the hug.',
+        'ironstone+giantMask': 'I hold it up next to the mask. A big nose, or no nose at all.',
+        'ironstone+recliner': 'As a pillow? It has managed without one so far.',
+        'ironstone+elephants': 'They have a stone already. They are standing on it.',
+        'brush+brownHorse': 'I brush the horse, nose to tail. I would swear it stands a little straighter.',
+        'lemon+brownHorse': 'I offer it on a flat hand, as you should. It is not a lemon horse.',
+        'brush+giantMask': 'I do its eyebrows. It looks ten years younger, or a thousand.',
+        'birthdayCard+giantMask': 'I read it the card. It takes it very personally.',
+        'hairpin+kDoor': 'I crouch down with the hairpin. A window opens above me. I stand up again and admire the door.',
+        'hoistKey+kDoor': 'This key was made for something that hums.',
+        'journal+kDoor': 'I show the door its own name in the journal. It is not that kind of door.',
+        'birthdayCard+kDoor': 'I hold up the card. Happy birthday to me. The door stays shut.',
+        'lemon+kGate': 'I hold the lemon up to the glass. They sell those too, on better days.',
+        'lemon+deskLampJhb': 'Warm lemon. The whole room smells of a kitchen I have never been in.',
+        'journal+deskLampJhb': 'His handwriting is as clear as day already.',
+        'birthdayCard+deskLampJhb': 'Nothing appears, except the glue. I take it away again.',
+        'oldMap+deskLampJhb': 'I look for secret roads. There is one, and it is a crease.',
+        'blankPage+jhbWindow': 'I hold it up to the light. A very good quality of nothing.',
+        'blankPage+jhbKettle': 'The kettle is cold. We have that in common, the kettle, the page and I.',
+        'blankPage+jhbBlanket': 'I wrap the page up and wait. It is comfortable now, and just as blank.',
+        'blankPage+easel': 'Two of his pages, side by side. One of them has a sun.',
+        'blankPage+jhbBooks': "I hold it next to 'Invisible Inks for Boys'. The book looks guilty.",
+        'lemon+jhbBooks': "The folded page in 'Invisible Inks for Boys' already smells of lemon.",
+        'hairpin+shedDoor': 'It is a lock with numbers. The hairpin has no head for numbers.',
+        'flatKey+shedDoor': 'No keyhole. I run the key along the wheels, and it sounds like a very small train.',
+        'hoistKey+shedDoor': 'No keyhole. I run the key along the wheels, and it sounds like a very small train.',
+        'hairpin+verandaSteps': 'The hairpin goes into the crack, and bends. I bend it back. It has had a hard day.',
+        'brush+verandaSteps': 'I sweep all three. The mortar round the middle one is a different colour.',
+        'trowel+farmFence': 'Any gardener could tell you that is not how you mend a fence.',
+        'ironstone+crate1948Spot': 'It has only just got out.',
+        // item + item
+        'blankPage+lemon': 'I squeeze a drop on the corner. Now it is a blank page that smells nice.',
+        'arthurLetter+lemon': 'He would have been thrilled. There is no room left to answer him, though.',
+        'hazelNote+lemon': "Hazel's letters are in proper ink. She had enough of that at home.",
+        'blankPage+hazelNote': 'Hers has all the words. His has all the drama.',
+        'journal+oldMap': 'The map fits the fold in the journal exactly. They have been together a long time.',
+        'flatKey+hoistKey': 'I hold them up side by side. One is for people and one is for machines.',
+        'hairpin+hoistKey': 'I clean the teeth of the key with the hairpin. Years of courtyard fall out.',
+        'brush+ironstone': 'I brush it clean. Rust red, all the way in.',
+        'ironstone+journal': 'I put the stone on the journal so the pages stay open. It is already good at its job.',
+        'birthdayCard+journal': 'His handwriting, and theirs. The same letter F, all these years later.',
+        'brush+satchel': 'I brush the satchel. It turns out to be brown.',
+        'hairpin+lemon': 'Now I have a lemon with an earring.',
+        'brush+lemon': 'I polish the lemon. It has never looked so employable.',
+        'journal+lemon': 'I hold the lemon well away from the journal. One in the family with that habit was enough.',
+        'arthurLetter+hazelNote': 'I put his page next to hers. They still finish each other.',
+        'escapePlan+trowel': 'Put it back? No. It has been down there long enough.',
+        'hairpin+trowel': 'Two tools, and between them not one good idea.'
+    };
+    const triedLine = (a, b) => TRY_LINES[`${a}+${b}`] || TRY_LINES[`${b}+${a}`];
+
+    const LOCKED_LINES = {
+        0: 'Locked. I rattle it, politely.',
+        1: 'Still locked. I rattle it a little less politely.',
+        2: 'I look under the mat. There is no mat.',
+        3: 'I lean on it, in case it was only stiff. It was only locked.'
+    };
 
     function takeHazelNote() {
         if (flags.hazelNoteFound) return "I straighten the frame. It swings back. It likes being crooked.";
@@ -3301,6 +3813,123 @@
         addItem('arthurLetter');
         return "The paper warms up... and brown handwriting creeps across it. Arthur, you schoolboy.";
     }
+
+    // --- The taxi: always at the kerb, in the street and at the farm ---
+    const CAB_PLACES = {
+        kilkennystreet: { file: 'cab-street', x: 446, y: 243, w: 280, h: 116, shadow: { x: 586, y: 357 }, mouth: { x: 596, y: 240 } },
+        liliesleaf: { file: 'cab-farm', x: 14, y: 257, w: 210, h: 87, shadow: { x: 119, y: 344 }, mouth: { x: 126, y: 254 } }
+    };
+    const cabPlace = () => CAB_PLACES[engine.currentRoomId] || CAB_PLACES.kilkennystreet;
+    const knowsFarm = () => flags.letterRead || flags.liliesleafVisited;
+
+    // One reply after another, and round again
+    const turns = {};
+    function nextOf(key, list) {
+        const all = Object.values(list), i = turns[key] || 0;
+        turns[key] = i + 1;
+        return all[i % all.length];
+    }
+
+    const NOWHERE = [
+        [['themba', 'Good morning. Where to?'], [null, 'I was hoping you would start.'], ['themba', "I'm only the driver. You're the one with the story."]],
+        [['themba', 'Where to?'], [null, 'Somewhere with answers in it.'], ['themba', 'Ah. That one closes at five.']],
+        [['themba', 'Comfortable? Good. Where to?'], [null, 'Can we just sit here for a minute?'], ['themba', "We can. It's my best price."]],
+        [['themba', 'Where to?'], [null, 'Surprise me.'], ['themba', 'I did that once. The man missed his own wedding.']],
+        [['themba', 'There you are again. Where to?'], [null, "I'm still thinking."], ['themba', "Take your time. I'm on five across."]],
+        [['themba', 'Where to?'], [null, 'Where does everybody else go?'], ['themba', 'Home, mostly. You have the face of somebody going the other way.']],
+        [['themba', 'Where to?'], [null, 'Follow that pigeon!'], ['themba', 'He only ever goes as far as the balcony.']],
+        [['themba', 'Where to?'], [null, 'I had it a second ago.'], ['themba', 'People leave all sorts of things in this car. I will look under the seat.']]
+    ];
+
+    function getInCab() {
+        if (engine.currentRoomId === 'liliesleaf') {
+            sayLines(nextOf('back', GOING_BACK), () => showChoices([
+                { text: 'Back to Kilkenny Court, please.', pick: () => rideTo('kilkennystreet') },
+                { text: 'Not yet.', pick: () => sayLines([['themba', 'Then I was never here.']]) }
+            ]));
+            return null;
+        }
+        if (!knowsFarm()) { sayLines(nextOf('nowhere', NOWHERE)); return null; }
+        sayLines([['themba', 'Where to?']], () => showChoices([
+            { text: 'Round the block, please.', pick: () => sayLines([['themba', 'Round the block it is.'], [null, "It's a very good block. We are back before the ink on the crossword is dry."]]) },
+            { text: "Ma'ayan Baruch.", pick: () => sayLines([['themba', 'That is at the other end of Africa, and then some. I would need a sandwich.']]) },
+            { text: 'Wherever Arthur hides things.', pick: () => sayLines([['themba', 'Is Arthur in the car?']]) },
+            { text: 'Liliesleaf. A farm, out in Rivonia.', pick: () => sayLines([['themba', 'Rivonia. I know the road. Mind the door, it has opinions.']], () => rideTo('liliesleaf')) },
+            { text: 'The nearest sculptor.', pick: () => sayLines([['themba', 'The nearest one I know makes garden gnomes. He is very good.']]) },
+            { text: 'Let me think.', pick: () => sayLines([['themba', 'Thinking is free. The meter is off.']]) }
+        ]));
+        return null;
+    }
+
+    const GOING_BACK = [
+        [['themba', 'Ready when you are. No hurry.']],
+        [['themba', 'All done here, or only thirsty?']],
+        [['themba', 'Hop in. I have finished the crossword, so you will have to talk.']]
+    ];
+    const HELLO = {
+        kilkennystreet: [[['themba', 'Hello. Lovely morning to be parked.']], [['themba', 'Hello again. You walk a lot, for a man standing next to a taxi.']], [['themba', 'Still here. Both of us.']]],
+        liliesleaf: [[['themba', 'Take your time. It is a good place to be quiet.']], [['themba', 'Find what you were looking for? No, no. None of my business.']]]
+    };
+
+    const CROSSWORD = [
+        [['themba', "The crossword. Four letters, 'carries other people'. I have TAXI. I'm a little proud of it."]],
+        [['themba', "Three letters, 'never where you left it'. I wrote PEN. Then I couldn't find the pen."]],
+        [['themba', "Six letters, 'a small journey'. I have ERRAND. My wife says that is not a journey, that is a list."]],
+        [['themba', "Five letters, 'heavy, and good company'. I have nothing yet."], [null, 'STONE.'], ['themba', '...It fits. You are a strange man, and it fits.']]
+    ];
+
+    function talkToDriver() {
+        sayLines(nextOf('hello-' + engine.currentRoomId, HELLO[engine.currentRoomId]), driverMenu);
+        return null;
+    }
+
+    function driverMenu() {
+        const farm = engine.currentRoomId === 'liliesleaf';
+        showChoices([
+            { text: "What's your name?", pick: () => sayLines([['themba', 'Themba. It means hope. I think my mother was looking at my school report.']], driverMenu) },
+            { text: 'What are you reading?', pick: () => sayLines(nextOf('crossword', CROSSWORD), driverMenu) },
+            farm
+                ? { text: 'Do you come out here often?', pick: () => sayLines([['themba', 'I bring people. They talk all the way here, and nobody says a word on the way back.'], ['themba', 'It is not a sad quiet. It is a thinking quiet.']], driverMenu) }
+                : { text: 'Do you know this building?', pick: () => sayLines([['themba', 'I have parked here for years. People go in with shopping and come out with stories.']], driverMenu) },
+            { text: 'Are you waiting for somebody?', pick: () => sayLines([['themba', "Always. That is the job. Usually they don't know it yet."]], driverMenu) },
+            { text: farm ? "Let's go." : 'Are you free?', pick: () => { getInCab(); } },
+            { text: 'See you later.', pick: () => sayLines([['themba', 'I will be the one in the car.']]) }
+        ]);
+    }
+
+    const CAB_LINES = {
+        'Look at': "An old cream-coloured car, polished until the rust gave up. The little light on the roof says TAXI.",
+        'Open': () => getInCab(), 'Use': () => getInCab(), 'Talk to': () => talkToDriver(),
+        'Push': 'The driver looks at me in his mirror. I stop pushing.',
+        'Pull': 'It is parked. I respect that.',
+        'Pick up': 'The idea is that it picks me up.',
+        'Close': 'It is closed. He closes it very gently, every time.'
+    };
+    const DRIVER_LINES = {
+        'Look at': () => 'The driver has a newspaper, a pencil, and all the time in the world.',
+        'Talk to': () => talkToDriver(), 'Use': () => getInCab(), 'Open': () => getInCab(),
+        'Push': 'I tap him on the shoulder. He holds up one finger. He nearly has a word.',
+        'Pull': 'I tap him on the shoulder. He holds up one finger. He nearly has a word.',
+        'Pick up': 'Of the two of us, he is the one who does that.'
+    };
+    const toDriver = (...lines) => () => { sayLines(lines); return null; };
+    const DRIVER_ITEMS = {
+        lemon: toDriver(['themba', 'For me? No, keep it. A man with a lemon always has something to talk about.']),
+        brush: toDriver(['themba', 'She has been washed today, thank you. Twice.']),
+        hairpin: toDriver(['themba', 'I have a key for the car. But I like how you think.']),
+        birthdayCard: toDriver(['themba', 'Forty! Happy birthday. You will like it. The knees start telling you the weather.']),
+        satchel: toDriver(['themba', 'That bag has been further than my car.']),
+        oldMap: toDriver(['themba', 'Beautiful. But on this one the whole city is a dot, and I am parked on it.']),
+        journal: toDriver(['themba', "Somebody's life, that. You hold on to it."]),
+        flatKey: toDriver(['themba', 'That is for a door. I only have four, and they are all open.']),
+        hoistKey: toDriver(['themba', 'With a key like that you could start a ship.']),
+        ironstone: toDriver(['themba', 'Is that luggage, or a friend?']),
+        hazelNote: toDriver(['themba', "I don't read other people's letters. But that is very neat handwriting."]),
+        blankPage: toDriver(['themba', 'I have had passengers who talked like that.']),
+        arthurLetter: toDriver(['themba', "I don't read other people's letters. You do the reading, I do the driving."]),
+        trowel: toDriver(['themba', 'Whatever you are digging up, wipe your feet before you get in.']),
+        escapePlan: toDriver(['themba', 'I saw nothing. I am doing my crossword.'])
+    };
 
     // --- Liliesleaf Farm ---
     // Four wheels to turn. They stay where he leaves them.
@@ -3348,13 +3977,15 @@
     function prepareJohannesburg() {
         Object.assign(flags, { keyTaken: true, hoistUnlocked: true, slabLifted: true, crateOpened: true, ironstonePlaced: true, journalRead: true });
         ['hoistKey', 'ironstone'].forEach(id => removeItem(id));
+        flags.sackSearched = true;
         ['oldMap', 'journal'].forEach(id => addItem(id));
+        if (!flags.kilkennyVisited) addItem('flatKey');
     }
 
     function prepareLiliesleaf() {
         prepareJohannesburg();
-        if (flags.liliesleafOpen) return;
-        Object.assign(flags, { kilkennyVisited: true, hazelNoteFound: true, blankPageFound: true, lampOn: true, liliesleafOpen: true });
+        if (flags.liliesleafOpen) { flags.letterRead = true; return; }
+        Object.assign(flags, { kilkennyVisited: true, hazelNoteFound: true, blankPageFound: true, lampOn: true, liliesleafOpen: true, letterRead: true });
         ['blankPage', 'flatKey'].forEach(id => removeItem(id));
         ['hazelNote', 'arthurLetter'].forEach(id => addItem(id));
     }
@@ -3404,7 +4035,7 @@
             [null, 'The study. The fish are still swimming.']
         ],
         kilkennystreet: [
-            [null, "Kilkenny Court. In Grandpa's journal it's only a name and a key. I'd imagined something smaller."],
+            [null, "Kilkenny Court. In Grandpa's journal it's only a name. I'd imagined something smaller."],
             [null, "This is how it looks today. He walked down those steps with one stone, and now somebody has come back up."]
         ],
         poppy: [['poppy', "Come in, come in! Don't lean on anything. Everything's a chart."]],
@@ -3947,10 +4578,10 @@
 
     // --- The film festival ---
     function talkToDoorkeeper() {
-        sayLines([['doorkeeper', flags.reelGiven ? "They're on the second showing. A man in row four has cried twice." : flags.passShown ? "Any luck? There are two hundred people in there watching a white wall." : 'Good evening. Pass?']], () => showChoices([
-            ...(flags.passShown && !flags.reelGiven ? [{ text: 'What exactly is missing?', pick: () => sayLines([
+        sayLines([['doorkeeper', flags.reelGiven ? "They're on the second showing. A man in row four has cried twice." : flags.passShown ? engine.inventory.includes('soundReel') ? "Wait. That face. That's the face of somebody with a film." : "Any luck? There are two hundred people in there watching a white wall." : 'Good evening. Pass?']], () => showChoices([
+            ...(flags.passShown && !flags.reelGiven && !engine.inventory.includes('soundReel') ? [{ text: 'What exactly is missing?', pick: () => sayLines([
                 ['doorkeeper', "The picture came in a round tin, and then somebody tidied up."],
-                ['doorkeeper', "The sound never came at all. If you find both, the machine in the booth will join them."]
+                ['doorkeeper', "The sound never came at all. A film with no sound and no picture. The critics would love it."]
             ]) }] : []),
             { text: 'Have you ever let anybody in without a pass?', pick: () => sayLines([['doorkeeper', 'Once. It was a dog. The dog had confidence.']]) },
             { text: 'Later.', pick: () => sayLines([['doorkeeper', "I'll be at the rope."]]) }
@@ -3983,7 +4614,7 @@
     function useBooth(item) {
         if (!flags.passShown) { sayLines([['doorkeeper', 'Pass holders only, please. Let me see it first.']]); return null; }
         if (flags.reelGiven || engine.inventory.includes('soundReel')) return "The machine's job is done. It's purring.";
-        if (!item) return flags.reelIn ? "The picture is in. It's very quiet." : flags.tapeIn ? "The sound is in. There's nothing to look at." : 'The machine wants a picture on one side and sound on the other.';
+        if (!item) return flags.reelIn ? "The picture is in. It's very quiet." : flags.tapeIn ? "The sound is in. There's nothing to look at." : 'An old machine with two empty places, left and right. It hums, as if it has forgotten the words.';
         removeItem(item);
         flags[item === 'filmReel' ? 'reelIn' : 'tapeIn'] = true;
         if (!flags.tapeIn) return "The picture goes in on the left. It's very quiet.";
@@ -4067,7 +4698,7 @@
 
     // --- Poppy's charts ---
     const DOCUMENTS = {
-        escapePlan: { flag: 'laidPlan', line: ['poppy', "The escape plan. That's Johannesburg, where it starts."] },
+        escapePlan: { flag: 'laidPlan', line: ['poppy', "The escape plan. That's Johannesburg."] },
         transitNotes: { flag: 'laidNotes', line: ['poppy', "The travel notes. That's London. Backwards, but London."] },
         script: { flag: 'laidScript', line: ['poppy', "The school play. That's Amsterdam. With stage directions!"] },
         yearbook: { flag: 'laidYearbook', line: ['poppy', "The yearbook chart. That's New York, and it's the sky I was missing."] }
@@ -4119,20 +4750,27 @@
 
     const STAR_ORDER = ['Johannesburg', 'London', 'Amsterdam', 'New York'];
     const STAR_LINES = {
-        0: 'Johannesburg. One stone, one friend, one cousin.',
-        1: 'London. The house, and the Museum.',
-        2: 'Amsterdam. The room under the house.'
+        'Johannesburg': 'Johannesburg. One stone, one friend, one cousin.',
+        'London': 'London. The house, and the Museum.',
+        'Amsterdam': 'Amsterdam. The room under the house.',
+        'New York': 'New York. Popcorn, and the whole family on one screen.'
     };
 
-    // A wrong city costs nothing: the line stays where it had got to.
+    // He draws the whole line, and only then sees what it makes. A wrong one costs nothing but the rubber.
     function joinStars() {
-        const step = flags.starStep || 0;
-        sayLines([['poppy', step ? 'And from there?' : "All four! Now join them, the way the story goes. Where does it start?"]], () => showChoices([
-            ...['Amsterdam', 'Johannesburg', 'New York', 'London'].map(c => ({ text: c + '.', pick: () => {
-                if (STAR_ORDER.indexOf(c) < step) { sayLines([['poppy', "We've been there. The pencil remembers, even if you don't."]]); return; }
-                if (c !== STAR_ORDER[step]) { sayLines([['poppy', "That makes a very nice teapot. But it isn't the way you came."]]); return; }
-                flags.starStep = step + 1;
-                if (step < 3) { sayLines([[null, STAR_LINES[step]]], () => joinStars()); return; }
+        const picks = flags.starPicks ? String(flags.starPicks).split('|') : STAR_ORDER.slice(0, Math.min(3, flags.starStep || 0)), step = picks.length;
+        sayLines([['poppy', step ? 'And from there?' : 'All four! Here is the pencil. Four stars, one line. You were there, I was not.']], () => showChoices([
+            ...['Amsterdam', 'Johannesburg', 'New York', 'London'].filter(c => !picks.includes(c)).map(c => ({ text: c + '.', pick: () => {
+                picks.push(c);
+                flags.starPicks = picks.join('|');
+                flags.starStep = picks.length;
+                if (picks.length < 4) { sayLines([[null, STAR_LINES[c]]], () => joinStars()); return; }
+                if (picks.some((q, i) => q !== STAR_ORDER[i])) {
+                    flags.starPicks = '';
+                    flags.starStep = 0;
+                    sayLines([['poppy', "That makes a very nice teapot. But it isn't the way you came."]]);
+                    return;
+                }
                 flags.chartJoined = true;
                 addItem('starChart');
                 sayLines([
@@ -4223,22 +4861,29 @@
     }
 
     const DIALS = [
-        { ask: [null, 'First dial. The year he left.'], options: ['1945', '1948', '1963'], right: '1948' },
-        { ask: [null, 'Second dial. The shelf he kept.'], options: ['12', '40', '63'], right: '40' },
-        { ask: [null, 'Third dial. The stops in between.'], options: ['2', '3', '7'], right: '3' }
+        { ask: [null, 'First dial. The year he left.'], options: ['1939', '1945', '1948', '1963'], right: '1948' },
+        { ask: [null, 'Second dial. The shelf he kept.'], options: ['12', '14', '40', '63'], right: '40' },
+        { ask: [null, 'Third dial. Stops on the red line, from the house to the Museum.'], options: ['2', '3', '4', '7'], right: '3' }
     ];
 
-    // The dials that are right stay right.
+    // He turns all three, and only then does it say yes or no; a no puts them all back.
     function setDials() {
         if (flags.dialsSolved) return "It's open, and it's happy. Best to leave it.";
         if (!flags.plateRead) return 'I spin one. It spins back. We could do this all day.';
-        const step = Math.max(0, Math.min(2, flags.dialsSet || 0)), d = DIALS[step];
+        const picks = String(flags.dialPicks || '').split(' ').filter(Boolean).slice(0, 2), step = picks.length, d = DIALS[step];
         say(d.ask[1]);
         showChoices([
             ...d.options.map(text => ({ text, pick: () => {
-                if (text !== d.right) { sayLines([[null, 'Clunk. The dial spins back to nothing.'], ['reut', "It does that. It's got his sense of humour."]]); return; }
-                flags.dialsSet = step + 1;
-                if (step < 2) { setDials(); return; }
+                picks.push(text);
+                flags.dialPicks = picks.join(' ');
+                flags.dialsSet = picks.length;
+                if (picks.length < 3) { setDials(); return; }
+                if (DIALS.some((q, i) => q.right !== picks[i])) {
+                    flags.dialPicks = '';
+                    flags.dialsSet = 0;
+                    sayLines([[null, 'Clunk. All three dials spin back to nothing.'], ['reut', "It does that. It's got his sense of humour."]]);
+                    return;
+                }
                 flags.dialsSolved = true;
                 addItem('brassPart');
                 sayLines([
@@ -4299,7 +4944,7 @@
 
     // --- The observatory ---
     function lookAtDesk() {
-        if (flags.deskCalibrated) return 'Three lights, all green. The telescope is awake.';
+        if (flags.deskCalibrated) return 'Three lights, all on. The telescope is awake.';
         const missing = [!flags.partFitted && 'one with teeth', !flags.lensFitted && 'one made for glass'].filter(Boolean);
         if (missing.length === 2) return "Three empty sockets: a toothed one, a round one, and a tiny one marked 'CALIBRATE LAST'.";
         if (!flags.partFitted) return 'The lens is in. The desk is still dark.';
@@ -5414,8 +6059,8 @@
     }
 
     // The crate itself is engine art; this paints its puzzle state on top.
-    // The crate and its lid; false until the sheet has loaded. The painted crate's corner is at (20, 147) in a frame.
-    const CRATE_LID = { file: 'crate-lid', fps: 5, seq: [0, 1, 2, 3, 3, 3, 3], end: 4, start: 0 };
+    // (Frame 3 shows things that are no longer in it.) The crate and its lid; false until the sheet has loaded. The painted crate's corner is at (20, 147) in a frame.
+    const CRATE_LID = { file: 'crate-lid', fps: 5, seq: [0, 1, 2, 2], end: 4, start: 0 };
     function drawCrate(r, time) {
         const i = frameNow(CRATE_LID, flags.crateOpened, time), img = art(CRATE_LID.file), k = r.w / 597;
         if (!img) return false;
@@ -5864,7 +6509,7 @@
             for (let i = 0; i < 3; i++) {
                 const x = 411 + i * 24, done = flags.dialsSolved || (flags.dialsSet || 0) > i;
                 if (done) { blob(x, 158, 8, 8, '#fef3c7'); ctx.save(); ctx.translate(x, 158); ctx.rotate(0.8 + i); px(-0.8, -6.5, 1.6, 7, '#7f1d1d'); ctx.restore(); }
-                blob(x, 171.5, 1.8, 1.8, done ? '#22c55e' : '#7f1d1d'); if (done) glow(x, 171.5, 7, '34, 197, 94', 0.5);
+                blob(x, 171.5, 1.8, 1.8, flags.dialsSolved ? '#22c55e' : '#7f1d1d'); if (flags.dialsSolved) glow(x, 171.5, 7, '34, 197, 94', 0.5);
             }
             if (flags.dialsSolved) { px(418, 206, 38, 26, '#5b3a12'); px(420, 208, 34, 22, '#120c05'); px(412, 206, 6, 27, '#a8741f'); }
             for (const [n, c] of [[0, '#ffffff'], [1, '#fbbf24']]) {
@@ -6285,8 +6930,8 @@
             replace: { 'fine:player': drawHeroAction, crate_1948: (r) => drawCrate(r, time) },
             before: { 'fine:player': () => { drawNight(); ctx.globalAlpha = engine.intro ? engine.intro.seen : 1; if (!hidden) drawPlayerShadow(scale); } },
             after: {
-                sceneArt: () => drawRoomFx(room, time),
-                'fine:player': () => { ctx.globalAlpha = 1; drawPiecesInFront(); },
+                sceneArt: () => { drawRoomFx(room, time); if (room.id === 'underground') drawArrivals(time); if (room.id === 'kilkennystreet' && !flags.lemonTaken) drawLemon(); },
+                'fine:player': () => { ctx.globalAlpha = 1; drawPiecesInFront(); if (CAB_PLACES[room.id]) drawCab(time); },
                 crate_1948: (r) => { drawCrateState(r); drawCraneLeg(); },
                 spinoza: () => { if (!flags.keyFound) { px(286, 274, 15, 2.5, '#b9a27a'); px(296, 276, 2, 3, '#b9a27a'); px(292, 276, 2, 3, '#b9a27a'); blob(284, 275, 4, 4, '#b9a27a'); blob(284, 275, 1.8, 1.8, '#3a2a18'); } },
                 basalt_figure: (r) => drawFigureState(r, time)
@@ -6615,16 +7260,50 @@
         return typeof action === 'function' ? action() : action;
     }
 
+    // What he has had his hands on, newest last: Hint helps with the thread he is busy with.
+    engine.touched = {};
+    let touches = 0;
+    function touched(...ids) { for (const id of ids) engine.touched[id] = ++touches; }
+
+    // When there is nothing special to say, one of these, in turn
+    const QUIET_LINES = {
+        0: 'Not much of a talker.', 1: 'I wait for an answer. It has more patience than I do.', 2: 'We share a comfortable silence.', 3: 'It is listening. I can tell.',
+        4: 'I say something clever. Nobody hears it.', 5: 'It keeps its opinion to itself.', 6: 'I talk to things now. That must be what forty is.', 7: 'I clear my throat. That is as far as the conversation goes.', 8: 'Nothing. Very well expressed, though.'
+    };
+    const NO_REASON_LINES = {
+        0: "I don't see a reason to do that.", 1: 'I think about it. That was the best part.', 2: 'Somewhere in the family there is a person who would do that. Not me.', 3: 'My hands say no.',
+        4: 'I get as far as rolling up one sleeve.', 5: "It's fine as it is.", 6: 'I give it a try. We are both a little embarrassed.', 7: 'Not today. Possibly not ever.', 8: 'That would be a story, but not a good one.'
+    };
+    const NO_TAKERS_LINES = {
+        0: 'No takers for that.', 1: 'I hold it out. I hold it out a bit longer. I put it back.', 2: 'A kind thought, and only a thought.', 3: 'Nobody reaches for it.',
+        4: "It's the giving that counts. I still have it, though.", 5: 'I offer it with both hands. No.', 6: 'Not even as a present.', 7: 'I think I like it more than they do.'
+    };
+    const NO_HELP_LINES = {
+        0: "That won't help here.", 1: 'I hold one against the other. Nothing falls into place.', 2: 'A bold idea. I put it back in the bag.', 3: 'It fits nowhere, and I did look.',
+        4: 'For a moment that felt like a plan.', 5: 'No. But I respect the thinking.', 6: 'I try it the other way round. Also no.', 7: 'Close. No, not even close.', 8: 'If that had worked I would have been very pleased with myself.'
+    };
+    const NO_PAIR_LINES = {
+        0: "Those two don't go together.", 1: 'I introduce them. They have nothing in common.', 2: 'I hold one in each hand. Now I have no hands.', 3: 'They click together, and then they come apart again.',
+        4: 'Two good things. One bad idea.', 5: 'I rub one on the other. No genie.', 6: 'They can share a bag. That is all I ask of them.', 7: 'Perhaps in another life.', 8: 'I look from one to the other. They look at me.'
+    };
+    const NOT_WITH_THIS_LINES = {
+        0: "I can't do that with this.", 1: 'I turn it over twice, and it is still what it was.', 2: 'It is not that kind of thing.', 3: 'I would only have to undo it again.',
+        4: 'I try. It looks the same, and I look worse.', 5: 'That is not what it is for. I am not sure what it is for.', 6: 'I think better of it.', 7: 'I give it a long look instead.'
+    };
+    const HAVE_IT_LINES = {
+        0: 'I already have it.', 1: 'It is in my hand. It was in my bag. It is in my bag again.', 2: 'I pick it up. I had it. I have it.', 3: 'Mine already.',
+        4: "I check that it's still there. It is.", 5: 'If I had two I would only lose both.', 6: 'I weigh it in my hand. It weighs what it weighed.', 7: 'We have met.'
+    };
+
     function executeHotspotVerb(spot, verb) {
         looked.add(spot.id);
+        touched(spot.id);
         const action = spot.verbs[verb];
         if (action !== undefined) {
             const res = resolveAction(action);
             if (typeof res === 'string') say(res);
-        } else if (verb === 'Talk to') {
-            say("Not much of a talker.");
         } else {
-            say("I don't see a reason to do that.");
+            say(verb === 'Talk to' ? nextOf('talk', QUIET_LINES) : nextOf('verb', NO_REASON_LINES));
         }
         clearSelection();
     }
@@ -6632,35 +7311,34 @@
     function useItemOnHotspot(itemId, spot, verb) {
         looked.add(spot.id);
         const handler = spot.onItem && spot.onItem[itemId];
+        touched(spot.id, itemId);
         if (handler && engine.inventory.includes(itemId)) {
             const res = resolveAction(handler);
             if (typeof res === 'string') say(res);
-        } else if (verb === 'Give') {
-            say("No takers for that.");
         } else {
-            say("That won't help here.");
+            say(triedLine(itemId, spot.id) || (verb === 'Give' ? nextOf('give', NO_TAKERS_LINES) : nextOf('use', NO_HELP_LINES)));
         }
         clearSelection();
     }
 
     function useItemOnItem(aId, bId) {
-        say("Those two don't go together.");
+        touched(aId, bId);
+        say(triedLine(aId, bId) || nextOf('pair', NO_PAIR_LINES));
         clearSelection();
     }
 
     function runItemVerb(itemId, verb) {
         ui.did('verb');
         const item = ITEMS[itemId];
+        touched(itemId);
         const action = item.verbs[verb];
         clearSelection();
         if (action !== undefined) {
             if (typeof item.verbs.Open === 'function' && !engine.player.waypoints.length) startAction('read');
             const res = resolveAction(action);
             if (typeof res === 'string') say(res);
-        } else if (verb === 'Pick up') {
-            say('I already have it.');
         } else {
-            say("I can't do that with this.");
+            say(verb === 'Pick up' ? nextOf('have', HAVE_IT_LINES) : nextOf('item', NOT_WITH_THIS_LINES));
         }
     }
 
@@ -7038,6 +7716,15 @@
             case 'book':
                 f(10, 5, 24, 21, '#6b3e1f'); f(12, 5, 2, 21, '#4a2a14'); f(16, 9, 14, 2, '#d4a017'); f(16, 13, 10, 1, '#d4a017');
                 break;
+            case 'lemon':
+                f(14, 10, 16, 12, '#e8c51e'); f(12, 13, 20, 6, '#e8c51e'); f(10, 15, 2, 2, '#b89a10'); f(32, 14, 3, 3, '#b89a10'); f(16, 11, 6, 3, '#fbe978'); f(16, 20, 12, 2, '#c4a312');
+                break;
+            case 'brush':
+                f(6, 13, 18, 4, '#9a6a3a'); f(6, 13, 18, 1, '#bb8850'); f(24, 9, 4, 12, '#a8adb3'); f(28, 9, 9, 12, '#d8c69a'); f(28, 12, 9, 1, '#a08d62'); f(28, 16, 9, 1, '#a08d62');
+                break;
+            case 'hairpin':
+                f(8, 10, 26, 2, '#cbb9a4'); f(6, 12, 2, 5, '#cbb9a4'); f(8, 17, 8, 2, '#cbb9a4'); f(16, 18, 5, 2, '#cbb9a4'); f(21, 17, 5, 2, '#cbb9a4'); f(26, 18, 9, 2, '#cbb9a4');
+                break;
             case 'trowel':
                 f(8, 13, 11, 4, '#8b5a2b'); f(19, 14, 4, 2, '#57534e'); f(23, 9, 6, 12, '#cbd5e1'); f(29, 11, 4, 8, '#cbd5e1'); f(33, 13, 3, 4, '#94a3b8');
                 break;
@@ -7206,8 +7893,7 @@
     // of the map picture. side: which side of the pin its name goes.
     const DESTINATIONS = [
         { id: 'yard',       label: "MA'AYAN BARUCH", x: 58.0, y: 36.5, side: 'right', open: () => true },
-        { id: 'kilkennystreet', label: 'JOHANNESBURG', x: 56.6, y: 66.0, side: 'left', open: () => joburgOpen(), rooms: ['kilkenny'] },
-        { id: 'liliesleaf', label: 'LILIESLEAF',     x: 57.6, y: 63.6, side: 'right', open: () => flags.liliesleafOpen },
+        { id: 'kilkennystreet', label: 'JOHANNESBURG', x: 56.6, y: 66.0, side: 'left', open: () => joburgOpen(), rooms: ['kilkenny', 'liliesleaf'] }, // the farm is a taxi ride from there
         { id: 'underground', label: 'LONDON',        x: 48.7, y: 26.6, side: 'left',  open: () => flags.act1Complete },
         { id: 'egypt',      label: 'EGYPT',          x: 56.8, y: 38.4, side: 'left',  open: () => flags.envelopeTaken },
         { id: 'street',     label: 'AMSTERDAM',      x: 50.4, y: 26.0, side: 'right', open: () => flags.stampSteamed, rooms: AMSTERDAM_ROOMS },
@@ -7239,7 +7925,7 @@
         showModal(`
             <h2>The old map</h2>
             <div class="map-wrap">${mapImageSrc ? `<img src="${mapImageSrc}" alt="Old map of the world">` : ''}${pins}</div>
-            <p style="color:#facc15;">${canTravel ? 'Where to next?' : "One place marked so far. Grandpa's things might tell me where to go."}</p>
+            <p style="color:#facc15;">${canTravel ? 'Where to next?' : 'The folds are worn white, and one place is marked.'}</p>
             <div class="modal-btns">${btns}<button class="ed-btn" data-close>Fold it up</button></div>
         `);
         modalBox.querySelectorAll('[data-dest]').forEach(b => b.addEventListener('click', () => {
@@ -7252,9 +7938,9 @@
         }));
     }
 
-    function travelTo(roomId) {
+    function travelTo(roomId, spawn = null) {
         hideChoices();
-        loadRoom(roomId);
+        loadRoom(roomId, spawn);
         firstVisit(roomId);
         if (roomId === 'yard' && flags.starTaken && !flags.homeAgain) {
             flags.homeAgain = true;
@@ -7353,32 +8039,33 @@
     }
 
     function showJournal() {
-        const first = !flags.journalRead;
         flags.journalRead = true;
         showPaper(`
             <div class="bday-front">D. FINE - JOHANNESBURG, 1948</div>
             <p data-by="narrator">The crate is nailed shut. One stone, because Arthur says a sculptor who travels without a stone is only a tourist.</p>
             <p data-by="narrator">My cousin Hazel cried at the station, and then told me my shirt was wrong. Arthur, my best friend in the world, is coming with me, to a kibbutz called Ma'ayan Baruch at the very top of the map. He has packed four paintbrushes and no socks.</p>
-            <p data-by="narrator">Everything I couldn't carry is with Hazel at <strong>Kilkenny Court</strong>. I kept the key. I have hidden it with the one who holds things up, who will not let go of it for nothing.</p>
-        `, 'Close the journal', first ? joburgHint : null, '#efe6cf');
+            <p data-by="narrator">Everything I couldn't carry is with Hazel at Kilkenny Court.</p>
+            <p data-by="narrator"><em>Later, in pencil:</em> I kept Hazel's key. It is with somebody who has never once put his arms down, and he won't give it up for nothing.</p>
+        `, 'Close the journal', null, '#efe6cf');
     }
 
     function showHazelNote() {
         showPaper(`
             <p data-by="narrator"><em>David,</em></p>
-            <p data-by="narrator">If you ever come back for your things: Arthur has left you a letter in the desk. He has written it in his "secret ink" again. He is a grown man. Humour him, and keep it <strong>warm</strong>.</p>
-            <p data-by="narrator">And if he has hidden something from you, remember how he hides things. Always <strong>under the thing you're standing on</strong>. I have lost two pairs of earrings that way.</p>
+            <p data-by="narrator">Arthur still writes to you, in his "secret ink". He is a grown man. Last week he read one over to himself at the kitchen table, and we nearly lost the curtains.</p>
+            <p data-by="narrator">And he still hides things the way he did as a boy. I have lost two pairs of earrings. Both times I looked in the whole house, and both times I was standing on them.</p>
             <p data-by="narrator">Yes, I married him. Stop laughing.</p>
             <p class="bday-sign" data-by="narrator">Your cousin,<br>Hazel</p>
         `, 'Fold the note');
     }
 
     function showArthurLetter() {
+        flags.letterRead = true;
         showPaper(`
             <p data-by="narrator"><em>David, old friend,</em></p>
-            <p data-by="narrator">We've moved to a farm called <strong>Liliesleaf</strong>, out in Rivonia. Hazel has a veranda, I have a shed, and we have rather a lot of guests. I can't write down who.</p>
-            <p data-by="narrator">If things go wrong I'll need a way out, and you are the one I'd trust with it. We have crossed the world together once already. Our plan is at the house.</p>
-            <p data-by="narrator">The tool is in the shed. The lock is <strong>the year you and I sailed off with one stone and no socks</strong>.</p>
+            <p data-by="narrator">We've moved to a farm called Liliesleaf, out in Rivonia. Hazel has a veranda, I have a shed, and we have rather a lot of guests. I can't write down who.</p>
+            <p data-by="narrator">If things go wrong I'll need a way out, and you are the one I'd trust with it. We have crossed the world together once already. I have put our plan somewhere at the house. Hazel will tell you what I am like.</p>
+            <p data-by="narrator">There is a lock on the shed now, and I can never remember numbers. So it is the year you and I sailed off with one stone and no socks. I find I think about that a good deal.</p>
             <p class="bday-sign" data-by="narrator">Arthur</p>
         `, 'Fold the letter');
     }
@@ -7417,7 +8104,7 @@
     function showDiary() {
         showPaper(`
             <div class="bday-front">MY_DIARY.TXT - PRIVATE!!</div>
-            <p data-by="narrator"><strong>Shuttle rules.</strong> Never the first one, it's for the little kids. Never the second one, it goes to the swimming pool. The <strong>last</strong> one is mine. Sit on the left, for the windmill.</p>
+            <p data-by="narrator"><strong>Shuttle rules.</strong> Never the first one, it's for the little kids. Never the second one, it goes to the swimming pool. Mine is the one Mum always thinks I've missed. Sit on the left, for the windmill.</p>
             <p data-by="narrator"><strong>Drama.</strong> The play is finished!! It takes one whole day, starting at midnight. I put the pages somewhere safe, so now I can't find them.</p>
             <p data-by="narrator"><strong>Grandpa David</strong> came to see it. He said the ending was the best part, and then he had something in his eye.</p>
         `, 'Close the file', null, '#d9f2e3');
@@ -7546,7 +8233,7 @@
         `);
         document.getElementById('to-london').addEventListener('click', () => {
             closeModal();
-            const from = DESTINATIONS.find(d => d.id === 'liliesleaf'), to = DESTINATIONS.find(d => d.id === 'underground');
+            const from = DESTINATIONS.find(d => d.id === 'kilkennystreet'), to = DESTINATIONS.find(d => d.id === 'underground');
             if (mapImage) startJourney(from, to, () => travelTo('underground'));
             else travelTo('underground');
         });
@@ -7727,7 +8414,7 @@
 
     const shakeOf = (time, much) => ui.calm() ? 0 : Math.sin(time * 38) * much;
 
-    // The board over the platform, and the sticker on the line map
+    // The board over the platform, and the sticker on the line map: on the wall, so behind him
     function drawArrivals(time) {
         const here = flags.trainPhase === 'here';
         px(256, 34, 2, 12, '#1b1714'); px(372, 34, 2, 12, '#1b1714');
@@ -7744,7 +8431,6 @@
 
     // The platform's own effects: wind and light first, then the train.
     function drawUndergroundTrain(time) {
-        if (!engine.journey) drawArrivals(time);
         const j = engine.journey, t = engine.train;
         if (j) { if (j.stage === 'ride') drawRide(j.time, time); else drawBoarding(j, time); return; }
         if (!t) return;
@@ -7812,13 +8498,57 @@
         if (dark > 0) px(0, 0, 640, 360, `rgba(0, 0, 0, ${Math.min(1, dark)})`);
     }
 
+    // --- The taxi ride: a short drive between jacarandas. A click or a key skips it. ---
+    const RIDE_TIME = 4.6;
+    function rideTo(roomId) {
+        const arrive = () => travelTo(roomId, roomId === 'liliesleaf' ? { x: 252, y: 272, facing: 1 } : { x: 425, y: 337, facing: -1 });
+        if (ui.calm()) { arrive(); return; }
+        stopVoice();
+        engine.keysDown = {};
+        engine.hoveredSpot = null;
+        engine.journey = { ride: true, time: 0, arrive };
+        document.getElementById('sentence-display').textContent = 'A taxi ride';
+    }
+
+    function drawLemon() {
+        blob(200, 330, 6, 1.6, 'rgba(0, 0, 0, 0.35)'); blob(200, 326, 5.4, 4, '#8a6f0c'); blob(200, 326, 4.6, 3.3, '#e8c51e');
+        px(204, 325, 3, 2, '#c4a312'); px(197, 324, 3, 1, '#fbe978');
+    }
+
+    // The taxi stands nearer than anybody on the pavement or the grass, so it is drawn after the hero.
+    function drawCab(time) {
+        const c = CAB_PLACES[engine.currentRoomId], sheet = art(c.file);
+        art('cab-drive'); art('cab-ride', 'webp'); // ready for the ride
+        if (!sheet) return;
+        const speaks = engine.dialogueTimer > 0 && engine.dialogueSpeaker === 'themba';
+        const listens = !!engine.choicesOpen || engine.lineQueue.some(([who]) => who === 'themba');
+        // 0 the newspaper, 1 a blink, 2 turning the page, 3 looking at us, 4 and 5 talking
+        const f = speaks ? [5, 4, 5, 3][Math.floor(time * 6.5) % 4] : listens ? 3 : time % 12.7 > 12.1 ? 2 : time % 5.1 < 0.12 ? 1 : 0;
+        const fw = sheet.naturalWidth / 6;
+        blob(c.shadow.x, c.shadow.y, c.w / 2, 4.5, 'rgba(12, 10, 14, 0.47)');
+        ctx.drawImage(sheet, f * fw, 0, fw, sheet.naturalHeight, c.x, c.y, c.w, c.h);
+    }
+
+    function drawRide() {
+        const t = engine.journey.time, road = art('cab-ride', 'webp'), car = art('cab-drive');
+        ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 640, 360);
+        if (!road || !car) return;
+        const x = -210 + 850 * Math.max(0, t - 0.3) / (RIDE_TIME - 0.6), bump = t % 1.1 < 0.15 ? 1 : 0;
+        ctx.drawImage(road, 0, 0, 640, 360);
+        for (let i = 0; i < 6; i++) { const u = (t * 1.3 + i / 6) % 1; blob(x - u * 50, 318 - u * 10, 3 + u * 8, 2 + u * 4, `rgba(214, 186, 140, ${0.35 * (1 - u)})`); }
+        blob(x + 105, 323, 105, 4.5, 'rgba(12, 10, 14, 0.47)');
+        ctx.drawImage(car, bump * 420, 0, 420, 178, x, 234 - bump, 210, 89);
+        const dark = Math.max(1 - t / 0.35, 1 - (RIDE_TIME - t) / 0.4, 0);
+        if (dark > 0) { ctx.fillStyle = `rgba(0, 0, 0, ${Math.min(1, dark)})`; ctx.fillRect(0, 0, 640, 360); }
+    }
+
     const JOURNEY_LEAD = 0.8; // seconds on the starting pin before the line sets off
     const JOURNEY_REST = 1.0; // seconds on the arrival pin
 
     function updateJourney(dt) {
         const j = engine.journey;
         j.time += dt;
-        if (j.time >= JOURNEY_LEAD + j.travel + JOURNEY_REST) endJourney();
+        if (j.time >= (j.ride ? RIDE_TIME : JOURNEY_LEAD + j.travel + JOURNEY_REST)) endJourney();
     }
 
     function endJourney() {
@@ -7830,6 +8560,7 @@
 
     function drawJourney() {
         const j = engine.journey;
+        if (j.ride) { drawRide(); return; }
         const progress = smooth((j.time - JOURNEY_LEAD) / j.travel);
         const reach = progress * j.length;
         const tip = j.curve.find(p => p.at >= reach) || j.b;
@@ -8530,6 +9261,6 @@
     }
 })();
 </script>
-<script src="ui.js?v=1230"></script>
+<script src="ui.js?v=1233"></script>
 </body>
 </html>

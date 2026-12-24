@@ -30,7 +30,8 @@ export const CAST = {
     'Doorkeeper': { voice: 'am_fenrir', speed: 1 },
     'Poppy': { voice: 'af_kore', speed: 0.92 },
     'Merchant': { voice: 'bm_daniel', speed: 0.9 },
-    'Reut': { voice: 'af_nova', speed: 1.05 }
+    'Reut': { voice: 'af_nova', speed: 1.05 },
+    'Themba': { voice: 'bm_lewis', speed: 0.92 }
     // The camel and the dolphin are for a person to do.
 };
 // Written one way, said another.
