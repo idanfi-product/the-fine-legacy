@@ -1,0 +1,59 @@
+{
+  "metadata": {
+    "format": { "version": "1" },
+    "scene": { "id": "study", "name": "Scarsdale - The Study" },
+    "revision": { "number": 1, "written": "2026-12-24T22:08:54.545Z", "by": "author" }
+  },
+  "packs": { "manifests": ["packs/fine/pack.json", "packs/study/pack.json"] },
+  "layers": {
+    "art": { "resource": "study:background", "area": { "x": 0, "y": 0, "width": 32, "height": 18 } }
+  },
+  "camera": {
+    "bounds": { "x": 0, "y": 0, "width": 32, "height": 18 },
+    "view": { "location": [16, 9], "verticalTiles": 18 }
+  },
+  "spawnPoints": { "start": { "location": [29.3, 16.6], "facing": "w", "default": true } },
+  "entities": {
+    "floor_north": {
+      "name": "Floor edge, north",
+      "location": [16, 7.6],
+      "collision": { "shape": { "box": [32, 15.2] }, "group": "obstacle" }
+    },
+    "floor_south": {
+      "name": "Floor edge, south",
+      "location": [16, 18.15],
+      "collision": { "shape": { "box": [32, 1] }, "group": "obstacle" }
+    },
+    "floor_west": {
+      "name": "Floor edge, west",
+      "location": [-9, 9],
+      "collision": { "shape": { "box": [20, 20] }, "group": "obstacle" }
+    },
+    "floor_east": {
+      "name": "Floor edge, east",
+      "location": [40.7, 9],
+      "collision": { "shape": { "box": [20, 20] }, "group": "obstacle" }
+    },
+    "drafting": {
+      "name": "Drafting table",
+      "location": [1.05, 15.3],
+      "sprite": { "resource": "fine:blocker", "scale": [2.1, 1] },
+      "collision": { "shape": { "box": [2.1, 1] }, "group": "obstacle" }
+    },
+    "chair": {
+      "name": "Folding chair",
+      "location": [23.75, 15.25],
+      "sprite": { "resource": "fine:blocker", "scale": [4.1, 0.9] },
+      "collision": { "shape": { "box": [4.1, 0.9] }, "group": "obstacle" }
+    }
+  },
+  "player": {
+    "fine:player": {
+      "location": [29.3, 16.6],
+      "name": "David's grandchild",
+      "sprite": { "resource": "fine:hero", "scale": [1.601, 1.601] },
+      "collision": { "shape": { "box": [1.3, 0.6] }, "group": "player" },
+      "movement": { "speed": 7.25, "blockedBy": ["obstacle"] }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "version": "1",
+  "namespace": "club",
+  "resources": {
+    "background": {
+      "type": "background",
+      "image": "../../assets/jazz-club.jpg"
+    }
+  }
+}

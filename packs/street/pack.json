@@ -1,0 +1,10 @@
+{
+  "version": "1",
+  "namespace": "street",
+  "resources": {
+    "background": {
+      "type": "background",
+      "image": "../../assets/amsterdam-street.webp"
+    }
+  }
+}

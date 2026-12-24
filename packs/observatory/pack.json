@@ -1,0 +1,10 @@
+{
+  "version": "1",
+  "namespace": "observatory",
+  "resources": {
+    "background": {
+      "type": "background",
+      "image": "../../assets/observatory.webp"
+    }
+  }
+}

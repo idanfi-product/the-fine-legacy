@@ -1,0 +1,15 @@
+export const TILE_SIZE = 64;
+export const CAMERA_VERTICAL_TILES = 16;
+export const DEFAULT_ENTITY_LAYER = 10;
+export const ENTITY_LAYER_MIN = 5;
+export const ENTITY_LAYER_MAX = 16;
+export const LAYER_BACKDROP = 0;
+export const PARALLAX_BACKGROUND_MIN = 1;
+export const PARALLAX_BACKGROUND_MAX = 3;
+export const LAYER_SCENE_ART = 4;
+export const LAYER_FOREGROUND = 20;
+export const DEFAULT_PLAYER_ID = 'core:player';
+export const DEFAULT_CELLS_PER_TILE = 4;
+export const DEFAULT_BODY_RADIUS = 0.3;
+export const SCENE_FORMAT_VERSION = '1';
+export const MAX_SCENE_CELLS = 50_000;

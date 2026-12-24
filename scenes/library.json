@@ -1,0 +1,303 @@
+{
+  "metadata": {
+    "format": {
+      "version": "1"
+    },
+    "scene": {
+      "id": "library",
+      "name": "Boston - The Whitcombe Library"
+    }
+  },
+  "packs": {
+    "manifests": [
+      "packs/fine/pack.json",
+      "packs/library/pack.json"
+    ]
+  },
+  "layers": {
+    "art": {
+      "resource": "library:background",
+      "area": {
+        "x": 0,
+        "y": 0,
+        "width": 32,
+        "height": 18
+      }
+    }
+  },
+  "camera": {
+    "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 32,
+      "height": 18
+    },
+    "view": {
+      "location": [
+        16,
+        9
+      ],
+      "verticalTiles": 18
+    }
+  },
+  "spawnPoints": {
+    "start": {
+      "location": [
+        15,
+        16.1
+      ],
+      "facing": "e",
+      "default": true
+    }
+  },
+  "entities": {
+    "floor_north": {
+      "name": "Floor edge, north",
+      "location": [
+        16,
+        6.8
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            32,
+            13.6
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "floor_south": {
+      "name": "Floor edge, south",
+      "location": [
+        16,
+        18.1
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            32,
+            1
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "floor_west": {
+      "name": "Floor edge, west",
+      "location": [
+        1.15,
+        9
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            4.3,
+            20
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "floor_east": {
+      "name": "Floor edge, east",
+      "location": [
+        31.4,
+        9
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            3.2,
+            20
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "big_globe": {
+      "name": "Big Floor Globe",
+      "location": [
+        1.6,
+        16.25
+      ],
+      "sprite": {
+        "resource": "fine:blocker",
+        "scale": [
+          3.2,
+          3.5
+        ]
+      },
+      "collision": {
+        "shape": {
+          "box": [
+            3.2,
+            3.5
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "ladder_foot": {
+      "name": "Library Ladder",
+      "location": [
+        6,
+        14.25
+      ],
+      "sprite": {
+        "resource": "fine:blocker",
+        "scale": [
+          3.6,
+          1.3
+        ]
+      },
+      "collision": {
+        "shape": {
+          "box": [
+            3.6,
+            1.3
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "globe_stand": {
+      "name": "Globe Stand",
+      "location": [
+        11.5,
+        13.9
+      ],
+      "sprite": {
+        "resource": "fine:blocker",
+        "scale": [
+          2.2,
+          0.6
+        ]
+      },
+      "collision": {
+        "shape": {
+          "box": [
+            2.2,
+            0.6
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "owl_case": {
+      "name": "Owl Display Case",
+      "location": [
+        13.2,
+        13.6
+      ],
+      "sprite": {
+        "resource": "fine:blocker",
+        "scale": [
+          2.6,
+          0.6
+        ]
+      },
+      "collision": {
+        "shape": {
+          "box": [
+            2.6,
+            0.6
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "book_stack": {
+      "name": "Book Stacks",
+      "location": [
+        17.8,
+        14.75
+      ],
+      "sprite": {
+        "resource": "fine:blocker",
+        "scale": [
+          2.6,
+          2.3
+        ]
+      },
+      "collision": {
+        "shape": {
+          "box": [
+            2.6,
+            2.3
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "desk": {
+      "name": "Ada's Desk",
+      "location": [
+        22.65,
+        14.45
+      ],
+      "sprite": {
+        "resource": "fine:blocker",
+        "scale": [
+          10.3,
+          1.7
+        ]
+      },
+      "collision": {
+        "shape": {
+          "box": [
+            10.3,
+            1.7
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "telescope": {
+      "name": "Telescope",
+      "location": [
+        29.2,
+        14.15
+      ],
+      "sprite": {
+        "resource": "fine:blocker",
+        "scale": [
+          2.4,
+          0.7
+        ]
+      },
+      "collision": {
+        "shape": {
+          "box": [
+            2.4,
+            0.7
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "front_books": {
+      "name": "Books on the Floor",
+      "location": [
+        10.6,
+        16.95
+      ],
+      "sprite": {
+        "resource": "fine:blocker",
+        "scale": [
+          5.2,
+          2.1
+        ]
+      },
+      "collision": {
+        "shape": {
+          "box": [
+            5.2,
+            2.1
+          ]
+        },
+        "group": "obstacle"
+      }
+    }
+  }
+}

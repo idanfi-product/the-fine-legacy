@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "format": { "version": "1" },
+    "scene": { "id": "canal", "name": "Amsterdam - Clock Shop on the Canal" },
+    "revision": { "number": 1, "written": "2026-12-24T22:20:02.609Z", "by": "author" }
+  },
+  "packs": { "manifests": ["packs/fine/pack.json", "packs/canal/pack.json"] },
+  "layers": {
+    "art": { "resource": "canal:background", "area": { "x": 0, "y": 0, "width": 32, "height": 18 } }
+  },
+  "camera": {
+    "bounds": { "x": 0, "y": 0, "width": 32, "height": 18 },
+    "view": { "location": [16, 9], "verticalTiles": 18 }
+  },
+  "spawnPoints": { "start": { "location": [19.6, 16.9], "facing": "e", "default": true } },
+  "entities": {
+    "floor_north": {
+      "name": "Floor edge, north",
+      "location": [16, 7.15],
+      "collision": { "shape": { "box": [32, 14.3] }, "group": "obstacle" }
+    },
+    "floor_south": {
+      "name": "Floor edge, south",
+      "location": [16, 18.35],
+      "collision": { "shape": { "box": [32, 1] }, "group": "obstacle" }
+    },
+    "floor_west": {
+      "name": "Floor edge, west",
+      "location": [8, 9],
+      "collision": { "shape": { "box": [20, 20] }, "group": "obstacle" }
+    },
+    "floor_east": {
+      "name": "Floor edge, east",
+      "location": [32.6, 9],
+      "collision": { "shape": { "box": [20, 20] }, "group": "obstacle" }
+    },
+    "brouwer": {
+      "name": "Mevrouw Brouwer",
+      "location": [25.35, 17.825],
+      "sprite": { "resource": "canal:brouwer", "scale": [1.4883, 1.4883] }
+    },
+    "spinoza": {
+      "name": "Spinoza",
+      "location": [13.1, 14.05],
+      "sprite": { "resource": "canal:spinoza", "scale": [1.376, 1.376] }
+    }
+  },
+  "player": {
+    "fine:player": {
+      "location": [19.6, 16.9],
+      "name": "David's grandchild",
+      "sprite": { "resource": "fine:hero", "scale": [2.032, 2.032] },
+      "collision": { "shape": { "box": [1.3, 0.6] }, "group": "player" },
+      "movement": { "speed": 7.25, "blockedBy": ["obstacle"] }
+    }
+  }
+}

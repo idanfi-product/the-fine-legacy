@@ -1,0 +1,788 @@
+// The Fine Legacy: the interface around the picture. Menu, saving, hints, first
+// tips, speech text, "look around" and map names. index.html calls it once with
+// the game's own functions and then through the hooks returned at the bottom.
+(function () {
+    'use strict';
+
+    const params = new URLSearchParams(location.search);
+    const DEV = params.has('dev');
+    document.documentElement.classList.toggle('dev', DEV);
+
+    // Test addresses start clean and leave the player's saved game alone.
+    const SAVES = !(DEV || params.has('skip')) || params.has('continue');
+    const SAVE_KEY = 'fineLegacy.save';
+
+    const store = {
+        get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } },
+        set(key, value) { try { localStorage.setItem(key, value); } catch (e) {} },
+        remove(key) { try { localStorage.removeItem(key); } catch (e) {} }
+    };
+
+    // =====================================================================
+    // HINTS. The first step that isn't done yet is the one the player gets
+    // help with: done(flags, bag). Each has a nudge, a clearer hint, and the answer.
+    // =====================================================================
+    const HINTS = [
+        // Act I
+        { done: f => f.keyTaken, say: ["Somebody in Grandpa's studio is hiding something in plain sight.", 'Look the giant stone mask in the eye. The left one.', 'Pick up the Giant Stone Mask. You get an iron key.'] },
+        { done: f => f.hoistUnlocked, say: ['An iron key has to open something made of iron.', 'Out in the courtyard, the crane has a locked control box.', 'In the courtyard, use the Iron Key on the Gantry Crane Hoist.'] },
+        { done: f => f.slabLifted, say: ['The crate in the courtyard has something heavy on top.', 'The crane is unlocked now. That is what cranes are for.', 'Use the Gantry Crane Hoist, without the key this time.'] },
+        { done: f => f.crateOpened, say: ['The slab is off. What was it sitting on?', 'The 1948 crate has waited long enough.', 'Open the 1948 Shipping Crate.'] },
+        { done: f => f.ironstonePlaced, say: ['One of the figures in the studio is holding up nothing at all.', "The ironstone from the crate would fit in somebody's hands.", 'In the studio, use the Rough Ironstone on the Carved Basalt Figure.'] },
+        { done: f => f.journalRead, say: ['You have a key to a flat, but where is the flat?', 'The crate held a family journal too.', 'Open the Family Journal in your bag.'] },
+        { done: f => f.kilkennyVisited, say: ['The journal names a place far to the south.', 'There is an old map in your bag, and it has a new mark on it.', 'Open the Old Map and choose Johannesburg. Then open the Entrance.'] },
+        { done: f => f.hazelNoteFound, say: ['Something in the flat does not hang quite right.', 'Have a look behind the crooked photograph.', 'Pull the Crooked Photograph.'] },
+        { done: f => f.blankPageFound, say: ["Hazel's note says where Arthur left his letter.", 'The drawer of the writing desk is open a crack.', 'Open the Writing Desk.'] },
+        { done: f => f.liliesleafOpen, say: ["A blank page isn't always blank. Hazel says to keep it warm.", 'The desk lamp gets hot when it is on.', 'Use the Desk Lamp to switch it on. Then use the Blank Page on the Desk Lamp.'] },
+        { done: f => f.liliesleafVisited, say: ["Arthur's letter tells you where to go next.", 'The farm is on your map now.', 'Open the Old Map and choose Liliesleaf.'] },
+        { done: f => f.shedOpened, say: ["The shed wants four numbers. Arthur's letter is about a year.", 'Which year did David and Arthur leave together? It is on the crate at home.', 'Open the Shed Door and choose 1948.'] },
+        { done: f => f.planFound, say: ['Hazel wrote: "Always under the thing you\'re standing on."', 'The middle veranda step sounds hollow, and you have a trowel.', 'Use the Pointing Trowel on the Veranda Steps.'] },
+        { done: f => f.act1Complete, say: ['You found a plan. Have you read it?', 'It is in your bag.', 'Open the Escape Plan, then continue to London.'] },
+        // Act II
+        { done: f => f.undergroundVisited, say: ['The plan leads to London.', 'London is on your map.', 'Open the Old Map and choose London.'] },
+        { done: f => f.homeVisited, say: ["Grandpa's plan said: the family's house first.", 'The house is just up the stairs from the station.', 'Open the Way Out.'] },
+        { done: f => f.notesTaken, say: ['Somebody left a message where every visitor would see it.', 'Look at the mantelpiece, above the fire.', 'In the family home, pick up the Envelope.'] },
+        { done: f => f.notesRead, say: ["Grandpa's notes are written strangely. Try looking at them another way round.", 'What turns writing back to front?', 'In the family home, use the Transit Notes on the Mirror.'] },
+        { done: f => f.sixpenceTaken, say: ['The trains need a ticket, and the machine only takes old coins.', "Grandpa's coat still hangs in the hall. Something heavy is in the pocket.", 'In the family home, open the Old Overcoat.'] },
+        { done: f => f.ticketBought, say: ['You have an old coin. Who still takes old coins?', 'The red ticket machine in the station does.', 'In the Underground, use the Old Sixpence on the Ticket Machine.'] },
+        { done: f => f.trainPhase || f.museumOpen, say: ['You have a ticket. Now you need the way.', 'The transit notes give the line, the direction and the number of stops.', 'Use the Line Map. Choose the red line, east, then Tottenham Court Road.'] },
+        { done: f => f.trainPhase === 'here' || f.museumOpen, say: ['You know the way now. All you need is a train.', 'It stops right at this platform, so stay close.', 'Wait in the Underground. The train comes in a few seconds.'] },
+        { done: f => f.museumOpen, say: ['There is a train at the platform.', 'Its doors are open, but not for long.', 'In the Underground, use the Open Train Doors. If you miss it, another one comes.'] },
+        { done: f => f.glassesTaken, say: ['There is something in the Museum that is too small to read.', 'Grandpa left his reading glasses at the family home, in the hall.', 'In the family home, pick up what is in the Brass Bowl.'] },
+        { done: f => f.shelfRead, say: ["One of the figures in the Museum looks a lot like Grandpa's.", 'The card beside it is tiny. You have his glasses.', "In the Museum, use Grandpa's Glasses on the Small Card."] },
+        { done: f => f.vaultOpen, say: ['The staff door is locked, but somebody is behind it.', 'Ring the intercom. It will want a shelf number.', 'Use the Intercom and say: Fine. Shelf 40.'] },
+        { done: f => f.caseOpened, say: ['Mr. Pemberton wants proof that you are family.', "Arthur's old travelling case is still at the family home.", 'In the family home, open the Travel Case.'] },
+        { done: f => f.familyProven, say: ['How did Arthur get away? Mr. Pemberton knows the answer. Do you?', 'What you found in the travel case was his disguise.', "In the Archives, give the Priest's Collar to Mr. Pemberton."] },
+        { done: f => f.envelopeTaken, say: ['Mr. Pemberton trusts you now. You came for something on a shelf.', 'It was shelf 40.', 'In the Archives, pick up what is on Shelf 40.'] },
+        { done: f => f.stampSteamed, say: ["That's a lot of glue for one stamp.", "Steam loosens glue, and Mr. Pemberton's kettle never stops.", 'In the Archives, use the Stamped Envelope on the Copper Kettle.'] },
+        { done: f => f.passageComplete, say: ['There was a letter in that envelope.', 'It is in your bag now.', "Open Grandpa's Letter."] },
+        // Act III
+        { done: f => f.streetVisited || f.doorNoteRead, say: ['The second stamp was Dutch.', 'Amsterdam is on your map.', 'Open the Old Map and choose Amsterdam.'] },
+        { done: f => f.doorNoteRead, say: ['The brown door is locked, but somebody left a message on it.', 'Read the note. It says who has the key.', 'In Van Bree Straat, look at the Note on the Door.'] },
+        { done: f => f.saddleTaken, say: ['The key is at the clock shop, under a cat who has no reason to move. Find him something warmer.', 'One of the bicycles in the street is dressed for winter.', 'In Van Bree Straat, pick up the Woolly Saddle Cover.'] },
+        { done: f => f.catMoved, say: ['You have something soft and warm. Who would like that?', 'Spinoza is asleep in the clock shop, by the canal.', 'In the clock shop, use the Sheepskin on Spinoza the Cat.'] },
+        { done: f => f.keyFound, say: ['Spinoza has moved. What was he lying on?', 'There is a key where the cat was.', 'In the clock shop, pick up the Key Under the Cat.'] },
+        { done: f => f.doorOpened, say: ['You have the key to your old front door.', 'Back in the street, the brown door is waiting.', 'In Van Bree Straat, use the Souterrain Key on the Souterrain Door.'] },
+        { done: f => f.timetableTaken, say: ['You need to get to school. How did you use to get there?', 'The timetable still hangs on the wall of the old room.', 'In the old room, pick up the School Shuttle Timetable.'] },
+        { done: f => f.scriptTaken, say: ["You'll need something for the drama room. You never handed it in.", 'It is on the desk in the old room.', 'In the old room, pick up the Drama Script.'] },
+        { done: f => f.diaryRead, say: ['Three shuttles, and only one was yours. You used to write everything down.', 'The old computer still works.', 'In the old room, use the Old Computer.'] },
+        { done: f => f.schoolOpen, say: ['The diary says which shuttle was yours.', 'It was the last one. Wait for it at the iron post in the street.', 'In Van Bree Straat, use the Shuttle Stop and choose the 8:20.'] },
+        { done: f => f.scriptOrdered, say: ['The play takes one whole day, but the pages are out of order.', 'The day starts at midnight. Put the pages on the stand in the order of the hours.', 'Use the Script Stand. Choose the suitcase, the ship and the sunrise, the ice cream, then Grandfather.'] },
+        { done: f => f.curtainOpen, say: ['Every page has its own hour, and every hour has its own colour.', 'The script says what each page feels like: night, a shell, warm sun, a brick wall in the evening.', 'Use the Lighting Desk. Choose blue, pink, yellow, then red.'] },
+        { done: f => f.daniLetterTaken, say: ['The curtain is open. Look at the stage.', 'Somebody left an envelope there.', "In the drama room, pick up Dani's Envelope."] },
+        { done: f => f.act3Complete, say: ['You have a letter from Dani.', 'It is in your bag.', "Open Dani's Letter."] },
+        // Act IV
+        { done: f => f.daniVisited, say: ["Dani's letter came from across the ocean.", 'New York is on your map.', 'Open the Old Map and choose New York.'] },
+        { done: f => f.fridgeRead || f.passFound, say: ['Dani has a festival pass for you, filed somewhere safe.', 'Dani wrote down where, and stuck it up in the kitchen.', "In Dani's apartment, look at the Fridge."] },
+        { done: f => f.passFound, say: ["The pass is filed under what was always on Grandpa's sleeves.", 'He was a sculptor. One of the records has the right word in its title.', "In Dani's apartment, use the Record Shelf and choose 'Dust on My Sleeves'."] },
+        { done: f => f.festivalVisited, say: ['You have a pass. Where does it let you in?', "The film festival is a subway ride from Dani's front door.", "Open Dani's Front Door and choose the film festival."] },
+        { done: f => f.passShown, say: ['Somebody at the festival decides who gets past the rope.', 'The doorkeeper asked to see a pass, and you have one.', 'At the festival, give the Festival Pass to the Doorkeeper.'] },
+        { done: f => f.reelTaken, say: ['The film came in a round tin, and somebody tidied it up.', 'The popcorn stand wobbles. What is it standing on?', 'At the festival, pick up the Round Tin under the popcorn stand.'] },
+        { done: f => f.cassetteTaken, say: ['You have the picture, but it is silent. The sound was on an old tape.', 'The tape is still in your old room in Amsterdam.', "Open the Old Map and go to Amsterdam. In the old room, open the Cassette Player."] },
+        { done: (f, bag) => f.reelGiven || bag.includes('soundReel'), say: ['You have the picture and the sound, but not together.', 'The booth at the festival has a machine that joins them.', 'At the festival, use the Projection Booth.'] },
+        { done: f => f.reelGiven, say: ['The film is whole again. Somebody is waiting for it.', 'The doorkeeper has a full cinema and a white wall.', 'At the festival, give the Film Reel with Sound to the Doorkeeper.'] },
+        { done: f => f.scarsdaleVisited, say: ['The doorkeeper gave you an address.', 'It is in Scarsdale, a train ride from the festival.', 'At the festival, open the Exit Doors and choose Scarsdale.'] },
+        { done: f => f.mailRead || f.schoolBoxFound, say: ['The school things are in the study, but in which box?', 'Somebody sent a card about it.', 'In Scarsdale, open the Mailbox.'] },
+        { done: f => f.schoolBoxFound, say: ['The card says: the box with the picture of what stopped here every morning.', 'Look at the sign by the road. What stops there?', 'In the study in Scarsdale, open the Big Carton and choose the bus. The study is through the Front Door, then the Hall.'] },
+        { done: f => f.poppyVisited, say: ['The yearbook has a star chart in it. Who in the family reads the stars?', 'Poppy lives in Boston.', 'Open the Old Map and choose Boston.'] },
+        { done: f => f.laidPlan, say: ['Poppy needs four papers, one for every part of the journey.', 'The first is how it all began, at the farm near Johannesburg.', "In Poppy's house, use the Escape Plan on the Chart Table."] },
+        { done: f => f.laidNotes, say: ['The next paper is about getting across, by way of London.', 'Grandpa wrote it backwards.', "In Poppy's house, use the Transit Notes on the Chart Table."] },
+        { done: f => f.laidScript, say: ['The next paper comes from your school in Amsterdam.', 'It has stage directions.', "In Poppy's house, use the Drama Script on the Chart Table."] },
+        { done: f => f.laidYearbook, say: ['The last paper comes from the school in Scarsdale.', 'It was in the box with the bus.', "In Poppy's house, use the Heathcote Yearbook on the Chart Table."] },
+        { done: f => f.chartJoined, say: ['All four papers are on the table. Now join them the way the story goes.', 'Think of the order you travelled in, from the very beginning.', 'Use the Chart Table. Choose Johannesburg, London, Amsterdam, then New York.'] },
+        { done: f => f.act4Complete, say: ["Poppy's chart is finished. Have you read it?", 'It is in your bag.', "Open Poppy's Star Chart."] },
+        // Act V
+        { done: f => f.jerusalemVisited, say: ['The line on the chart goes through one more city before the desert.', 'Jerusalem is on your map.', 'Open the Old Map and choose Jerusalem.'] },
+        { done: f => f.toolsTraded, say: ["The merchant has something of Grandpa's, and he doesn't want money for it.", 'Ask him for the little tools. He wants three true things from your own journey.', 'Talk to the Merchant and ask for the tools. Answer: a priest, another stamp, a philosopher.'] },
+        { done: f => f.rishponVisited, say: ['The merchant told you who needs help with a lock.', 'Reut is in Rishpon, and there is a bus.', 'In Jerusalem, use the Arch to the Buses and choose Rishpon.'] },
+        { done: f => f.dialsSolved, say: ['Three dials, three numbers. You have seen all of them on the way.', 'The year is on the crate, the shelf was at the Museum, and the stops were on the red line.', 'In Rishpon, use the Wall Mechanism. Choose 1948, 40, then 3.'] },
+        { done: f => f.eilatVisited, say: ['The brass part has a place name scratched on the back.', 'Eilat, by the sea. There is a bus.', 'In Rishpon, use the Bicycle to the Bus and choose Eilat.'] },
+        { done: f => f.whistleTaken, say: ['Somebody in the water has something you need. How do you call him?', 'Something for calling him is hanging at the diving hut.', 'On the beach, pick up the Whistle.'] },
+        { done: f => f.boardRead || f.lensFound, say: ['You have a whistle, but there are rules about it.', 'They are written up on the beach.', 'On the beach, look at the Beach Board.'] },
+        { done: f => f.lensFound, say: ['You know how to call the dolphin. He is out there.', 'The board says: two short, one long.', 'On the beach, use the Brass Whistle on the Sea and choose two short, one long.'] },
+        { done: f => f.domeOpen, say: ['The observatory door has no handle, only a hole with teeth.', "Reut's lock gave you something with teeth.", 'On the beach, use the Brass Part on the Observatory Door.'] },
+        { done: f => f.partFitted, say: ['The control desk has three empty sockets.', 'One of them has teeth. You have just used something that fits.', 'In the observatory, use the Brass Part on the Control Desk.'] },
+        { done: f => f.lensFitted, say: ['The desk still needs something made of glass.', 'The dolphin gave it back to you.', 'In the observatory, use the Telescope Lens on the Control Desk.'] },
+        { done: f => f.deskCalibrated, say: ["'Calibrate last', it says on the desk. It is last now.", 'It is a job for very small tools.', 'In the observatory, use the Calibration Tools on the Control Desk.'] },
+        { done: f => f.cabinetOpen, say: ['The telescope is awake. Where should it look?', "Poppy's chart shows a figure with its arms up. What matters is what it carries.", 'Use the Big Telescope. Choose the figure with its arms up, then the one it holds up.'] },
+        { done: f => f.starTaken, say: ['The cabinet is open.', 'Something inside it is glowing.', 'In the observatory, pick up the Stone Star.'] },
+        // Epilogue
+        { done: f => f.homeAgain, say: ['The star is for the hands that are already full. You know whose they are.', 'It is time to go home.', "Open the Old Map and choose Ma'ayan Baruch."] },
+        { done: f => f.starPlaced, say: ['The figure in the studio has been holding up a stone all this time.', 'The stone star belongs on top of it.', 'In the studio, use the Stone Star on the Carved Basalt Figure.'] },
+        { done: f => f.gameComplete, say: ['There is one last page to read.', 'It is in your bag.', "Open Grandpa's Last Page."] },
+        // After the credits
+        { done: () => false, say: ['That was the whole story. There is nothing left to solve.', 'Stay as long as you like. The map still works.', 'To play it again, open the Menu and choose New game.'] }
+    ];
+    // Rooms from the first version of the story have no hints.
+    const NO_HINTS = ['club', 'library', 'archive', 'shop'];
+
+    window.FineUI = function (game) {
+        const { engine, flags, ITEMS, ROOMS, voice, canvas } = game;
+        const el = (id) => document.getElementById(id);
+        const frame = el('scumm-frame');
+        const wrap = el('viewport-wrap');
+        const coarse = matchMedia('(pointer: coarse)').matches;
+        const calm = matchMedia('(prefers-reduced-motion: reduce)');
+        const Tap = coarse ? 'Tap' : 'Click';
+        const html = game.escapeHtml;
+
+        function add(parent, tag, props) {
+            const node = Object.assign(document.createElement(tag), props);
+            parent.appendChild(node);
+            return node;
+        }
+        function button(parent, label, className, press) {
+            const b = add(parent, 'button', { type: 'button', className, innerHTML: label });
+            b.addEventListener('click', press);
+            return b;
+        }
+
+        // =================================================================
+        // SAVING: one slot, written whenever the story is standing still
+        // =================================================================
+        let saving = SAVES;
+        let started = false;
+        let lastSave = '';
+        let sinceSave = 0;
+        let choicesBefore = false;
+
+        // A letter, a choice or the menu may be open: whatever they lead to can be reached again.
+        // Not between the lines of a scene: its end may still hand something over.
+        const quiet = () => started && !engine.intro && !engine.journey && !engine.credits &&
+            !engine.editMode && !engine.lineQueue.length && !engine.afterLines;
+
+        function save() {
+            if (!saving || !quiet()) return;
+            const p = engine.player;
+            const text = JSON.stringify({
+                version: 1, room: engine.currentRoomId, x: Math.round(p.x), y: Math.round(p.y), facing: p.facing,
+                flags, inventory: engine.inventory
+            });
+            if (text === lastSave) return;
+            lastSave = text;
+            store.set(SAVE_KEY, text);
+        }
+
+        // Anything odd in a save makes it no save at all.
+        function readSave() {
+            if (!SAVES) return null;
+            try {
+                const s = JSON.parse(store.get(SAVE_KEY));
+                if (!s || s.version !== 1 || !Object.hasOwn(ROOMS, s.room) || !Array.isArray(s.inventory)) return null;
+                if (!s.flags || typeof s.flags !== 'object' || ![s.x, s.y].every(Number.isFinite)) return null;
+                return s;
+            } catch (e) { return null; }
+        }
+
+        function resume(s) {
+            for (const [key, value] of Object.entries(s.flags)) {
+                if (key !== '__proto__' && (value === null || typeof value !== 'object')) flags[key] = value;
+            }
+            engine.inventory = [...new Set(s.inventory)].filter(id => Object.hasOwn(ITEMS, id));
+            game.leaveIntro();
+            game.loadRoom(s.room, { x: s.x, y: s.y, facing: s.facing === -1 ? -1 : 1 });
+            game.renderInventory();
+            started = true;
+        }
+
+        function newGame() {
+            saving = false;
+            store.remove(SAVE_KEY);
+            location.reload();
+        }
+
+        // A button that asks once more before it erases anything.
+        function sure(b, action) {
+            let asked = false;
+            const label = b.innerHTML;
+            b.addEventListener('click', () => {
+                if (asked) { action(); return; }
+                asked = true;
+                b.innerHTML = 'Erase the saved game?';
+                b.focus();
+                b.addEventListener('blur', () => { asked = false; b.innerHTML = label; }, { once: true });
+            });
+        }
+
+        addEventListener('pagehide', save);
+        document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+
+        // =================================================================
+        // TITLE: Continue and New game, when there is something to continue
+        // =================================================================
+        const titleMenu = add(frame, 'div', { id: 'title-menu', hidden: true });
+        wrap.after(titleMenu);
+        const skipBtn = button(wrap, 'Skip', 'bar-btn', () => {
+            if (engine.intro) game.finishIntro();
+            else game.skipLine();
+        });
+        skipBtn.id = 'skip-btn';
+        skipBtn.hidden = true;
+
+        function titleScreen() {
+            const s = readSave();
+            if (!s) return;
+            titleMenu.hidden = false;
+            const go = button(titleMenu, `Continue: ${html(ROOMS[s.room].title)}`, '', () => {
+                titleMenu.hidden = true;
+                try { resume(s); } catch (e) { console.error(e); newGame(); }
+            });
+            const fresh = add(titleMenu, 'button', { type: 'button', innerHTML: 'New game' });
+            sure(fresh, () => {
+                store.remove(SAVE_KEY);
+                titleMenu.hidden = true;
+                game.openCurtain();
+            });
+            go.focus({ preventScroll: true });
+        }
+
+        // =================================================================
+        // SPEECH AND PLACE NAMES
+        // =================================================================
+        const speech = add(wrap, 'div', { id: 'speech' });
+        speech.setAttribute('aria-live', 'polite');
+        const banner = add(wrap, 'div', { id: 'banner' });
+        const spots = add(wrap, 'div', { id: 'spots', hidden: true });
+        let view = { x: 0, y: 0, w: 1, h: 1 };  // where the picture is inside its box
+        let speechBox = { key: null, w: 0, h: 0 };
+        let speechShown = false;
+        let bannerShown = false;
+
+        // The panel is drawn in pixels of a 320-wide screen. Each is a whole number of the display's own.
+        const whole = (px) => {
+            const d = window.devicePixelRatio || 1;
+            return Math.max(1, Math.floor(px * d + 0.01)) / d;
+        };
+        const css = (name, px) => document.documentElement.style.setProperty(name, px + 'px');
+        let unit = 0;
+        let barFits = '';
+        function measure() {
+            const upright = matchMedia('(max-width: 700px) and (orientation: portrait)').matches;
+            const sideways = matchMedia('(max-height: 500px) and (orientation: landscape)').matches;
+            unit = whole(upright ? innerWidth / 190 : sideways ? innerHeight / 240 : Math.min(innerWidth / 320, innerHeight / 238));
+            css('--u', unit);
+            css('--read', Math.max(whole(1.5), upright || sideways ? unit : whole(unit * 0.84)));
+            view = { x: canvas.offsetLeft, y: canvas.offsetTop, w: canvas.offsetWidth || 1, h: canvas.offsetHeight || 1 };
+            css('--map-say', whole(upright || sideways ? 1 : unit / 2));
+            css('--say', Math.max(whole(1.5), whole(view.w / 430)));
+            const slot = grid.firstElementChild;
+            if (slot) css('--icon', whole(Math.max(0.5, Math.min(slot.clientWidth / 46, slot.clientHeight / 32))));
+            speechBox.key = null;
+            barFits = '';
+            fitSentence();
+            if (!spots.hidden) showSpots();
+            if (engine.modalOpen) layoutMap();
+        }
+
+        // A long sentence takes smaller letters, then two lines.
+        const sentence = el('sentence-display');
+        function fitSentence() {
+            const key = sentence.textContent + sentence.clientWidth;
+            if (key === barFits) return;
+            sentence.className = sentence.classList.contains('doing') ? 'doing' : '';
+            const fits = () => sentence.scrollWidth <= sentence.clientWidth;
+            if (!fits()) {
+                sentence.classList.add('fit-1');
+                sentence.style.setProperty('--fit', whole(unit * 0.7) + 'px');
+                if (!fits()) {
+                    sentence.classList.replace('fit-1', 'fit-2');
+                    sentence.style.setProperty('--fit', whole(Math.max(unit * 0.6, 1.5)) + 'px');
+                }
+            }
+            barFits = sentence.textContent + sentence.clientWidth;
+        }
+
+        // x, y: the point just above the speaker's head, in picture units (640x360).
+        function drawSpeech(text, x, y, colour) {
+            const near = Math.round(Math.min(x, 640 - x) / 20); // how close the speaker is to a side
+            const key = text + near;
+            if (speechBox.key !== key) {
+                // Narrower near the sides, so the words stay over the speaker.
+                const widest = view.w * (view.w < 520 ? 0.96 : 0.66);
+                const least = view.w < 520 ? widest : Math.min(widest, Math.max(view.w * 0.42, 300));
+                speech.style.maxWidth = Math.max(least, Math.min(widest, near * 40 / 640 * view.w)) + 'px';
+                speech.textContent = text;
+                speechBox = { key, w: speech.offsetWidth, h: speech.offsetHeight };
+            }
+            const { w, h } = speechBox;
+            const cx = Math.max(w / 2 + 6, Math.min(view.w - w / 2 - 6, x / 640 * view.w));
+            const top = Math.max(6, Math.min(view.h - h - 6, y / 360 * view.h - 6 - h));
+            speech.style.color = colour;
+            speech.style.transform = `translate(${Math.round(view.x + cx - w / 2)}px, ${Math.round(view.y + top)}px)`;
+            speech.style.visibility = 'visible';
+        }
+
+        function drawBanner(text, alpha) {
+            if (banner.textContent !== text) banner.textContent = text;
+            banner.style.opacity = alpha;
+            banner.style.transform = `translate(${Math.round(view.x + (view.w - banner.offsetWidth) / 2)}px, ${Math.round(view.y + 10)}px)`;
+            banner.style.visibility = 'visible';
+        }
+
+        // =================================================================
+        // NAMES THAT DON'T COLLIDE, for the map and for look around
+        // =================================================================
+        // Each mark's .tag goes to the first free place around it; with none, it waits for a hover.
+        function placeTags(marks, width, height) {
+            const taken = marks.map(m => ({ l: m.x - 8, t: m.y - 8, r: m.x + 8, b: m.y + 8 }));
+            const hits = (a, b) => a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t;
+            let missing = 0;
+            marks.forEach((m, i) => {
+                const w = m.tag.offsetWidth;
+                const h = m.tag.offsetHeight;
+                const places = [[12, -h / 2], [-w - 12, -h / 2], [-w / 2, 12], [-w / 2, -h - 12],
+                    [10, 6], [10, -h - 6], [-w - 10, 6], [-w - 10, -h - 6]];
+                const box = ([dx, dy]) => ({ l: m.x + dx, t: m.y + dy, r: m.x + dx + w, b: m.y + dy + h });
+                const fits = (p) => {
+                    const b = box(p);
+                    return b.l >= 2 && b.t >= 2 && b.r <= width - 2 && b.b <= height - 2 && !taken.some((o, k) => k !== i && hits(b, o));
+                };
+                const best = places.find(fits);
+                const [dx, dy] = best || [Math.max(2 - m.x, Math.min(width - 2 - w - m.x, -w / 2)), m.y > height / 2 ? -h - 12 : 12];
+                m.tag.style.transform = `translate(${dx}px, ${dy}px)`;
+                m.tag.classList.toggle('off', !best);
+                if (best) taken.push(box(best)); else missing++;
+            });
+            return missing;
+        }
+
+        function layoutMap() {
+            const map = document.querySelector('#modal-content .map-wrap');
+            if (!map) return;
+            const pins = [...map.querySelectorAll('.map-pin')].filter(p => p.firstElementChild);
+            pins.forEach(p => p.firstElementChild.classList.add('tag'));
+            const missing = placeTags(pins.map(p => ({ tag: p.firstElementChild, x: p.offsetLeft + 8, y: p.offsetTop + 8 })), map.clientWidth, map.clientHeight);
+            // Too crowded or too small to aim at: the open places as a list as well.
+            const list = document.querySelector('#modal-content .map-list');
+            const open = pins.filter(p => !p.disabled);
+            const wanted = (missing > 0 || map.clientWidth < 520) && open.length > 0;
+            if (wanted && !list) {
+                const made = document.createElement('div');
+                made.className = 'map-list';
+                open.forEach(p => button(made, html(p.textContent), 'map-go', () => p.click()));
+                map.after(made);
+            } else if (!wanted && list) list.remove();
+        }
+
+        // =================================================================
+        // LOOK AROUND: every clickable thing, named. Also works by keyboard.
+        // =================================================================
+        function showSpots() {
+            spots.innerHTML = '';
+            const marks = [];
+            for (const s of ROOMS[engine.currentRoomId].hotspots) {
+                // A visible part of the spot, near its middle (others may lie on top).
+                let at = null;
+                for (const [a, b] of [[.5, .5], [.5, .3], [.5, .7], [.3, .5], [.7, .5], [.2, .2], [.8, .2], [.2, .8], [.8, .8]]) {
+                    const x = s.x + s.w * a;
+                    const y = s.y + s.h * b;
+                    if (x > 8 && x < 632 && y > 8 && y < 352 && game.findHotspotAt({ x, y }) === s) { at = { x, y }; break; }
+                }
+                if (!at) continue;
+                const x = view.x + at.x / 640 * view.w;
+                const y = view.y + at.y / 360 * view.h;
+                const b = button(spots, '', '', () => { hideSpots(); game.actOn(s); });
+                b.style.left = x + 'px';
+                b.style.top = y + 'px';
+                for (const type of ['pointerenter', 'focus']) b.addEventListener(type, () => { engine.hoveredSpot = s; game.updateSentenceBar(); });
+                marks.push({ tag: add(b, 'span', { className: 'tag', textContent: s.name }), x, y });
+            }
+            spots.hidden = false;
+            lookBtn.classList.add('on');
+            placeTags(marks, wrap.clientWidth, wrap.clientHeight);
+        }
+
+        function hideSpots() {
+            if (spots.hidden) return;
+            spots.hidden = true;
+            spots.innerHTML = '';
+            lookBtn.classList.remove('on');
+            engine.hoveredSpot = null;
+            game.updateSentenceBar();
+        }
+
+        function toggleSpots() {
+            if (spots.hidden && canOpen()) showSpots();
+            else hideSpots();
+        }
+
+        // =================================================================
+        // FIRST TIPS: one at a time, gone as soon as the player has done it
+        // =================================================================
+        const TIPS = [
+            { id: 'walk', text: `${Tap} the floor to walk.` },
+            { id: 'look', text: coarse ? 'Tap something in the picture to take a look at it.' : 'Point at something to see its name. Click it to take a look.' },
+            { id: 'verb', text: `To do more, ${Tap.toLowerCase()} one of the words under the picture first. Try <b class="verb">Open</b>, then your card.` },
+            { id: 'help', text: 'Stuck? <b>Hint</b> gives you a nudge. <b>Look around</b> names everything.' }
+        ];
+        const tip = add(wrap, 'div', { id: 'tip', hidden: true });
+        const tipText = add(tip, 'span', {});
+        button(tip, '&times;', '', endTips).setAttribute('aria-label', 'Close the tips');
+        const tipsDone = new Set();
+        let tipsOn = false;
+        let tipNow = null;
+        let tipAge = 0;
+
+        function endTips() {
+            tipsOn = false;
+            tip.hidden = true;
+            store.set('fineLegacy.tips', 'done');
+        }
+        function did(what) { tipsDone.add(what); }
+        function updateTips(dt) {
+            if (!tipsOn) return;
+            tipAge += dt;
+            const next = TIPS.find(t => !tipsDone.has(t.id));
+            if (!next || (next.id === 'help' && tipNow === next && tipAge > 12)) { endTips(); return; }
+            if (next !== tipNow) {
+                tipNow = next;
+                tipAge = 0;
+                tipText.innerHTML = next.text;
+            }
+            tip.hidden = engine.banner.timer > 0 || engine.modalOpen || !!engine.choicesOpen || !!engine.journey || !spots.hidden;
+        }
+
+        // =================================================================
+        // HINTS, HELP AND MENU
+        // =================================================================
+        const seen = new Map(); // how far the player has read each hint
+        let voiceHeld = false;
+
+        function pause(on) {
+            if (!!engine.paused === on) return;
+            engine.paused = on;
+            if (on) {
+                voiceHeld = !voice.audio.paused;
+                voice.audio.pause();
+                if (voice.supported) speechSynthesis.pause();
+            } else {
+                if (voiceHeld && voice.speaking) voice.audio.play().catch(() => {});
+                if (voice.supported) speechSynthesis.resume();
+            }
+        }
+
+        const canOpen = () => started && !engine.modalOpen && !engine.intro && !engine.journey && !engine.editMode;
+
+        function showHint() {
+            const step = NO_HINTS.includes(engine.currentRoomId) ? null : HINTS.find(h => !h.done(flags, engine.inventory));
+            if (!step) {
+                game.showModal(`<h2>A hint</h2><p>No hint for this one. Look at everything, and try your things on whatever looks lonely.</p>
+                    <div class="modal-btns"><button class="ed-btn primary" data-close>Back to it</button></div>`);
+                pause(true);
+                return;
+            }
+            const count = Math.min(step.say.length, seen.get(step) || 1);
+            seen.set(step, count);
+            const more = ['', 'A bigger hint', 'Just tell me'][count];
+            game.showModal(`<h2>A hint</h2>
+                <div class="hint-steps">${step.say.slice(0, count).map(t => `<p>${html(t)}</p>`).join('')}</div>
+                <div class="modal-btns"><button class="ed-btn primary" data-close>Back to it</button>${count < step.say.length ? `<button class="ed-btn" id="hint-more">${more}</button>` : ''}</div>`);
+            pause(true);
+            const next = el('hint-more');
+            if (next) next.addEventListener('click', () => { seen.set(step, count + 1); showHint(); });
+        }
+
+        function showHelp() {
+            const keys = coarse ? '' : '<li><b>Keys:</b> arrows walk, space skips a line, L looks around, H hint, M menu, V voices, Esc cancels.</li>';
+            game.showModal(`<h2>How to play</h2>
+                <ul class="how">
+                    <li><b>${Tap} the floor</b> to walk. <b>${Tap} a thing</b> to look at it, or a door to go through it.</li>
+                    <li>To do more, choose <b class="verb">a word in the panel</b> first: <b class="verb">Open</b>, then the crate.</li>
+                    <li><b>Your bag</b> is next to the words. ${Tap} an item, then the thing to use it on. ${Tap} the item twice to look at it.</li>
+                    <li><b>Look around</b> names everything in the picture. <b>Hint</b> helps when you're stuck.</li>
+                    ${keys}
+                    <li>The game saves by itself, and a wrong try never ends it.</li>
+                </ul>
+                <div class="modal-btns"><button class="ed-btn primary" data-close>Back to the game</button></div>`);
+            pause(true);
+        }
+
+        const fullLabel = () => {
+            const b = el('menu-full');
+            if (b) b.textContent = document.fullscreenElement ? 'Leave full screen' : 'Full screen';
+        };
+        document.addEventListener('fullscreenchange', fullLabel);
+
+        function showMenu() {
+            if (!canOpen()) return;
+            game.showModal(`<h2>The Fine Legacy</h2>
+                <div class="menu-list">
+                    <button class="ed-btn primary" data-close>Back to the game</button>
+                    <button class="ed-btn" id="menu-voice"></button>
+                    <label class="volume">Volume <input type="range" id="menu-volume" min="0" max="100" step="5"></label>
+                    ${document.fullscreenEnabled ? '<button class="ed-btn" id="menu-full"></button>' : ''}
+                    <button class="ed-btn" id="menu-help">How to play</button>
+                    <button class="ed-btn" id="menu-new">New game</button>
+                </div>`);
+            pause(true);
+            const voiceBtn = el('menu-voice');
+            const label = () => { voiceBtn.textContent = `Voices: ${voice.enabled ? 'on' : 'off'}`; };
+            label();
+            voiceBtn.addEventListener('click', () => { game.setVoice(!voice.enabled); label(); });
+            const slider = el('menu-volume');
+            slider.value = Math.round(volume * 100);
+            slider.addEventListener('input', () => setVolume(slider.value / 100));
+            fullLabel();
+            if (el('menu-full')) el('menu-full').addEventListener('click', () => {
+                (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {});
+            });
+            el('menu-help').addEventListener('click', showHelp);
+            sure(el('menu-new'), newGame);
+        }
+
+        let volume = 1;
+        const kept = parseFloat(store.get('fineLegacy.volume'));
+        if (kept >= 0 && kept <= 1) volume = kept;
+        function setVolume(v) {
+            volume = v;
+            store.set('fineLegacy.volume', String(v));
+            game.applyVolume(v);
+        }
+        game.applyVolume(volume);
+
+        // Buttons on the sentence bar
+        const bar = el('sentence-bar');
+        const left = add(bar, 'div', { className: 'bar-side' });
+        const right = add(bar, 'div', { className: 'bar-side' });
+        bar.prepend(left);
+        button(left, 'Menu', 'bar-btn', showMenu);
+        const lookBtn = button(right, 'Look around', 'bar-btn', toggleSpots);
+        const hintBtn = button(left, 'Hint', 'bar-btn', () => { if (canOpen()) showHint(); });
+
+        // Arrows beside the bag, when there is more than fits
+        const grid = el('inventory-grid');
+        const arrows = document.createElement('div');
+        arrows.id = 'inv-scroll';
+        grid.before(arrows);
+        const page = (dir) => grid.scrollBy({ top: dir * grid.clientHeight / 2, behavior: calm.matches ? 'auto' : 'smooth' });
+        // A hollow arrow, 11 by 16 pixels, drawn as rows of [from, to].
+        const arrow = (flip) => {
+            const rows = [[5, 6], [4, 7], [3, 5, 6, 8], [2, 4, 7, 9], [1, 3, 8, 10], [0, 4, 7, 11], [0, 4, 7, 11], ...Array(7).fill([3, 4, 7, 8]), [3, 8]];
+            const d = rows.map((r, i) => { let p = ''; for (let k = 0; k < r.length; k += 2) p += `M${r[k]} ${flip ? 14 - i : i}h${r[k + 1] - r[k]}v1h${r[k] - r[k + 1]}z`; return p; }).join('');
+            return `<svg viewBox="0 0 11 15" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="${d}"/></svg>`;
+        };
+        const up = button(arrows, arrow(false), '', () => page(-1));
+        const down = button(arrows, arrow(true), '', () => page(1));
+        up.setAttribute('aria-label', 'Earlier items');
+        down.setAttribute('aria-label', 'More items');
+        function updateArrows() {
+            up.disabled = grid.scrollTop < 2;
+            down.disabled = grid.scrollTop + grid.clientHeight > grid.scrollHeight - 4;
+        }
+        grid.addEventListener('scroll', updateArrows);
+
+        let known = null; // what was in the bag last time it was drawn
+        function inventoryDrawn() {
+            if (known && started) engine.inventory.forEach((id, i) => {
+                if (known.has(id)) return;
+                grid.children[i].classList.add('fresh');
+                grid.children[i].scrollIntoView({ block: 'nearest' });
+            });
+            known = new Set(engine.inventory);
+            updateArrows();
+        }
+
+        // =================================================================
+        // POP-UPS: focus goes in, stays in, and comes back
+        // =================================================================
+        const overlay = el('modal-overlay');
+
+        // Cards and letters are read out by whoever wrote them, a paragraph at a time.
+        const LEAD = 0.4;  // seconds before the first paragraph
+        const PAUSE = 0.6; // seconds between two
+        let reader = null; // { box, parts: [{ el, who, text }], at, state, wait, turn, button }
+
+        function spokenText(node) {
+            if (node.dataset.say) return node.dataset.say;
+            const copy = node.cloneNode(true);
+            copy.querySelectorAll('[data-mute]').forEach(n => n.remove());
+            copy.querySelectorAll('br').forEach(n => n.replaceWith(' '));
+            return copy.textContent.replace(/\s+/g, ' ').trim();
+        }
+        function startReading(box) {
+            const card = box.querySelector('.bday-card');
+            const parts = [...box.querySelectorAll('[data-by]')].filter(n => !n.closest('[data-silent]'))
+                .map(n => ({ el: n, who: n.dataset.by, text: spokenText(n) })).filter(p => p.text);
+            if (!card || !parts.length || !voice.enabled) return;
+            const b = button(card, '', 'read-btn', () => {
+                if (reader.state === 'paused') resumeReading();
+                else if (reader.state === 'over') readFrom(0);
+                else pauseReading();
+                label();
+            });
+            card.prepend(b);
+            reader = { box, parts, at: 0, state: 'waiting', wait: LEAD, turn: -1, button: b };
+            label();
+        }
+        function label() {
+            const [mark, name] = { paused: ['\u25b6', 'Go on reading'], over: ['\u21ba', 'Read it again'] }[reader.state] || ['\u275a\u275a', 'Pause the reading'];
+            if (reader.button.title === name) return;
+            reader.button.textContent = mark;
+            reader.button.title = name;
+            reader.button.setAttribute('aria-label', name);
+        }
+        function readFrom(i) {
+            reader.at = i;
+            reader.state = i < reader.parts.length ? 'waiting' : 'over';
+            reader.wait = i ? PAUSE : 0.05;
+            reader.parts.forEach(p => p.el.classList.remove('being-read'));
+            label();
+        }
+        function readPart() {
+            const mine = reader;
+            const part = mine.parts[mine.at];
+            const next = () => { if (reader === mine) readFrom(mine.at + 1); };
+            game.stopVoice();
+            mine.turn = voice.turn;
+            mine.state = 'reading';
+            part.el.classList.add('being-read');
+            showPart(part.el);
+            if (!game.utter(part.text, part.who, next, () => { if (reader === mine) readFrom(mine.parts.length); })) readFrom(mine.parts.length);
+        }
+        // Only when the paragraph is out of sight, so a player who reads ahead isn't pulled about.
+        function showPart(node) {
+            const view = reader.box.getBoundingClientRect();
+            const at = node.getBoundingClientRect();
+            if (at.top >= view.top + 8 && at.bottom <= view.bottom - 8) return;
+            reader.box.scrollBy({ top: at.top - view.top - Math.min(60, view.height * 0.15), behavior: calm.matches ? 'auto' : 'smooth' });
+        }
+        function pauseReading() {
+            reader.halfway = reader.state === 'reading' && voice.turn === reader.turn;
+            reader.state = 'paused';
+            if (!reader.halfway) return;
+            voice.audio.pause();
+            if (voice.supported) speechSynthesis.pause();
+        }
+        function resumeReading() {
+            if (!reader.halfway) { readFrom(reader.at); return; }
+            reader.state = 'reading';
+            if (voice.supported) speechSynthesis.resume();
+            if (voice.audio.src && !voice.audio.ended && !(voice.supported && speechSynthesis.speaking)) voice.audio.play().catch(() => readFrom(reader.at));
+        }
+        function stopReading() {
+            if (!reader) return;
+            const mine = reader.turn === voice.turn; // not somebody else's line
+            reader.parts.forEach(p => p.el.classList.remove('being-read'));
+            reader = null;
+            if (mine) game.stopVoice();
+            if (voice.supported) speechSynthesis.resume(); // a pause outlives what was paused
+        }
+        function updateReading(dt) {
+            if (!reader) return;
+            // Somebody spoke in between: let them finish, then take the paragraph again.
+            if (reader.state === 'reading' && voice.turn !== reader.turn) readFrom(reader.at);
+            if (reader.state === 'waiting' && !voice.speaking && (reader.wait -= dt) <= 0) readPart();
+        }
+
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        let cameFrom = null;
+        let mapWatch = null;
+
+        function modalOpened(box) {
+            stopReading();
+            startReading(box);
+            queueMicrotask(save); // once the step that opened it has finished
+            if (!overlay.contains(document.activeElement)) cameFrom = document.activeElement;
+            for (const part of frame.children) if (part !== overlay) part.inert = true;
+            box.scrollTop = 0;
+            const first = box.querySelector('.ed-btn.primary:not(:disabled)') || box.querySelector('button:not(:disabled)');
+            if (first) first.focus({ preventScroll: true });
+            hideSpots();
+            if (mapWatch) mapWatch.disconnect();
+            const map = box.querySelector('.map-wrap');
+            if (map) {
+                mapWatch = new ResizeObserver(layoutMap);
+                mapWatch.observe(map);
+            }
+        }
+        function modalClosed() {
+            stopReading();
+            for (const part of frame.children) part.inert = false;
+            if (mapWatch) { mapWatch.disconnect(); mapWatch = null; }
+            pause(false);
+            if (document.activeElement) document.activeElement.blur();
+            if (cameFrom && cameFrom.isConnected && cameFrom !== document.body) cameFrom.focus({ preventScroll: true });
+            cameFrom = null;
+        }
+
+        // =================================================================
+        // KEYS (index.html handles walking, choices, V and Esc's older jobs)
+        // =================================================================
+        function key(e) {
+            if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return false;
+            if (e.code === 'Escape') {
+                if (engine.modalOpen || engine.choicesOpen || engine.selectedVerb || engine.selectedItem) return false;
+                if (!spots.hidden) hideSpots(); else showMenu();
+                return true;
+            }
+            if (engine.modalOpen) return false;
+            if (e.code === 'KeyM') { showMenu(); return true; }
+            if (e.code === 'KeyH') { hintBtn.click(); return true; }
+            if (e.code === 'KeyL') { toggleSpots(); return true; }
+            if (e.code === 'Space' && !(e.target.closest && e.target.closest('button'))) {
+                e.preventDefault();
+                game.skipLine();
+                return true;
+            }
+            return false;
+        }
+
+        // =================================================================
+        // EVERY FRAME
+        // =================================================================
+        let doing = null;
+        let room = null;
+        function frameDone(dt) {
+            if (!speechShown) speech.style.visibility = 'hidden';
+            if (!bannerShown) banner.style.visibility = 'hidden';
+            speechShown = bannerShown = false;
+
+            const it = engine.intro;
+            const home = it ? wrap : right; // on the picture only while there is nothing under it
+            if (skipBtn.parentNode !== home) home.prepend(skipBtn);
+            frame.classList.toggle('busy', !it && !engine.choicesOpen && (engine.lineQueue.length > 0 || !!engine.afterLines));
+            fitSentence();
+            skipBtn.hidden = engine.modalOpen || (it ? it.stage === 'card' : !(engine.dialogueTimer > 0 && !engine.journey));
+            if (doing !== engine.player.pendingAction) {
+                doing = engine.player.pendingAction;
+                game.updateSentenceBar();
+            }
+            if (room !== engine.currentRoomId || engine.journey) { room = engine.currentRoomId; hideSpots(); }
+            updateTips(dt);
+            updateReading(dt);
+            const choicesNow = !!engine.choicesOpen;
+            if ((sinceSave += dt) > 1 || (choicesNow && !choicesBefore)) { sinceSave = 0; save(); }
+            choicesBefore = choicesNow;
+        }
+
+        // The box can change without the picture's size changing, and that moves the picture.
+        const resized = new ResizeObserver(() => { measure(); updateArrows(); });
+        for (const part of [canvas, wrap, grid]) resized.observe(part);
+        measure();
+        addEventListener('resize', measure);
+        // The letters arrive a moment after the page: measure again, and redraw what is painted with them.
+        Promise.all(['8px "Fine Pixel"', 'bold 8px "Fine Pixel"'].map(f => document.fonts.load(f))).then(() => { game.renderInventory(); measure(); }).catch(() => {});
+
+        return {
+            dev: DEV,
+            calm: () => calm.matches,
+            volume: () => volume,
+            titleScreen,
+            choosing: () => !titleMenu.hidden,
+            begun() { // the opening is over, or was skipped
+                started = true;
+                if (!DEV && !params.has('skip') && store.get('fineLegacy.tips') !== 'done') tipsOn = true;
+            },
+            resumeFromAddress() { // ?skip&continue
+                const s = params.has('continue') && readSave();
+                if (s) resume(s);
+                return !!s;
+            },
+            speech(...args) { speechShown = true; drawSpeech(...args); },
+            banner(...args) { bannerShown = true; drawBanner(...args); },
+            frame: frameDone,
+            did, key, hideSpots, inventoryDrawn, modalOpened, modalClosed
+        };
+    };
+})();

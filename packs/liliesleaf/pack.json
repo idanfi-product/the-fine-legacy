@@ -1,0 +1,10 @@
+{
+  "version": "1",
+  "namespace": "liliesleaf",
+  "resources": {
+    "background": {
+      "type": "background",
+      "image": "../../assets/south-africa-farm.jpg"
+    }
+  }
+}

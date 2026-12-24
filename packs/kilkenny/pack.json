@@ -1,0 +1,10 @@
+{
+  "version": "1",
+  "namespace": "kilkenny",
+  "resources": {
+    "background": {
+      "type": "background",
+      "image": "../../assets/kilkenny-2.webp"
+    }
+  }
+}

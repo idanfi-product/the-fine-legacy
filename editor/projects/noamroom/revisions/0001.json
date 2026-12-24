@@ -1,0 +1,59 @@
+{
+  "metadata": {
+    "format": { "version": "1" },
+    "scene": { "id": "noamroom", "name": "Amsterdam - The Souterrain" },
+    "revision": { "number": 1, "written": "2026-12-24T22:20:03.138Z", "by": "author" }
+  },
+  "packs": { "manifests": ["packs/fine/pack.json", "packs/noamroom/pack.json"] },
+  "layers": {
+    "art": { "resource": "noamroom:background", "area": { "x": 0, "y": 0, "width": 32, "height": 18 } }
+  },
+  "camera": {
+    "bounds": { "x": 0, "y": 0, "width": 32, "height": 18 },
+    "view": { "location": [16, 9], "verticalTiles": 18 }
+  },
+  "spawnPoints": { "start": { "location": [17, 16.75], "facing": "w", "default": true } },
+  "entities": {
+    "floor_north": {
+      "name": "Floor edge, north",
+      "location": [16, 6.7],
+      "collision": { "shape": { "box": [32, 13.4] }, "group": "obstacle" }
+    },
+    "floor_south": {
+      "name": "Floor edge, south",
+      "location": [16, 18.3],
+      "collision": { "shape": { "box": [32, 1] }, "group": "obstacle" }
+    },
+    "floor_west": {
+      "name": "Floor edge, west",
+      "location": [-3.5, 9],
+      "collision": { "shape": { "box": [20, 20] }, "group": "obstacle" }
+    },
+    "floor_east": {
+      "name": "Floor edge, east",
+      "location": [37, 9],
+      "collision": { "shape": { "box": [20, 20] }, "group": "obstacle" }
+    },
+    "desk_chair": {
+      "name": "Desk and chair",
+      "location": [8.1, 14.925],
+      "sprite": { "resource": "fine:blocker", "scale": [6.2, 3.65] },
+      "collision": { "shape": { "box": [6.2, 3.65] }, "group": "obstacle" }
+    },
+    "box": {
+      "name": "Cardboard box",
+      "location": [26.2, 15.4],
+      "sprite": { "resource": "fine:blocker", "scale": [3, 2.4] },
+      "collision": { "shape": { "box": [3, 2.4] }, "group": "obstacle" }
+    }
+  },
+  "player": {
+    "fine:player": {
+      "location": [17, 16.75],
+      "name": "David's grandchild",
+      "sprite": { "resource": "fine:hero", "scale": [1.786, 1.786] },
+      "collision": { "shape": { "box": [1.3, 0.6] }, "group": "player" },
+      "movement": { "speed": 7.25, "blockedBy": ["obstacle"] }
+    }
+  }
+}

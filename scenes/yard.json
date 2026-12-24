@@ -1,0 +1,187 @@
+{
+  "metadata": {
+    "format": {
+      "version": "1"
+    },
+    "scene": {
+      "id": "yard",
+      "name": "Ma'ayan Baruch - Studio Courtyard"
+    }
+  },
+  "packs": {
+    "manifests": [
+      "packs/fine/pack.json"
+    ]
+  },
+  "layers": {
+    "art": {
+      "resource": "fine:courtyard",
+      "area": {
+        "x": 0,
+        "y": 0,
+        "width": 32,
+        "height": 18
+      }
+    }
+  },
+  "camera": {
+    "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 32,
+      "height": 18
+    },
+    "view": {
+      "location": [
+        16,
+        9
+      ],
+      "verticalTiles": 18
+    }
+  },
+  "spawnPoints": {
+    "start": {
+      "location": [
+        25.2,
+        17.0
+      ],
+      "facing": "w",
+      "default": true
+    }
+  },
+  "entities": {
+    "floor_north": {
+      "name": "Floor edge, north",
+      "location": [
+        16,
+        6.375
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            32,
+            12.75
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "floor_south": {
+      "name": "Floor edge, south",
+      "location": [
+        16,
+        18.1
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            32,
+            1
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "floor_west": {
+      "name": "Floor edge, west",
+      "location": [
+        2.8,
+        9.0
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            20.0,
+            20.0
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "floor_east": {
+      "name": "Floor edge, east",
+      "location": [
+        31.8,
+        9
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            2.4,
+            20
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "crane_left_leg": {
+      "name": "Trolley",
+      "location": [
+        15.85,
+        16.4
+      ],
+      "sprite": {
+        "resource": "fine:blocker",
+        "scale": [
+          3.9,
+          2.6
+        ]
+      },
+      "collision": {
+        "shape": {
+          "box": [
+            3.9,
+            2.6
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "crate_1948": {
+      "name": "1948 Shipping Crate",
+      "location": [
+        20.75,
+        15.6
+      ],
+      "sprite": {
+        "resource": "fine:crate",
+        "scale": [
+          0.6325,
+          0.6325
+        ]
+      },
+      "collision": {
+        "shape": {
+          "box": [
+            5.9,
+            2.4
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "stone_bench_right": {
+      "name": "Carving Pedestal Right",
+      "location": [
+        27.35,
+        13.7
+      ],
+      "sprite": {
+        "resource": "fine:blocker",
+        "scale": [
+          4.3,
+          1.6
+        ]
+      },
+      "collision": {
+        "shape": {
+          "box": [
+            4.3,
+            1.6
+          ]
+        },
+        "group": "obstacle"
+      }
+    }
+  }
+}

@@ -1,0 +1,230 @@
+{
+  "version": "1",
+  "namespace": "canal",
+  "resources": {
+    "background": {
+      "type": "background",
+      "image": "../../assets/amsterdam-shop-empty.webp"
+    },
+    "brouwer": {
+      "type": "animation",
+      "image": "../../assets/brouwer.png",
+      "frame": [
+        230,
+        428
+      ],
+      "fps": 6,
+      "animations": {
+        "idle": {
+          "frames": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "loop": true
+        },
+        "talk": {
+          "frames": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "loop": true
+        }
+      },
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "spinoza": {
+      "type": "animation",
+      "image": "../../assets/spinoza-asleep.png",
+      "frame": [
+        190,
+        115
+      ],
+      "fps": 1,
+      "animations": {
+        "idle": {
+          "frames": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "loop": true
+        },
+        "awake": {
+          "frames": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "loop": true
+        }
+      },
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "spinoza-fleece": {
+      "type": "animation",
+      "image": "../../assets/spinoza-sheepskin.png",
+      "frame": [
+        190,
+        112
+      ],
+      "fps": 0.85,
+      "animations": {
+        "idle": {
+          "frames": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "loop": true
+        },
+        "awake": {
+          "frames": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "loop": true
+        }
+      },
+      "anchor": [
+        0.5,
+        1
+      ]
+    },
+    "spinoza-sit": {
+      "type": "animation",
+      "image": "../../assets/spinoza-sit.png",
+      "frame": [
+        112,
+        153
+      ],
+      "fps": 0.85,
+      "animations": {
+        "idle": {
+          "frames": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "loop": true
+        },
+        "awake": {
+          "frames": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "loop": true
+        }
+      },
+      "anchor": [
+        0.5,
+        1
+      ]
+    }
+  }
+}

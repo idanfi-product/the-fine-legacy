@@ -1,0 +1,10 @@
+{
+  "version": "1",
+  "namespace": "eilat",
+  "resources": {
+    "background": {
+      "type": "background",
+      "image": "../../assets/eilat.webp"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "version": "1",
+  "namespace": "egypt",
+  "resources": {
+    "background": {
+      "type": "background",
+      "image": "../../assets/egypt.webp"
+    }
+  }
+}

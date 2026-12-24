@@ -1,0 +1,50 @@
+{
+  "version": "1",
+  "namespace": "vault",
+  "resources": {
+    "background": {
+      "type": "background",
+      "image": "../../assets/archive-empty.webp"
+    },
+    "pemberton-0": {
+      "type": "static",
+      "image": "../../assets/pemberton-0.png",
+      "anchor": [
+        0.5,
+        0.893
+      ]
+    },
+    "pemberton-1": {
+      "type": "static",
+      "image": "../../assets/pemberton-1.png",
+      "anchor": [
+        0.5,
+        0.893
+      ]
+    },
+    "pemberton-2": {
+      "type": "static",
+      "image": "../../assets/pemberton-2.png",
+      "anchor": [
+        0.5,
+        0.893
+      ]
+    },
+    "pemberton-talk-0": {
+      "type": "static",
+      "image": "../../assets/pemberton-talk-0.png",
+      "anchor": [
+        0.5,
+        0.893
+      ]
+    },
+    "pemberton-talk-1": {
+      "type": "static",
+      "image": "../../assets/pemberton-talk-1.png",
+      "anchor": [
+        0.5,
+        0.893
+      ]
+    }
+  }
+}

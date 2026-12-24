@@ -1,0 +1,10 @@
+{
+  "version": "1",
+  "namespace": "kilkennystreet",
+  "resources": {
+    "background": {
+      "type": "background",
+      "image": "../../assets/kilkenny-street.webp"
+    }
+  }
+}
