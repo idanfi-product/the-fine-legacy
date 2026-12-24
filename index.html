@@ -5303,6 +5303,15 @@
     }
 
     // The crate itself is engine art; this paints its puzzle state on top.
+    // The crate and its lid; false until the sheet has loaded. The painted crate's corner is at (20, 147) in a frame.
+    const CRATE_LID = { file: 'crate-lid', fps: 5, seq: [0, 1, 2, 3, 3, 3, 3], end: 4, start: 0 };
+    function drawCrate(r, time) {
+        const i = frameNow(CRATE_LID, flags.crateOpened, time), img = art(CRATE_LID.file), k = r.w / 597;
+        if (!img) return false;
+        ctx.drawImage(img, i * 640, 0, 640, 560, r.x - 20 * k, r.y - 147 * k, 640 * k, 560 * k);
+        return true;
+    }
+
     function drawCrateState({ x, y, w }) {
         // The iron slab: lying on the lid, on its way up, or hanging from the hoist
         const slab = art('yard-slab'), lift = hoistPose().lift;
@@ -5345,27 +5354,38 @@
         return artFiles[name].naturalWidth ? artFiles[name] : undefined;
     }
 
-    // What a puzzle leaves behind: painted over the room once `when` is true.
-    // OBJECT ANIMATION. Draws one frame of a sheet and returns true while it plays: from the
-    // moment `done` turns true in front of the player. Someone who arrives later, or loads a
-    // save, sees only the end. It never touches flags, so a puzzle can't wait for it.
-    // f = { file, n, fw, fh, fps, x, y, w, h }: frames in one row; x, y, w, h on the canvas.
-    const playing = {};
+    // OBJECT ANIMATION. Everything here only looks at flags, never sets them, so no puzzle or save
+    // can depend on it. Someone who arrives later, or loads a save, sees only the end.
+    const happened = {};
     let playingRoom = null; // set to null by loadRoom: everything starts at its end
-    function playFrames(f, done, time) {
+
+    // Seconds since `done` changed while the player was here; Infinity if it was like that already.
+    function sinceIt(key, done, time) {
         if (playingRoom !== engine.currentRoomId) {
-            for (const k in playing) delete playing[k];
+            for (const k in happened) delete happened[k];
             playingRoom = engine.currentRoomId;
         }
-        const was = playing[f.file];
-        if (!done) { playing[f.file] = 'before'; art(f.file); return false; }
-        if (was === undefined) playing[f.file] = 'end';
-        else if (was === 'before') playing[f.file] = time;
-        if (playing[f.file] === 'end') return false;
-        const i = Math.floor((time - playing[f.file]) * f.fps), img = art(f.file);
-        if (!img || i >= f.n || i < 0) { playing[f.file] = 'end'; return false; }
-        ctx.drawImage(img, i * f.fw, 0, f.fw, f.fh, f.x, f.y, f.w, f.h);
-        return true;
+        const h = happened[key] || (happened[key] = { done: !!done, at: -Infinity });
+        if (h.done !== !!done) { h.done = !!done; h.at = time; }
+        return time >= h.at ? time - h.at : Infinity;
+    }
+
+    // Which frame of a sheet to show, or -1 for none. f = { file, fw, fh, fps, seq, end, start }:
+    // seq plays once, then `end` stays; `start` (default none) shows before; `back` plays it backwards again.
+    function frameNow(f, done, time) {
+        const i = Math.floor(sinceIt(f.file, done, time) * f.fps), start = f.start === undefined ? -1 : f.start;
+        art(f.file); // have it ready
+        if (!done && !f.back) return start;
+        if (i < f.seq.length) return f.seq[done ? i : f.seq.length - 1 - i];
+        return done ? f.end : start;
+    }
+
+    // Shake a painted thing for a moment: x, y, w, h on the canvas.
+    function shakeArt(since, seconds, x, y, w, h) {
+        if (since >= seconds || ui.calm()) return;
+        ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+        cloneArt(x + Math.sin(since * 46) * 2 * (1 - since / seconds), y, w, h, x, y);
+        ctx.restore();
     }
 
     // HERO ACTIONS, facing right. An action that isn't listed here shows the bent "reach" pose.
@@ -5408,17 +5428,22 @@
         return true;
     }
 
+    // What a puzzle leaves behind, painted over the room once `when` is true. With `fps` it is
+    // a sheet in one row (see frameNow) and the painted thing itself moves.
     const RESULT_ART = [
         { room: 'kilkenny', when: () => flags.hazelNoteFound, file: 'kilkenny-2-photo-off', x: 97, y: 68, w: 88, h: 74 },
-        { room: 'kilkenny', when: () => flags.hazelNoteFound, file: 'kilkenny-2-photo-floor', x: 150, y: 226, w: 64, h: 55 },
-        { room: 'kilkenny', when: () => flags.blankPageFound, file: 'kilkenny-2-drawer-open', x: 94, y: 189.5, w: 63, h: 33 },
+        { room: 'kilkenny', when: () => flags.hazelNoteFound, file: 'kilkenny-2-photo-floor', after: 1, x: 150, y: 226, w: 64, h: 55 },
+        { room: 'kilkenny', when: () => flags.blankPageFound, file: 'kilkenny-2-drawer-frames', fw: 140, fh: 76, fps: 7, seq: [0, 1, 2, 3], end: 3, x: 90, y: 186, w: 70, h: 38 },
         { room: 'home', when: () => flags.notesTaken, file: 'home-mantel-empty', x: 297, y: 124, w: 32, h: 13 },
         { room: 'home', when: () => flags.glassesTaken, file: 'home-bowl-empty', x: 59, y: 177, w: 47, h: 23 },
-        { room: 'home', when: () => flags.caseOpened, file: 'home-suitcase-open', x: 490, y: 194, w: 56, h: 68 },
-        { room: 'liliesleaf', when: () => flags.shedOpened, file: 'liliesleaf-shed-open', x: 470, y: 220, w: 28, h: 72 },
-        { room: 'liliesleaf', when: () => flags.planFound, file: 'liliesleaf-step-open', x: 330, y: 196, w: 43, h: 18 },
-        { room: 'egypt', when: () => flags.boxOpened, file: 'egypt-box-open', x: 280, y: 259, w: 63, h: 63 },
-        { room: 'museum', when: () => flags.vaultOpen, file: 'museum-staff-open', x: 547, y: 98, w: 63, h: 159 },
+        { room: 'home', when: () => flags.caseOpened, file: 'home-suitcase-frames', fw: 152, fh: 144, fps: 5, seq: [0, 1, 2, 3, 3, 3, 3, 3, 3], end: 4, x: 480, y: 194, w: 76, h: 72 },
+        { room: 'liliesleaf', when: () => flags.shedOpened, file: 'liliesleaf-shed-frames', fw: 56, fh: 144, fps: 6, seq: [0, 1, 2, 3], end: 3, x: 470, y: 220, w: 28, h: 72 },
+        { room: 'liliesleaf', when: () => flags.planFound, file: 'liliesleaf-step-frames', fw: 96, fh: 48, fps: 4, seq: [0, 1, 2], end: 2, x: 328, y: 192, w: 48, h: 24 },
+        { room: 'egypt', when: () => flags.boxOpened, file: 'egypt-box-frames', fw: 168, fh: 180, fps: 5, seq: [0, 1, 2, 2, 2, 2, 2, 2], end: 3, x: 268, y: 236, w: 84, h: 90 },
+        { room: 'museum', when: () => flags.vaultOpen, file: 'museum-staff-frames', fw: 126, fh: 318, fps: 6, seq: [0, 1, 2, 3], end: 3, x: 547, y: 98, w: 63, h: 159 },
+        { room: 'street', when: () => flags.doorOpened, file: 'street-door-frames', fw: 80, fh: 144, fps: 7, seq: [0, 1, 2, 3, 4], end: 4, x: 104, y: 211, w: 40, h: 72 },
+        { room: 'scarsdale', when: () => flags.garageOpen, file: 'scarsdale-garage-frames', fw: 139, fh: 152, fps: 6, seq: [0, 1, 2, 3, 4, 5], end: 5, back: true, x: 498, y: 187.5, w: 69.5, h: 76 },
+        { room: 'observatory', when: () => flags.cabinetOpen, file: 'observatory-cabinet-frames', fw: 259, fh: 370, fps: 6, seq: [0, 1, 2, 3], end: 3, start: 0, x: 442.5, y: 88, w: 129.5, h: 185 }
     ];
 
     // Painted things that stand in front of anybody walking behind them: [where its foot is, outline].
@@ -5492,6 +5517,12 @@
 
     const LATER_FX = {
         kilkenny(time) {
+            // The photograph comes off its nail and is set down
+            const down = sinceIt('kilkenny-2-photo-off', flags.hazelNoteFound, time), photo = art('kilkenny-2-photo-frames');
+            if (down < 1 && photo) {
+                const [i, k, from, to] = down < 0.3 ? [0, down / 0.3, [139.4, 105.4], [139, 99]] : down < 0.8 ? [1, (down - 0.3) / 0.5, [139, 99], [170, 200]] : [2, (down - 0.8) / 0.2, [170, 200], [182, 248]];
+                ctx.drawImage(photo, i * 184, 0, 184, 148, from[0] + (to[0] - from[0]) * k - 46, from[1] + (to[1] - from[1]) * k - 37, 92, 74);
+            }
             // The net curtain moves in the open window
             for (let y = 34; y < 176; y += 4) { const s = Math.sin(time * 1.3 - y * 0.035) * 2.4 * (y - 30) / 146; ctx.save(); ctx.beginPath(); ctx.rect(386, y, 38, 4); ctx.clip(); cloneArt(386 + s, y, 38, 4, 386, y); ctx.restore(); }
             for (let i = 0; i < 9; i++) { const q = (time * 0.055 + i * 0.29) % 1; px(230 + (i * 19) % 60 + q * 26 + Math.sin(q * 9 + i) * 5, 70 + q * 96, 2.4, 1.8, `rgba(188, 140, 240, ${Math.sin(q * Math.PI)})`); }
@@ -5507,12 +5538,7 @@
         },
         street(time) {
             drawSaddle();
-            if (flags.doorOpened) {
-                ctx.fillStyle = '#0c0705'; ctx.fillRect(111, 213, 26, 61);
-                ctx.fillStyle = '#3a1710';
-                ctx.beginPath(); ctx.moveTo(111, 213); ctx.lineTo(119, 217); ctx.lineTo(119, 278); ctx.lineTo(111, 274); ctx.fill();
-                for (let i = 0; i < 3; i++) px(120, 262 + i * 5, 17, 2, `rgba(255, 180, 90, ${0.35 - i * 0.1})`);
-            } else {
+            if (!flags.doorOpened) {
                 ctx.save(); ctx.translate(98, 236); ctx.rotate(-0.06);
                 px(-6, -9, 12, 17, '#f5ecd4'); px(-4, -5, 8, 1, '#57493a'); px(-4, -2, 7, 1, '#57493a'); px(-4, 1, 8, 1, '#57493a'); px(-1, -10, 2, 3, '#b91c1c');
                 ctx.restore();
@@ -5569,6 +5595,7 @@
             for (let i = 0; i < 9; i++) { const q = (time * 0.3 + i / 9) % 1; blob(184 + Math.sin(q * 6 + i) * 4, 209 - q * 34, 2 + q * 4, 2 + q * 3, `rgba(255, 245, 230, ${0.3 * (1 - q)})`); }
         },
         festival(time) {
+            shakeArt(sinceIt('popcorn', flags.reelTaken, time), 1.2, 418, 108, 96, 152);
             if (!flags.reelTaken) { blob(474, 197, 15, 3.5, '#4b5563'); px(459, 192, 30, 5, '#6b7280'); blob(474, 192, 15, 3.5, '#a3abb8'); blob(474, 192, 4, 1.2, '#4b5563'); }
             else { px(460, 195, 20, 3, '#b91c1c'); px(460, 197, 20, 1, '#7f1d1d'); }
             for (let i = 0; i < 12; i++) { const p = (time * 1.1 + i * 0.29) % 1; px(432 + (i * 11) % 28, 186 - Math.sin(p * Math.PI) * (12 + (i * 7) % 14), 2.6, 2.6, i % 3 ? '#fef3c7' : '#fde68a'); }
@@ -5590,7 +5617,6 @@
             }
         },
         scarsdale(time) {
-            if (flags.garageOpen && art('scarsdale-garage-open')) ctx.drawImage(art('scarsdale-garage-open'), 498, 187.5, 69.5, 76);
             drawKerb();
             for (let i = 0; i < 16; i++) {
                 const p = (time * (0.05 + (i % 4) * 0.012) + i * 0.217) % 1;
@@ -5716,19 +5742,22 @@
             const lamps = [flags.partFitted, flags.lensFitted, flags.deskCalibrated];
             [[126, 200], [150, 200], [172, 198]].forEach(([x, y], i) => { const on = lamps[i]; ctx.fillStyle = on ? (i === 1 ? '#bae6fd' : '#fde68a') : '#120c05'; ctx.beginPath(); ctx.ellipse(x, y, 6.5, 4.2, 0.25, 0, Math.PI * 2); ctx.fill(); if (on) glow(x, y, 13, i === 1 ? '160, 220, 255' : '255, 220, 120', 0.6); });
             glow(118, 172, 34, '255, 210, 120', 0.18 + 0.03 * Math.sin(time * 2.3));
+            // The big telescope opens its eye
+            const woke = sinceIt('telescope', flags.deskCalibrated, time);
+            if (woke < 4) { const k = Math.sin(woke / 4 * Math.PI); glow(364, 80, 30 + 50 * k, '190, 220, 255', 0.9 * k); glow(364, 80, 12, '255, 255, 255', k); }
+            else if (flags.deskCalibrated) glow(364, 80, 22, '190, 220, 255', 0.3 + 0.08 * Math.sin(time * 1.6));
             if (flags.cabinetOpen) {
-                if (art('observatory-cabinet-open')) ctx.drawImage(art('observatory-cabinet-open'), 442.5, 88, 129.5, 185);
+                const lit = Math.min(1, sinceIt('observatory-cabinet-frames', true, time) / 1.2);
                 ctx.save(); ctx.globalCompositeOperation = 'screen';
-                const light = 0.34 + 0.05 * Math.sin(time * 2);
+                const light = (0.34 + 0.05 * Math.sin(time * 2)) * lit;
                 ctx.fillStyle = `rgba(190, 215, 255, ${light})`;
                 ctx.beginPath(); ctx.moveTo(384, 0); ctx.lineTo(398, 0); ctx.lineTo(376, 92); ctx.lineTo(354, 78); ctx.fill();
                 const beam = ctx.createLinearGradient(368, 87, 508, 172);
                 beam.addColorStop(0, `rgba(190, 215, 255, ${light})`); beam.addColorStop(0.75, `rgba(200, 220, 255, ${light * 0.7})`); beam.addColorStop(1, 'rgba(210, 225, 255, 0)');
                 ctx.fillStyle = beam; ctx.beginPath(); ctx.moveTo(362, 80); ctx.lineTo(374, 94); ctx.lineTo(498, 186); ctx.lineTo(518, 158); ctx.fill(); ctx.restore();
-                glow(508, 172, 30, '215, 228, 255', 0.35);
-                if (!flags.starTaken) { glow(508, 172, 34, '255, 236, 170', 0.5); drawStoneStar(508, 172, 19); }
+                glow(508, 172, 30, '215, 228, 255', 0.35 * lit);
+                if (!flags.starTaken && lit > 0.4) { glow(508, 172, 34, '255, 236, 170', 0.5); drawStoneStar(508, 172, 19); }
             } else {
-                if (art('observatory-cabinet-closed')) ctx.drawImage(art('observatory-cabinet-closed'), 456, 88, 107, 185);
                 if (flags.deskCalibrated) glow(501, 172, 16, '170, 210, 255', 0.45 + 0.3 * Math.sin(time * 4));
             }
         }
@@ -5828,10 +5857,13 @@
         const fx = room.fx || {};
         for (const a of RESULT_ART) {
             if (a.room !== room.id) continue;
-            const done = a.when();
-            // `frames` (optional): the same thing on its way there, played once when it happens.
-            if (a.frames && playFrames(a.frames, done, time)) continue;
-            if (done && art(a.file)) ctx.drawImage(art(a.file), a.x, a.y, a.w, a.h);
+            if (!a.fps) {
+                const since = sinceIt(a.file, a.when(), time);
+                if (a.when() && since >= (a.after || 0) && art(a.file)) ctx.drawImage(art(a.file), a.x, a.y, a.w, a.h);
+                continue;
+            }
+            const i = frameNow(a, a.when(), time);
+            if (i >= 0 && art(a.file)) ctx.drawImage(art(a.file), i * a.fw, 0, a.fw, a.fh, a.x, a.y, a.w, a.h);
         }
         if (LATER_FX[room.id]) LATER_FX[room.id](time);
         if (room.id === 'studio' && !flags.keyTaken && fx.maskGlint) {
@@ -5858,6 +5890,7 @@
             ctx.fillRect(x - 95, y - 95, 190, 190);
         }
         if (room.id === 'underground') {
+            shakeArt(sinceIt('tickets', flags.ticketBought, time), 1.4, 432, 120, 64, 138);
             // A train far down the tunnel, and one tired light
             const t = (time % 14) / 14;
             const a = t < 0.35 ? Math.sin(t / 0.35 * Math.PI) : 0;
@@ -6071,7 +6104,6 @@
                 : engine.dialogueTimer > 0 && !engine.dialogueSpeaker ? 'talk'
                 : time % 4.2 < 0.13 ? 'blink' : null,
             looks: {
-                crate_1948: flags.crateOpened ? 'fine:crate-open' : 'fine:crate',
                 basalt_figure: flags.ironstonePlaced ? 'fine:figure-whole' : 'fine:figure',
                 spinoza: !flags.catMoved ? 'canal:spinoza' : flags.curtainOpen ? 'canal:spinoza-sit' : 'canal:spinoza-fleece',
                 // Mr. Pemberton knits, and now and then his head nods.
@@ -6083,7 +6115,7 @@
                 [engine.dialogueTimer > 0 ? engine.dialogueSpeaker : '']: 'talk',
                 spinoza: !flags.catMoved && time % 9 > 7.5 ? 'awake' : 'idle'
             },
-            replace: { 'fine:player': drawHeroAction },
+            replace: { 'fine:player': drawHeroAction, crate_1948: (r) => drawCrate(r, time) },
             before: { 'fine:player': () => { drawNight(); if (!hidden) drawPlayerShadow(scale); } },
             after: {
                 sceneArt: () => drawRoomFx(room, time),
@@ -7512,7 +7544,9 @@
         const hx = j.from.x + (j.door - j.from.x) * to + (stand - j.door) * walk;
         const hy = j.from.y + (346 - j.from.y) * smooth(t / 0.8);
         const facing = t < 0.4 && Math.abs(j.door - j.from.x) > 4 ? Math.sign(j.door - j.from.x) : 1;
-        drawPassenger(hx + x, hy, t < 1.9, facing, time);
+        const up = Math.floor((t - 0.4) * 7), steps = art('hero-actions');
+        if (up >= 0 && up < 3 && steps) { const k = 152 / 300; ctx.drawImage(steps, up * 340, 5 * 350, 340, 350, hx - 170 * k, hy - 339.5 * k, 340 * k, 350 * k); }
+        else drawPassenger(hx + x, hy, t < 1.9, facing, time);
         drawCarriage(TRAIN_HOME + x, 1 - smooth((t - 2) / 0.7), shakeOf(time, 0.7 * moving));
         px(0, 0, 640, 360, `rgba(0, 0, 0, ${smooth((t - 4.9) / 0.5)})`);
     }
