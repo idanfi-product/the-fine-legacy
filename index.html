@@ -140,9 +140,10 @@
         keyTaken: false,        // Studio: key taken from the giant mask's eye
         hoistUnlocked: false,   // Courtyard: hoist control box unlocked with the key
         slabLifted: false,      // Courtyard: hoist used with the iron slab; it hangs above the crate
-        crateOpened: false,     // Courtyard: 1948 crate opened, ironstone found
+        barTaken: false,        // Studio: flat iron bar picked up from the floor
+        crateOpened: false,     // Courtyard: 1948 crate levered open with the bar, ironstone found
         ironstonePlaced: false, // Studio: ironstone placed in the basalt figure's hands
-        sackSearched: false,    // Studio: journal and old map found in the hanging sacks
+        sackSearched: false,    // Courtyard: journal and old map found (in the crate; the name is from when they hung in the sacks)
         journalRead: false,     // The family journal names Kilkenny Court; Johannesburg opens
         lemonTaken: false,      // Three things that are never needed
         brushTaken: false,
@@ -475,6 +476,10 @@
             label: 'Brush', name: 'Flat Brush', icon: 'brush',
             verbs: { 'Look at': 'A flat brush, stiff with stone dust. The handle is worn to the shape of a thumb.', 'Use': 'I brush the dust off my sleeves. Now it is on my trousers.' }
         },
+        ironBar: {
+            label: 'Iron Bar', name: 'Flat Iron Bar', icon: 'bar',
+            verbs: { 'Look at': 'A flat iron bar, bent and split at one end. He moved stones with it, one finger at a time.', 'Use': 'I swing it once, for the feel of it. Something on a shelf falls over.' }
+        },
         hairpin: {
             label: 'Hairpin', name: 'Hairpin', icon: 'hairpin',
             verbs: { 'Look at': 'A hairpin. In films, this opens anything.', 'Open': 'I bend it open. I bend it back. It was better before.', 'Use': 'I put it in my hair. It falls out.' }
@@ -708,7 +713,7 @@
                     name: 'Heavy Slab',
                     // On the crate, and later hanging above it
                     x: 342, get y() { return flags.slabLifted ? 133 : 236; }, set y(v) {}, w: 104, get h() { return flags.slabLifted ? 50 : 32; }, set h(v) {},
-                    walkTo: { x: 496, y: 330 }, hand: { x: 446, y: 256 }, lean: true, get far() { return flags.slabLifted; },
+                    walkTo: { x: 486, y: 330 }, hand: { x: 440, y: 256 }, lean: true, get far() { return flags.slabLifted; },
                     defaultVerb: 'Look at',
                     useWith: () => !flags.slabLifted,
                     verbs: {
@@ -763,14 +768,14 @@
                 {
                     id: 'crate1948Spot',
                     name: '1948 Shipping Crate',
-                    x: 356, y: 250, w: 118, h: 86,
-                    walkTo: { x: 496, y: 330 },
+                    x: 344, y: 250, w: 118, h: 86,
+                    walkTo: { x: 486, y: 330 },
                     defaultVerb: 'Look at',
                     verbs: {
                         'Look at': () => flags.crateOpened
                             ? 'The crate is open. Old straw, and a smell like 1948.'
                             : flags.slabLifted
-                                ? 'Stenciled on the timber: "D. FINE - 1948". The slab is off. Only the lid now.'
+                                ? 'Stenciled on the timber: "D. FINE - 1948". The lid is nailed down all the way round. He was thorough, at twenty.'
                                 : 'Stenciled on the timber: "D. FINE - 1948". A massive iron slab is lying on the lid.',
                         'Open': () => openCrate(),
                         'Pick up': "It's heavier than I am.",
@@ -778,7 +783,8 @@
                         'Close': () => flags.crateOpened ? "I'll leave it open. Whatever was inside is mine now." : "It's already closed."
                     },
                     onItem: {
-                        hoistKey: () => "There's no keyhole."
+                        hoistKey: () => "There's no keyhole.",
+                        ironBar: () => openCrate(true)
                     }
                 },
                 {
@@ -968,7 +974,7 @@
                     id: 'toolSacks', name: "Hanging Sacks",
                     x: 135, y: 20, w: 68, h: 186, walkTo: { x: 130, y: 303 }, hand: { x: 168, y: 172 }, lean: true, defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': () => flags.sackSearched || engine.inventory.includes('journal') ? 'Straps, sacks and a coil of something. All of it empty, all of it dusty.' : 'Straps, sacks and a coil of something, on nails. Most of them hang like old coats. One hangs like a coat with somebody in it.',
+                        'Look at': 'Straps, sacks and a coil of something. All of it empty, all of it dusty.',
                         'Pick up': () => searchSacks(),
                         'Open': () => searchSacks(),
                         'Use': () => searchSacks(),
@@ -1032,12 +1038,32 @@
                     }
                 },
                 {
-                    id: 'workBench', name: "Low Stone with Tools",
-                    x: 44, y: 318, w: 142, h: 40, walkTo: { x: 190, y: 352 }, lean: true, defaultVerb: 'Look at',
+                    id: 'floorBar', name: "Flat Iron Bar", gone: () => flags.barTaken,
+                    x: 122, y: 311, w: 38, h: 16, walkTo: { x: 190, y: 332 }, hand: { x: 154, y: 322 }, act: 'pick', defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': "A hammer, a branch and a lot of stone dust, exactly where somebody put them down to go and have lunch.",
+                        'Look at': "A flat iron bar, lying where it was dropped. The end is bent, and split like a hoof.",
+                        'Pick up': () => takeBar(),
+                        'Use': () => takeBar(),
+                        'Push': "It rolls over, and rolls back. It was comfortable."
+                    }
+                },
+                {
+                    id: 'floorTools', name: "Tools on the Floor",
+                    x: 125, y: 327, w: 74, h: 31, walkTo: { x: 206, y: 350 }, hand: { x: 170, y: 344 }, act: 'pick', defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Handles, points and one old hammer. He always said the floor was the biggest shelf in the house.",
+                        'Pick up': "I pick up the hammer. The head stays where it is. I put the rest of it back.",
+                        'Use': "I would have to know what half of them are for.",
+                        'Push': "I tidy them a little with my foot. Somewhere, he is frowning."
+                    }
+                },
+                {
+                    id: 'workBench', name: "Low Stone with Tools",
+                    x: 44, y: 318, w: 78, h: 40, walkTo: { x: 190, y: 352 }, lean: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Long points, a branch and a lot of stone dust, exactly where somebody put them down to go and have lunch.",
                         'Pick up': "He put it down there. I would only have to put it back.",
-                        'Use': "I tap the stone once with the hammer. It makes a very small, very final sound.",
+                        'Use': "I tap the stone once with my knuckles. It makes a very small, very final sound.",
                         'Push': "A little dust falls off. I feel I have joined in."
                     }
                 },
@@ -3756,21 +3782,41 @@
         return [a, b].some(s => s && s.id === 'gantryCrane') ? "The hoist is for things I can't lift. I have some pride." : 'The slab and I are not getting anywhere like this.';
     }
 
-    function openCrate() {
-        if (flags.crateOpened) return 'Empty now, except for the straw.';
+    function openCrate(withBar = false) {
+        if (flags.crateOpened) {
+            if (hasJournal()) return 'Empty now, except for the straw.';
+            takeJournal();
+            return 'I dig about in the straw again. A family journal, and an old map of the world, rolled up tight.';
+        }
         if (!flags.slabLifted) return "The lid won't budge. Whoever put that slab there meant it.";
+        if (!withBar) return "Nailed shut. I pull until one of us creaks. It was me.";
         flags.crateOpened = true;
+        removeItem('ironBar'); // it stays with the crate
         addItem('ironstone');
-        return "I lever the lid off. Straw, a smell like 1948, and one lump of ironstone with a note tied to it.";
+        const opened = "Every nail complains, one after the other. Straw, a smell like 1948, and one lump of ironstone with a note tied to it.";
+        if (hasJournal()) return opened;
+        takeJournal();
+        sayLines([[null, opened], [null, 'And beside it, a family journal, and an old map of the world, rolled up tight.']]);
+        return null;
+    }
+
+    function takeBar() {
+        if (flags.crateOpened) return 'I have opened enough for one birthday.'; // games saved before the crate was nailed shut
+        flags.barTaken = true;
+        addItem('ironBar');
+        return 'I take the iron bar. Everything else on the floor looks relieved.';
     }
 
     function searchSacks() {
-        // In games saved before this, the journal came out of the crate
-        if (flags.sackSearched || engine.inventory.includes('journal')) return 'Straps, dust, and one glove. The other glove will be somewhere in 1970.';
+        return 'Straps, dust, and one glove. The other glove will be somewhere in 1970.';
+    }
+
+    // The journal and the map lie in the crate. (For a while they hung in the studio's sacks: saved games may have either.)
+    const hasJournal = () => flags.sackSearched || flags.journalRead || engine.inventory.includes('journal');
+    function takeJournal() {
         flags.sackSearched = true;
         addItem('journal');
         addItem('oldMap');
-        return "I put my arm in up to the shoulder. A family journal, with an old map of the world folded into the back.";
     }
 
     function takeLemon() {
@@ -3887,12 +3933,23 @@
         'brush+verandaSteps': 'I sweep all three. The mortar round the middle one is a different colour.',
         'trowel+farmFence': 'Any gardener could tell you that is not how you mend a fence.',
         'ironstone+crate1948Spot': 'It has only just got out.',
+        'brush+crate1948Spot': 'I brush the crate. It says 1948 a little louder.',
+        'hairpin+crate1948Spot': 'One hairpin, against that many nails. It is a brave hairpin.',
+        'trowel+crate1948Spot': 'The trowel bends before the nails do. It is a tool for softer things.',
+        'ironBar+heavySlab': 'I get the bar under one corner and lean on it. The slab stays. My feet leave the ground.',
+        'ironBar+gantryCrane': 'I could force it. He would have heard that, wherever he is.',
+        'ironBar+basaltFigure': 'I put the bar in its hands. Now it looks like a weightlifter with doubts. I take it back.',
+        'ironBar+giantMask': 'No. We are family.',
+        'ironBar+kDoor': 'I have been in Johannesburg for ten minutes. I am not going to start like that.',
+        'ironBar+shedDoor': 'I could. Then I would have to explain it to Arthur.',
+        'ironBar+verandaSteps': 'The bar is twice as thick as the crack. It scratches the step and we both feel bad.',
+        'ironBar+deskJhb': 'It is not even locked.',
         // item + item
         'blankPage+lemon': 'I squeeze a drop on the corner. Now it is a blank page that smells nice.',
         'arthurLetter+lemon': 'He would have been thrilled. There is no room left to answer him, though.',
         'hazelNote+lemon': "Hazel's letters are in proper ink. She had enough of that at home.",
         'blankPage+hazelNote': 'Hers has all the words. His has all the drama.',
-        'journal+oldMap': 'The map fits the fold in the journal exactly. They have been together a long time.',
+        'journal+oldMap': 'I roll the map around the journal. They have been together a long time.',
         'flatKey+hoistKey': 'I hold them up side by side. One is for people and one is for machines.',
         'hairpin+hoistKey': 'I clean the teeth of the key with the hairpin. Years of courtyard fall out.',
         'brush+ironstone': 'I brush it clean. Rust red, all the way in.',
@@ -4052,6 +4109,7 @@
         flatKey: toDriver(['themba', 'That is for a door. I only have four, and they are all open.']),
         hoistKey: toDriver(['themba', 'With a key like that you could start a ship.']),
         ironstone: toDriver(['themba', 'Is that luggage, or a friend?']),
+        ironBar: toDriver(['themba', 'You can put that on the floor, please. The floor on your side.']),
         hazelNote: toDriver(['themba', "I don't read other people's letters. But that is very neat handwriting."]),
         blankPage: toDriver(['themba', 'I have had passengers who talked like that.']),
         arthurLetter: toDriver(['themba', "I don't read other people's letters. You do the reading, I do the driving."]),
@@ -5626,13 +5684,14 @@
         ready: false,
         // Inventory icons in assets/sprites.jpg, as fractions of its width/height.
         regions: {
-            rock:   { x: 0.809, y: 0.443, w: 0.156, h: 0.127 },
+            rock:   { x: 0.808, y: 0.445, w: 0.159, h: 0.139 },
             hammer: { x: 0.077, y: 0.757, w: 0.118, h: 0.212 },
             key:    { x: 0.282, y: 0.765, w: 0.113, h: 0.183 },
             map:    { x: 0.464, y: 0.757, w: 0.145, h: 0.188 }
         }
     };
 
+    const ROCK_OUTLINE = [[0.8734, 0.4469], [0.8896, 0.4469], [0.9171, 0.4609], [0.9466, 0.4798], [0.953, 0.4957], [0.9572, 0.5184], [0.965, 0.548], [0.965, 0.5707], [0.9614, 0.5745], [0.9357, 0.573], [0.9262, 0.582], [0.8301, 0.5813], [0.817, 0.5692], [0.8124, 0.5608], [0.8092, 0.5381], [0.8092, 0.5139], [0.8164, 0.4942], [0.8238, 0.4791], [0.8407, 0.4658], [0.8671, 0.4499]];
     function processChromaKeySpriteSheet(img) {
         try {
             const w = img.naturalWidth || img.width;
@@ -5652,6 +5711,11 @@
                 }
             }
             octx.putImageData(imgData, 0, 0);
+            // The rock has scenery behind it: keep only what is inside its outline.
+            const rock = spriteSheet.regions.rock;
+            octx.save(); octx.beginPath(); octx.rect(rock.x * w, rock.y * h, rock.w * w, rock.h * h);
+            ROCK_OUTLINE.forEach(([x, y], i) => i ? octx.lineTo(x * w, y * h) : octx.moveTo(x * w, y * h)); octx.closePath();
+            octx.clip('evenodd'); octx.clearRect(rock.x * w, rock.y * h, rock.w * w, rock.h * h); octx.restore();
             spriteSheet.canvas = off;
             spriteSheet.ready = true;
             renderInventory();
@@ -6212,13 +6276,24 @@
     }
 
     // The crate itself is engine art; this paints its puzzle state on top.
-    // (Frame 3 shows things that are no longer in it.) The crate and its lid; false until the sheet has loaded. The painted crate's corner is at (20, 147) in a frame.
-    const CRATE_LID = { file: 'crate-lid', fps: 5, seq: [0, 1, 2, 2], end: 4, start: 0 };
+    // (Frame 3 shows what he finds, for two seconds, before it is in his bag.) The crate and its lid; false until the sheet has loaded. The painted crate's corner is at (20, 147) in a frame.
+    const CRATE_LID = { file: 'crate-lid', fps: 5, seq: [0, 1, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], end: 4, start: 0 };
     function drawCrate(r, time) {
         const i = frameNow(CRATE_LID, flags.crateOpened, time), img = art(CRATE_LID.file), k = r.w / 597;
         if (!img) return false;
         ctx.drawImage(img, i * 640, 0, 640, 560, r.x - 20 * k, r.y - 147 * k, 640 * k, 560 * k);
         return true;
+    }
+
+    // Where the crate presses on the round stone; without it the crate seems to float.
+    function drawCrateShadow() {
+        ctx.save();
+        ctx.beginPath(); ctx.ellipse(401, 322, 62, 27, 0, 0, Math.PI * 2); ctx.clip(); // only on the stone
+        for (const [grow, alpha] of [[7, 0.16], [4.5, 0.2], [2, 0.3]]) {
+            ctx.fillStyle = `rgba(14, 12, 18, ${alpha})`;
+            ctx.beginPath(); ctx.moveTo(346 - grow, 314); ctx.lineTo(346 - grow, 317 + grow * 0.5); ctx.lineTo(431, 331 + grow); ctx.lineTo(462 + grow, 315); ctx.lineTo(430, 304); ctx.closePath(); ctx.fill();
+        }
+        ctx.restore();
     }
 
     function drawCrateState({ x, y, w }) {
@@ -6356,6 +6431,7 @@
     // What a puzzle leaves behind, painted over the room once `when` is true. With `fps` it is
     // a sheet in one row (see frameNow) and the painted thing itself moves.
     const RESULT_ART = [
+        { room: 'studio', when: () => flags.barTaken, file: 'studio-bar-gone', x: 120.93, y: 312.19, w: 40.93, h: 16.88 },
         { room: 'kilkenny', when: () => flags.hazelNoteFound, file: 'kilkenny-2-photo-off', x: 97, y: 68, w: 88, h: 74 },
         { room: 'kilkenny', when: () => flags.hazelNoteFound, file: 'kilkenny-2-photo-floor', after: 1, x: 150, y: 226, w: 64, h: 55 },
         { room: 'kilkenny', when: () => flags.blankPageFound, file: 'kilkenny-2-drawer-frames', fw: 140, fh: 76, fps: 7, seq: [0, 1, 2, 3], end: 3, x: 90, y: 186, w: 70, h: 38 },
@@ -7123,7 +7199,7 @@
             replace: { 'fine:player': drawHeroAction, crate_1948: (r) => drawCrate(r, time) },
             before: { 'fine:player': () => { drawNight(); ctx.globalAlpha = engine.intro ? engine.intro.seen : 1; if (!hidden) drawPlayerShadow(scale); } },
             after: {
-                sceneArt: () => { drawRoomFx(room, time); if (room.id === 'underground') drawArrivals(time); if (room.id === 'kilkennystreet' && !flags.lemonTaken) drawLemon(); },
+                sceneArt: () => { drawRoomFx(room, time); if (room.id === 'yard') drawCrateShadow(); if (room.id === 'underground') drawArrivals(time); if (room.id === 'kilkennystreet' && !flags.lemonTaken) drawLemon(); },
                 'fine:player': () => { ctx.globalAlpha = 1; drawPiecesInFront(); if (CAB_PLACES[room.id]) drawCab(time); },
                 crate_1948: (r) => { drawCrateState(r); drawCraneLeg(); },
                 spinoza: () => { if (!flags.keyFound) { px(286, 274, 15, 2.5, '#b9a27a'); px(296, 276, 2, 3, '#b9a27a'); px(292, 276, 2, 3, '#b9a27a'); blob(284, 275, 4, 4, '#b9a27a'); blob(284, 275, 1.8, 1.8, '#3a2a18'); } },
@@ -7915,6 +7991,9 @@
             case 'brush':
                 f(6, 13, 18, 4, '#9a6a3a'); f(6, 13, 18, 1, '#bb8850'); f(24, 9, 4, 12, '#a8adb3'); f(28, 9, 9, 12, '#d8c69a'); f(28, 12, 9, 1, '#a08d62'); f(28, 16, 9, 1, '#a08d62');
                 break;
+            case 'bar':
+                f(5, 17, 27, 4, '#17120d'); f(5, 18, 27, 2, '#7c838c'); f(5, 18, 27, 1, '#a8adb3'); f(30, 12, 5, 8, '#17120d'); f(31, 13, 4, 6, '#a8adb3'); f(33, 8, 6, 6, '#17120d'); f(34, 9, 5, 4, '#cfd4da'); f(36, 10, 3, 1, '#17120d');
+                break;
             case 'hairpin':
                 f(8, 10, 26, 2, '#cbb9a4'); f(6, 12, 2, 5, '#cbb9a4'); f(8, 17, 8, 2, '#cbb9a4'); f(16, 18, 5, 2, '#cbb9a4'); f(21, 17, 5, 2, '#cbb9a4'); f(26, 18, 9, 2, '#cbb9a4');
                 break;
@@ -8006,6 +8085,7 @@
     function renderInventory() {
         const grid = document.getElementById('inventory-grid');
         if (!grid) return;
+        engine.hoveredItem = null; // the slot under the mouse is replaced and can't report it
         grid.innerHTML = '';
         // Two rows; further rows scroll.
         const slots = Math.max(10, Math.ceil(engine.inventory.length / 5) * 5);
@@ -8235,7 +8315,7 @@
         flags.journalRead = true;
         showPaper(`
             <div class="bday-front">D. FINE - JOHANNESBURG, 1948</div>
-            <p data-by="narrator">The crate is nailed shut. One stone, because Arthur says a sculptor who travels without a stone is only a tourist.</p>
+            <p data-by="narrator">The crate is packed. This book, a map, and one stone, because Arthur says a sculptor who travels without a stone is only a tourist.</p>
             <p data-by="narrator">My cousin Hazel cried at the station, and then told me my shirt was wrong. Arthur, my best friend in the world, is coming with me, to a kibbutz called Ma'ayan Baruch at the very top of the map. He has packed four paintbrushes and no socks.</p>
             <p data-by="narrator">Everything I couldn't carry is with Hazel at Kilkenny Court.</p>
             <p data-by="narrator"><em>Later, in pencil:</em> I kept Hazel's key. It is with somebody who has never once put his arms down, and he won't give it up for nothing.</p>
@@ -9491,7 +9571,7 @@
         }
         for (const id of Object.keys(ROOMS)) Object.assign(ROOMS[id], world[id].geometry);
         // Everything that moves, fetched quietly now so that nothing pops in at its first use
-        for (const name of new Set([HERO_ACTIONS.file, 'hero-sheet-2', 'studio-rider-front', 'yard-slab', 'hoist-motor', 'hoist-hook', 'hoist-chain-1', 'hoist-chain-2', CRATE_LID.file, 'kilkenny-2-photo-frames', 'study-carton-open', 'study-carton-gone', 'study-fish', 'scarsdale-mailbox', 'scarsdale-mailbox-open', 'dolphin', 'stone-star', ...RESULT_ART.map(a => a.file)])) art(name);
+        for (const name of new Set([HERO_ACTIONS.file, 'hero-sheet-2', 'studio-rider-front', 'studio-bar-gone', 'yard-slab', 'hoist-motor', 'hoist-hook', 'hoist-chain-1', 'hoist-chain-2', CRATE_LID.file, 'kilkenny-2-photo-frames', 'study-carton-open', 'study-carton-gone', 'study-fish', 'scarsdale-mailbox', 'scarsdale-mailbox-open', 'dolphin', 'stone-star', ...RESULT_ART.map(a => a.file)])) art(name);
         const { x, y, facing } = getCurrentRoom().spawn;
         Object.assign(engine.player, world[engine.currentRoomId].place(x, y), { facing });
         preloadDefaultAssets();
