@@ -2072,6 +2072,21 @@
                     verbs: { 'Look at': 'A little table that has been "just for now" since about 1930.' }
                 },
                 {
+                    id: 'coatLeft', name: 'Left Pocket',
+                    x: 140, y: 158, w: 21, h: 34, walkTo: { x: 170, y: 284 }, defaultVerb: 'Open',
+                    verbs: { 'Look at': "A pocket with a flap. It was made for big hands.", 'Open': () => searchCoat(0), 'Use': () => searchCoat(0), 'Pick up': () => searchCoat(0), 'Pull': () => searchCoat(0) }
+                },
+                {
+                    id: 'coatRight', name: 'Right Pocket',
+                    x: 173, y: 158, w: 23, h: 34, walkTo: { x: 170, y: 284 }, defaultVerb: 'Open',
+                    verbs: { 'Look at': "A pocket with a flap. It was made for big hands.", 'Open': () => searchCoat(1), 'Use': () => searchCoat(1), 'Pick up': () => searchCoat(1), 'Pull': () => searchCoat(1) }
+                },
+                {
+                    id: 'coatInside', name: 'Inside Pocket',
+                    x: 155, y: 112, w: 23, h: 45, walkTo: { x: 170, y: 284 }, defaultVerb: 'Open',
+                    verbs: { 'Look at': "A small pocket in the lining. You'd have to know it was there.", 'Open': () => searchCoat(2), 'Use': () => searchCoat(2), 'Pick up': () => searchCoat(2), 'Pull': () => searchCoat(2) }
+                },
+                {
                     id: 'overcoat', name: 'Old Overcoat',
                     x: 138, y: 68, w: 60, h: 200, walkTo: { x: 170, y: 284 }, defaultVerb: 'Look at',
                     verbs: {
@@ -5375,11 +5390,10 @@
 
     // The family joke: a little boy in the school shuttle who always said "I have to go to Egypt".
     // It runs from the poster in the Underground, to this plaque, to the stamp on the envelope.
-    // The coat gives up its pockets one at a time; the last one has the coin.
+    // The coat has three pockets to click; the one on the inside has the coin.
     const COAT_LINES = {
         0: 'The left pocket: a peppermint. It might be older than me.',
-        1: 'The right pocket: lint, and a pencil stub. He never went anywhere without a pencil.',
-        2: ''
+        1: 'The right pocket: lint, and a pencil stub. He never went anywhere without a pencil.'
     };
 
     const PHARAOH_LINES = {
@@ -6040,10 +6054,10 @@
         return "I take the reading glasses. 'D.F.' is scratched inside the frame. He lost these for years, and here they are.";
     }
 
-    function searchCoat() {
-        if (flags.sixpenceTaken) return 'Lint, a peppermint and a pencil stub. The pencil stays with the coat.';
-        const pocket = nextOf('coat', COAT_LINES);
-        if (pocket) return pocket;
+    function searchCoat(pocket) {
+        if (pocket < 2) return COAT_LINES[pocket];
+        if (flags.sixpenceTaken) return pocket === 2 ? 'Nothing in there now but lining.' : 'Lint, a peppermint and a pencil stub. The pencil stays with the coat.';
+        if (pocket !== 2) return 'Three pockets that I can find. Left, right, and a small one on the inside.';
         flags.sixpenceTaken = true;
         addItem('sixpence');
         return "The little one on the inside. Something round... an old sixpence.";
@@ -10270,7 +10284,6 @@
             <p data-by="narrator">From Marble Arch take the <strong>red line</strong>, towards the <strong>sunrise</strong>.</p>
             <p data-by="narrator">Count <strong>three</strong>, then come up for air. Follow the bookshops.</p>
             <p data-by="narrator">The machine at the station is like me: it never got used to new money.</p>
-            <p data-by="narrator">If they have written it small again, don't blame the Museum. I leave my eyes in the hall, with the keys.</p>
             <p class="bday-sign">D.</p></div>
         `, 'Fold the notes', flags.notesRead ? null : () => say('Not one word of it makes sense. The letters all lean the wrong way.'));
     }
@@ -11591,6 +11604,6 @@
     }
 })();
 </script>
-<script src="ui.js?v=1252"></script>
+<script src="ui.js?v=1253"></script>
 </body>
 </html>
