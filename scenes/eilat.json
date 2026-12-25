@@ -5,7 +5,7 @@
     },
     "scene": {
       "id": "eilat",
-      "name": "Eilat - Dolphin Beach"
+      "name": "Eilat - The Dolphin Reef"
     }
   },
   "packs": {
@@ -55,13 +55,13 @@
       "name": "Floor edge, north",
       "location": [
         16.0,
-        7.6
+        7.5
       ],
       "collision": {
         "shape": {
           "box": [
             32.0,
-            15.2
+            15.0
           ]
         },
         "group": "obstacle"

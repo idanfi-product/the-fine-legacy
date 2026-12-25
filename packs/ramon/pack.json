@@ -1,0 +1,10 @@
+{
+  "version": "1",
+  "namespace": "ramon",
+  "resources": {
+    "background": {
+      "type": "background",
+      "image": "../../assets/ramon.webp"
+    }
+  }
+}

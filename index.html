@@ -32,8 +32,9 @@
             <button class="scumm-pill" data-room="poppy">4D: BOSTON</button>
             <button class="scumm-pill" data-room="jerusalem">5A: JERUSALEM</button>
             <button class="scumm-pill" data-room="rishpon">5B: RISHPON</button>
-            <button class="scumm-pill" data-room="eilat">5C: EILAT</button>
-            <button class="scumm-pill" data-room="observatory">5D: OBSERVATORY</button>
+            <button class="scumm-pill" data-room="ramon">5C: MITZPE RAMON</button>
+            <button class="scumm-pill" data-room="eilat">5D: EILAT</button>
+            <button class="scumm-pill" data-room="observatory">5E: OBSERVATORY</button>
             <button class="scumm-pill" id="btn-load-bg">Load bg image</button>
             <button class="scumm-pill" id="btn-load-sprites">Load sprites</button>
             <button class="scumm-pill" id="btn-debug-physics">[P] PHYSICS BOXES</button>
@@ -230,6 +231,8 @@
         whistleTaken: false,    // Eilat: whistle from the hut
         lensFound: false,       // Eilat: two short, one long
         dolphinJump: 0,         // Eilat: goes up with every jump
+        ramonVisited: false,
+        windowStar: false,      // Mitzpe Ramon: he saw which star stands in Grandpa's window
         domeOpen: false,        // Eilat: brass part in the dome door
         partFitted: false,      // Observatory: the desk's three sockets
         lensFitted: false,
@@ -1431,7 +1434,7 @@
                 },
                 {
                     id: 'wMarble', name: "Marble Woman", gone: () => !art('prop-marble-woman'),
-                    x: 546, y: 140, w: 44, h: 110, walkTo: { x: 560, y: 302 }, far: true, defaultVerb: 'Look at',
+                    x: 547, y: 140, w: 42, h: 110, walkTo: { x: 506, y: 304 }, far: true, defaultVerb: 'Look at',
                     verbs: {
                         'Look at': "A woman in pale marble, looking down at something only she can see. He never gave her a name. I think it's Ruthi.",
                         'Talk to': "Hello, Grandma. If it's you.",
@@ -3240,18 +3243,48 @@
                 },
                 {
                     id: 'rBench', name: 'Workbench',
-                    x: 204, y: 134, w: 190, h: 124, walkTo: { x: 310, y: 290 }, defaultVerb: 'Look at',
+                    x: 306, y: 200, w: 86, h: 76, walkTo: { x: 330, y: 292 }, lean: true, defaultVerb: 'Look at',
                     verbs: { 'Look at': "Everything Reut has ever fixed, and everything she's about to. I think my radio is in one of those boxes.", 'Pick up': "I put it back exactly where it was. That's not fear. That's love.", 'Use': 'I tighten one screw. Reut loosens it again without looking up. We make a good team.' }
                 },
                 {
-                    id: 'rContainer', name: 'Container',
-                    x: 150, y: 80, w: 364, h: 196, walkTo: { x: 340, y: 290 }, defaultVerb: 'Look at',
-                    verbs: { 'Look at': "A shipping container in an orange grove. That could only be Reut. And in my family, nobody throws away a good crate." }
+                    id: 'rDoor', name: 'White Door',
+                    x: 241, y: 111, w: 51, h: 167, walkTo: { x: 266, y: 290 }, lean: true, defaultVerb: 'Open',
+                    verbs: { 'Look at': "A white door, in a green container, in a garden. If you didn't know her, you'd think it was a magic trick.", 'Open': "Reut clears her throat. Whatever is in there has something to do with tonight. I let go of the handle.", 'Use': "Reut clears her throat. Whatever is in there has something to do with tonight. I let go of the handle.", 'Push': "Reut clears her throat. Whatever is in there has something to do with tonight. I let go of the handle.", 'Talk to': "I knock. 'You're standing outside with me,' says Reut." }
                 },
                 {
-                    id: 'rTrees', name: 'Orange Trees',
-                    x: 0, y: 10, w: 148, h: 264, walkTo: { x: 100, y: 292 }, defaultVerb: 'Look at',
-                    verbs: { 'Look at': 'Orange trees, heavy with fruit. The whole grove smells like a holiday.', 'Pick up': 'I pick one and eat it on the spot. It tastes the way oranges are supposed to.', 'Push': 'Thud. Thud. Thud. That was three breakfasts.' }
+                    id: 'rWindows', name: 'Windows',
+                    x: 157, y: 127, w: 71, h: 66, also: { x: 305, y: 127, w: 75, h: 66 }, walkTo: { x: 200, y: 290 }, lean: true, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "A lamp, some shelves, and paintbrushes in a jar. It looks like the kind of place where things get finished.", 'Open': "They slide. I slide them back.", 'Use': "I breathe on the glass and draw a little horse. It's a family habit." }
+                },
+                {
+                    id: 'rTable', name: 'Supper Table',
+                    x: 0, y: 201, w: 137, h: 77, walkTo: { x: 120, y: 292 }, lean: true, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "A white cloth, lanterns, flowers in jars. Supper for tonight. So that's why she keeps asking if I'll be home.", 'Pick up': "I reach for an olive. 'Tonight,' says Reut, who isn't even looking.", 'Use': "I try a chair. It's the wobbly one. I always get the wobbly one.", 'Push': "I move one fork a little to the left. Now I've helped." }
+                },
+                {
+                    id: 'rLights', name: 'String Lights', far: true,
+                    x: 76, y: 78, w: 416, h: 20, walkTo: { x: 266, y: 292 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "A string of light bulbs, from the tree to the roof. Eleven little suns, and not one of them in a hurry.", 'Pull': "I've seen what happens when you pull a string in this family.", 'Use': "They're already on. It's that kind of evening." }
+                },
+                {
+                    id: 'rOranges', name: 'Orange Tree',
+                    x: 80, y: 106, w: 60, h: 52, walkTo: { x: 128, y: 292 }, far: true, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "An orange tree, tucked in behind the big one. It's small, but it takes its job very seriously.", 'Pick up': 'I pick one and eat it on the spot. It tastes the way oranges are supposed to.', 'Push': 'Thud. Thud. Thud. That was three breakfasts.' }
+                },
+                {
+                    id: 'rTree', name: 'Big Old Tree',
+                    x: 0, y: 0, w: 150, h: 215, walkTo: { x: 100, y: 292 }, lean: true, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "A tree as wide as a house. It was here first, and everything else in the garden has arranged itself around that.", 'Push': "It has been leaned on by better people than me.", 'Use': "I put my back against it for a minute. I can hear Reut's bicycle ticking as it cools down.", 'Talk to': "Look after her till I'm back." }
+                },
+                {
+                    id: 'rPlants', name: 'Flower Pots',
+                    x: 604, y: 168, w: 36, h: 106, walkTo: { x: 596, y: 292 }, lean: true, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "Geraniums, and something with spikes that I don't argue with.", 'Pick up': "The spikes and I look at each other. I leave it.", 'Use': "I smell the geranium. It smells like somebody's grandmother's balcony." }
+                },
+                {
+                    id: 'rContainer', name: 'Green Container',
+                    x: 141, y: 79, w: 373, h: 196, walkTo: { x: 340, y: 290 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "A green container in a garden, with a door and windows and a roof. That could only be Reut. And in my family, nobody throws away a good crate." }
                 },
                 {
                     id: 'rBike', name: 'Bicycle to the Bus',
@@ -3262,39 +3295,133 @@
             exits: []
         },
 
+        ramon: {
+            id: 'ramon',
+            title: 'Mitzpe Ramon - The Window',
+            perspective: { minY: 290, maxY: 352, minScale: 1.02, maxScale: 1.2 },
+            fx: {},
+            hotspots: [
+                {
+                    id: 'mBus', name: 'Bus Stop',
+                    x: 0, y: 246, w: 38, h: 104, walkTo: { x: 40, y: 330 }, defaultVerb: 'Use',
+                    verbs: { 'Look at': "The bus is waiting with its lights off. The driver is looking up. Everybody does, here.", 'Use': () => takeBus(), 'Open': () => takeBus() }
+                },
+                {
+                    id: 'mLeft', name: 'Flat Stone',
+                    x: 172, y: 318, w: 56, h: 22, walkTo: { x: 200, y: 329 }, defaultVerb: 'Use',
+                    verbs: { 'Look at': 'A flat stone, about the size of two feet.', 'Use': () => standAt('left'), 'Push': "It isn't going anywhere. Neither am I, apparently.", 'Pick up': "It's in the ground up to its neck." }
+                },
+                {
+                    id: 'mMiddle', name: 'Flat Stone',
+                    x: 303, y: 330, w: 54, h: 21, walkTo: { x: 330, y: 339 }, defaultVerb: 'Use',
+                    verbs: { 'Look at': 'A flat stone, right in the middle. The obvious place.', 'Use': () => standAt('middle'), 'Push': 'Solid.', 'Pick up': "If everybody took one home, there'd be no desert." }
+                },
+                {
+                    id: 'mRight', name: 'Flat Stone',
+                    x: 424, y: 316, w: 52, h: 20, walkTo: { x: 450, y: 325 }, defaultVerb: 'Use',
+                    verbs: { 'Look at': 'A flat stone, a little worn on top.', 'Use': () => standAt('right'), 'Push': 'It was here before me, and it knows it.', 'Pick up': "I've already carried one rock across the world today." }
+                },
+                {
+                    id: 'mWindow', name: 'The Window', far: true,
+                    x: 270, y: 124, w: 74, h: 80, walkTo: { x: 330, y: 300 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': () => lookThroughWindow(),
+                        'Open': "It has been open since 1986.", 'Close': "I wouldn't dare.", 'Use': () => lookThroughWindow(),
+                        'Talk to': "Goodnight, Grandpa. ...It carries further than I meant it to."
+                    }
+                },
+                {
+                    id: 'mSmall', name: 'Little Windows', far: true,
+                    x: 193, y: 164, w: 60, h: 46, also: { x: 407, y: 130, w: 50, h: 62 }, walkTo: { x: 230, y: 296 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': 'Every gap between the stones is a picture of its own. He left them all open.' }
+                },
+                {
+                    id: 'mPebbles', name: 'Small Stones', far: true,
+                    x: 330, y: 141, w: 90, h: 10, also: { x: 36, y: 186, w: 84, h: 12 }, walkTo: { x: 372, y: 294 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "Between the big stones there are little ones, holding everything level. You don't notice them until you look. I think that was the point.", 'Pick up': 'I know what happens in films when somebody does that.', 'Push': 'No. Absolutely not.', 'Pull': 'No. Absolutely not.' }
+                },
+                {
+                    id: 'mWall', name: "Grandpa's Stones",
+                    x: 10, y: 88, w: 630, h: 190, walkTo: { x: 372, y: 294 }, lean: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Grandpa put these up in 1986, on the edge of the crater. It has no name. It's a window, for looking at the biggest thing he could find.",
+                        'Use': "I put my hand flat on the stone. It's still warm from the day.",
+                        'Push': "Tons of rock, one on top of the other. I push. We both pretend I didn't.",
+                        'Talk to': 'They look like they were in the middle of a conversation, and stopped when I came.'
+                    }
+                },
+                {
+                    id: 'mSky', name: 'The Night Sky', far: true,
+                    x: 0, y: 0, w: 640, h: 140, walkTo: { x: 330, y: 300 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "There's the whole Milky Way, and nobody is using it. I always forget it's there.", 'Talk to': "It's listening. It's just not in a hurry." }
+                }
+            ],
+            exits: []
+        },
+
         eilat: {
             id: 'eilat',
-            title: 'Eilat - Dolphin Beach',
-            perspective: { minY: 304, maxY: 352, minScale: 1.12, maxScale: 1.34 },
+            title: 'Eilat - The Dolphin Reef',
+            perspective: { minY: 300, maxY: 352, minScale: 1.12, maxScale: 1.34 },
             fx: {},
             hotspots: [
                 {
                     id: 'eWhistle', name: 'Whistle', gone: () => flags.whistleTaken,
-                    x: 162, y: 176, w: 22, h: 32, walkTo: { x: 150, y: 314 }, defaultVerb: 'Pick up',
+                    x: 175, y: 174, w: 18, h: 32, walkTo: { x: 188, y: 312 }, lean: true, defaultVerb: 'Pick up',
                     verbs: { 'Look at': 'A brass whistle on a nail.', 'Pick up': () => takeWhistle(), 'Use': () => takeWhistle(), 'Pull': () => takeWhistle() }
                 },
                 {
                     id: 'eBoard', name: 'Beach Board',
-                    x: 186, y: 232, w: 34, h: 50, walkTo: { x: 248, y: 318 }, defaultVerb: 'Look at',
+                    x: 203, y: 238, w: 43, h: 47, walkTo: { x: 262, y: 314 }, defaultVerb: 'Look at',
                     verbs: { 'Look at': () => readBeachBoard(), 'Use': () => readBeachBoard(), 'Open': () => readBeachBoard() }
                 },
                 {
-                    id: 'eHut', name: 'Diving Hut',
-                    x: 0, y: 84, w: 182, h: 196, walkTo: { x: 110, y: 314 }, defaultVerb: 'Look at',
-                    verbs: { 'Look at': () => flags.whistleTaken ? 'Masks, fins and a board with rules on it. Mostly rules about the dolphin.' : 'Masks, fins, a whistle on a nail and a board with rules on it. Mostly rules about the dolphin.', 'Pick up': "The mask is for a much smaller nose." }
-                },
-                {
                     id: 'ePath', name: 'Observatory Door',
-                    x: 200, y: 68, w: 84, h: 196, walkTo: { x: 262, y: 314 }, defaultVerb: 'Open',
+                    x: 108, y: 189, w: 73, h: 93, walkTo: { x: 158, y: 308 }, defaultVerb: 'Open',
                     verbs: {
-                        'Look at': () => flags.domeOpen ? 'The path up to the dome, and the door is open.' : "A path up to a white dome. The door has no handle, only a brass hole with teeth in it.",
+                        'Look at': () => flags.domeOpen ? 'The door is open, and the stairs go up to the dome.' : "A wooden door at the foot of the tower. It has no handle, only a brass hole with teeth in it.",
                         'Open': () => climbToDome(), 'Use': () => climbToDome(), 'Push': () => climbToDome()
                     },
                     onItem: { brassPart: () => climbToDome(true), tools: 'Too small. All of them.' }
                 },
                 {
+                    id: 'eScope', name: 'Woven Dome', far: true,
+                    x: 58, y: 22, w: 150, h: 78, walkTo: { x: 150, y: 312 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "A dome woven out of reeds, like a basket somebody turned upside down over the stars. And a telescope, looking out to see if they've noticed." }
+                },
+                {
+                    id: 'eStairs', name: 'Wooden Stairs',
+                    x: 42, y: 120, w: 64, h: 166, walkTo: { x: 84, y: 310 }, lean: true, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "Stairs up to the deck. There's a rope across them, and a sign: 'WET FEET OTHER WAY'. I look at my feet.", 'Use': "I get as far as the rope. It's a very polite rope. I come back down." }
+                },
+                {
+                    id: 'eTower', name: 'Wooden Tower',
+                    x: 20, y: 98, w: 218, h: 188, walkTo: { x: 200, y: 312 }, lean: true, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "All of it standing in the sand on crooked wooden legs. Nobody has ever found a straight line in it. That's why I like it.", 'Push': "It creaks. It's not a complaint. It's more of a hello." }
+                },
+                {
+                    id: 'eNet', name: 'Net with Floats', far: true,
+                    x: 236, y: 205, w: 404, h: 22, walkTo: { x: 420, y: 312 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "A net, with a row of white floats along it. The dolphins know where the way out is. They go, and they come back. I've always loved that.", 'Pull': "That's not my net to pull." }
+                },
+                {
+                    id: 'eRaft', name: 'Floating Platforms', far: true,
+                    x: 394, y: 184, w: 52, h: 21, also: { x: 547, y: 187, w: 37, h: 17 }, walkTo: { x: 420, y: 312 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': 'Two little platforms with straw hats on, going nowhere, very slowly.' }
+                },
+                {
+                    id: 'eHills', name: 'Mountains', far: true,
+                    x: 226, y: 134, w: 414, h: 52, walkTo: { x: 420, y: 312 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "I gave Idan a mountain for his 30th birthday. All he did was make me a game for my 40th. What a brother.",
+                        'Use': "We climbed it together, and there were greetings from the whole family planted all along the way. That's how you get people up a mountain.",
+                        'Pick up': "Already gave one away.",
+                        'Talk to': "Happy birthday, Idan! ...It's a bit late, but it echoes nicely."
+                    }
+                },
+                {
                     id: 'eSea', name: 'The Sea',
-                    x: 286, y: 182, w: 354, h: 102, walkTo: { x: 420, y: 316 }, defaultVerb: 'Look at',
+                    x: 240, y: 186, w: 400, h: 108, walkTo: { x: 420, y: 312 }, defaultVerb: 'Look at',
                     verbs: {
                         'Look at': () => flags.lensFound ? 'A fin, a splash, and what I can only call a wink.' : 'The Red Sea, which is blue. Now and then a fin goes by, and something glass glints next to it.',
                         'Use': () => callDolphin(), 'Talk to': () => { if (flags.lensFound) { sayLines([['dolphin', 'Eee-ee-ee!'], [null, 'Same to you!']]); return null; } return 'I shout hello. A fin turns round, waits, and goes away.'; },
@@ -3347,7 +3474,7 @@
                 {
                     id: 'oStairs', name: 'Stairs to the Beach',
                     x: 582, y: 150, w: 56, h: 126, walkTo: { x: 604, y: 292 }, defaultVerb: 'Use',
-                    verbs: { 'Look at': 'Up, out through the little door, and back along the path to the beach.', 'Use': () => enterRoom('eilat', { x: 290, y: 326, facing: 1 }), 'Open': () => enterRoom('eilat', { x: 290, y: 326, facing: 1 }) }
+                    verbs: { 'Look at': 'Down through the tower, out of the little door, and onto the sand.', 'Use': () => enterRoom('eilat', { x: 176, y: 318, facing: 1 }), 'Open': () => enterRoom('eilat', { x: 176, y: 318, facing: 1 }) }
                 }
             ],
             exits: []
@@ -4598,8 +4725,13 @@
             ['reut', "There he is! Other people get a cake on their birthday. You had to get four countries."],
             ['reut', "Come here. You've got dust on your sleeves. It suits you."]
         ],
+        ramon: [
+            [null, "Mitzpe Ramon. The bus stops here for ten minutes, on the way to Eilat. It's always more."],
+            [null, "And I know those stones. That's Grandpa's window."]
+        ],
         eilat: [
-            [null, 'Eilat. Red mountains, a warm sea, and no more roads to go south on.']
+            [null, "The Dolphin Reef. If anybody ever asks me where I'd like to be, I say here, before they've finished asking."],
+            [null, "We came here all the time when we were young, the whole family. Now I come with Reut and the kids, and I still run the last bit."]
         ],
         observatory: [
             [null, "The observatory. It's cool and dark, and it smells of oil and old brass."],
@@ -5352,20 +5484,21 @@
     // =========================================================================
     // 3a-5. PUZZLE ACTIONS (ACT V: THE SOUTHERN FINALE, AND THE EPILOGUE)
     // =========================================================================
-    const SOUTH_ROOMS = ['jerusalem', 'rishpon', 'eilat', 'observatory'];
+    const SOUTH_ROOMS = ['jerusalem', 'rishpon', 'ramon', 'eilat', 'observatory'];
 
     function takeBus() {
         const here = engine.currentRoomId;
         const places = [
             { text: 'Jerusalem, the Old City.', id: 'jerusalem', open: true },
             { text: "Rishpon. Reut!", id: 'rishpon', open: flags.toolsTraded },
-            { text: 'Eilat, Dolphin Beach.', id: 'eilat', open: flags.dialsSolved },
+            { text: "Mitzpe Ramon. The window.", id: 'ramon', open: flags.ramonVisited || flags.eilatVisited },
+            { text: 'Eilat, the Dolphin Reef.', id: 'eilat', open: flags.dialsSolved },
             { text: "Ma'ayan Baruch. Home.", id: 'yard', open: flags.starTaken }
         ].filter(p => p.open && p.id !== here);
         if (!places.length) return "There's a bus to everywhere. I just don't know yet which one is mine.";
         say('Which bus?');
         showChoices([
-            ...places.map(p => ({ text: p.text, pick: () => p.id === 'yard' ? travelTo('yard') : enterRoom(p.id) })),
+            ...places.map(p => ({ text: p.text, pick: () => p.id === 'yard' ? travelTo('yard') : enterRoom(p.id === 'eilat' && !flags.ramonVisited && !flags.eilatVisited ? 'ramon' : p.id) })),
             { text: 'Not yet.', pick: () => say('There will be another one. In theory.') }
         ]);
         return null;
@@ -5403,7 +5536,7 @@
             sayLines([
                 [null, 'He is a cat. He thinks all day, and he pays no rent.'],
                 ['merchant', "A cat who is a philosopher! Now I know it is true. Nobody would invent that."],
-                ['merchant', 'Take the tools. And go home by way of Rishpon, to the orange grove. This man built a lock there, and nobody can open it.'],
+                ['merchant', 'Take the tools. And go home by way of Rishpon, to the garden with the great tree. This man built a lock there, and nobody can open it.'],
                 [null, "I know that lock. It's in Reut's container. My wife can open anything, and she isn't on speaking terms with it."],
                 ['merchant', 'Your wife is in Rishpon, and you are here, with me? Go, go!']
             ]);
@@ -5422,7 +5555,7 @@
             ['reut', "But today you've been everywhere he ever was. So go on, impress me."]
         ], reutMenu) });
         else opts.push({ text: 'What is this brass part for?', pick: () => sayLines([
-            ['reut', 'Those teeth? No idea. But your grandfather only ever talked about one dome. The observatory in Eilat, above the dolphin beach.']
+            ['reut', 'Those teeth? No idea. But your grandfather only ever talked about one dome. The observatory in Eilat, on top of the tower at the Dolphin Reef.']
         ], reutMenu) });
         opts.push({ text: 'Why a container?', pick: () => sayLines([['reut', "Your grandfather told me his whole life came in one crate. So I got a bigger crate."]], reutMenu) });
         opts.push({ text: 'I missed you.', pick: () => sayLines([['reut', "Good. I missed you too. I'd say it more nicely, but I'm holding a wrench."]], reutMenu) });
@@ -5494,7 +5627,7 @@
                 sayLines([
                     [null, 'Peep, peep, peeeeep!'],
                     ['dolphin', 'Eee-ee-ee-ee!'],
-                    [null, "Up he goes, right over the jetty, and drops something shiny at my feet. A telescope lens! Not a scratch on it."]
+                    [null, "Up he goes, right out of the water, and drops something shiny at my feet. A telescope lens! Not a scratch on it."]
                 ]);
             } },
             { text: 'Not at all.', pick: () => say('Probably wise. There were rules about this.') }
@@ -5512,13 +5645,34 @@
         return enterRoom('observatory');
     }
 
+    // --- Mitzpe Ramon ---
+    // A star is so far away that it walks along with him: where he stands decides what is in the window.
+    const windowStarX = () => 305 + (engine.player.x - 450) * 0.525;
+    function standAt(which) {
+        if (which === 'left') return "From here the window is full of stone. There's a light somewhere behind it, though.";
+        if (which === 'middle') return "The best view of the crater. And a very empty window. Something is shining just behind the tall stone.";
+        const first = !flags.windowStar;
+        flags.windowStar = true;
+        sayLines(first ? [
+            [null, "Oh."],
+            [null, "One star, exactly in the middle of the window. White, very bright, with three little ones in a row underneath it."],
+            [null, "He put up tons of stone, and what he made is the hole in the middle."]
+        ] : [[null, "There it is. One white star, and three little ones in a row underneath."]]);
+        return null;
+    }
+    function lookThroughWindow() {
+        const x = windowStarX();
+        if (x > 276 && x < 338) return standAt('right');
+        return "The crater, going down into the dark, and a piece of sky with nothing in it. From here, anyway.";
+    }
+
     // --- The observatory ---
     function lookAtDesk() {
         if (flags.deskCalibrated) return 'Three lights, all on. The telescope is awake.';
         const missing = [!flags.partFitted && 'one with teeth', !flags.lensFitted && 'one made for glass'].filter(Boolean);
         if (missing.length === 2) return "Three empty sockets: a toothed one, a round one, and a tiny one marked 'CALIBRATE LAST'.";
         if (!flags.partFitted) return 'The lens is in. The desk is still dark.';
-        if (!flags.lensFitted) return "The brass part is in. There's a note by the round socket: 'Lens lost off the jetty.'";
+        if (!flags.lensFitted) return "The brass part is in. There's a note by the round socket: 'Lens dropped in the sea. Ask the dolphin.'";
         return "Two sockets full. The tiny one is still waiting.";
     }
 
@@ -5543,10 +5697,21 @@
         sayLines([[null, "Poppy's figure! Feet, shoulders, arms. Now, which star in it?"]], () => showChoices([
             { text: 'The one at its feet.', pick: () => say('A small, dull one. That is where it stands. It is not what it is for.') },
             { text: 'Its heart.', pick: () => say("Lovely idea. The cabinet doesn't move.") },
-            { text: 'The one it holds up.', pick: () => {
+            { text: 'The one it holds up.', pick: () => pickHeldStar() },
+            { text: 'Let me check the chart.', pick: () => showStarChart() }
+        ]));
+    }
+
+    // Three bright ones close together above its hands: Grandpa's window shows which
+    function pickHeldStar() {
+        sayLines([[null, flags.windowStar ? "Through the telescope there are three bright ones up there, not one. But I've met one of them before." : "Through the telescope there are three bright ones up there, not one. On Poppy's chart they're all under the same dot."]], () => showChoices([
+            { text: 'The red one.', pick: () => say("Handsome. The glass eye doesn't even blink.") },
+            { text: 'The two that nearly touch.', pick: () => say('A lovely couple. The cabinet leaves them alone, and so should I.') },
+            !flags.windowStar ? { text: 'The white one.', pick: () => say("There are a lot of white ones. I'd only be guessing. Somebody must have shown somebody which one it is.") } :
+            { text: 'The white one, with three little ones underneath.', pick: () => {
                 flags.cabinetOpen = true;
                 sayLines([
-                    [null, 'The brightest one. The light comes down the telescope, across the room, and into the glass eye.'],
+                    [null, "The star in Grandpa's window. The light comes down the telescope, across the room, and into the glass eye."],
                     [null, "Click. And the cabinet opens, as if it had been waiting to breathe out."]
                 ]);
             } },
@@ -5609,6 +5774,7 @@
         { room: 'poppy', key: 'act4Complete', set: { porchVisited: true, poppyVisited: true, laidPlan: true, laidNotes: true, laidScript: true, laidYearbook: true, chartJoined: true, act4Complete: true }, add: ['starChart'] },
         { room: 'jerusalem', key: 'toolsTraded', set: { jerusalemVisited: true, toolsTraded: true }, add: ['tools'] },
         { room: 'rishpon', key: 'dialsSolved', set: { rishponVisited: true, plateRead: true, dialsSet: 3, dialsSolved: true }, add: ['brassPart'] },
+        { room: 'ramon', key: 'windowStar', set: { ramonVisited: true, windowStar: true } },
         { room: 'eilat', key: 'domeOpen', set: { eilatVisited: true, boardRead: true, whistleTaken: true, lensFound: true, domeOpen: true }, add: ['whistle', 'lens'] }
     ];
 
@@ -6708,7 +6874,7 @@
         const img = art('prop-' + name);
         if (img) ctx.drawImage(img, ...place);
     }
-    for (const name of 'arrivals-board beach-rules bus-stop clay-horse cut-horses desk-bare desk-gear desk-lamp desk-lens dial dial-needle dolphin-fin envelope exit-sign family-relief film-tin hatch hoist-control horseshoes lemon nail newspaper photo-frame pigeon popcorn-box sheet-notes sheet-plan sheet-script sheet-yearbook station-wall sticker sticky-note stone-board street-note tape-player tape-player-open timetable whistle'.split(' ')) art('prop-' + name);
+    for (const name of 'arrivals-board marble-woman reef-door-open beach-rules bus-stop clay-horse cut-horses desk-bare desk-gear desk-lamp desk-lens dial dial-needle dolphin-fin envelope exit-sign family-relief film-tin hatch-green hoist-control horseshoes lemon nail newspaper photo-frame pigeon popcorn-box sheet-notes sheet-plan sheet-script sheet-yearbook station-wall sticker sticky-note stone-board street-note tape-player tape-player-open timetable whistle'.split(' ')) art('prop-' + name);
 
     // OBJECT ANIMATION. Everything here only looks at flags, never sets them, so no puzzle or save
     // can depend on it. Someone who arrives later, or loads a save, sees only the end.
@@ -6875,7 +7041,7 @@
     function drawPiecesInFront() {
         if (engine.currentRoomId === 'toolwall' && engine.player.y < 340) drawCutHorses();
         if (engine.currentRoomId === 'scarsdale' && engine.player.y < 333) drawKerb(true);
-        if (engine.currentRoomId === 'eilat' && engine.player.y < 340) prop('bus-stop', 6.5, 246.0, 24.0, 95.0);
+        if (['eilat', 'ramon'].includes(engine.currentRoomId) && engine.player.y < 340) prop('bus-stop', 6.5, 246.0, 24.0, 95.0);
         if (engine.currentRoomId === 'porch') drawPorchInFront();
         if (engine.currentRoomId === 'school' && art('theatre-seats')) ctx.drawImage(art('theatre-seats'), 0, 315, 640, 45);
         if (engine.currentRoomId === 'studio' && engine.player.y < 336) drawRiderInFront();
@@ -7082,7 +7248,7 @@
             const pg = peck ? 1 : hop < 6 ? (hop % 1 < 0.35 ? 2 + Math.floor(hop) % 2 : 0) : 2 + Math.floor(time * 6) % 2; if (art('prop-pigeon')) { ctx.save(); ctx.translate(x, y); ctx.scale(d, 1); ctx.drawImage(art('prop-pigeon'), pg * 104, 0, 104, 72, -13, -17.5, 26, 18); ctx.restore(); }
         },
         toolwall() {
-            prop('marble-woman', 546, 140, 44, 110);
+            prop('marble-woman', 542.33, 140.16, 51.16, 124.69);
             prop('stone-board', 158.6, 206.48, 53.72, 87.89); prop('family-relief', 329.53, 230.62, 82.79, 40.31); prop('horseshoes', 473.49, 99.61, 58.84, 17.81);
             if (engine.player.y >= 340) drawCutHorses();
             if (art('ruth-david-small')) ctx.drawImage(art('ruth-david-small'), 486.2, 74.4, 27.1, 20.3);
@@ -7141,34 +7307,53 @@
                 if (done) { const cx = [411.2, 435, 458.6][i]; prop('dial', cx - 9.20, 150.0, 18.0, 18.0); if (art('prop-dial-needle')) { ctx.save(); ctx.translate(cx, 158.9); ctx.rotate(0.8 + i); ctx.drawImage(art('prop-dial-needle'), -1.75, -7.5, 3.5, 9.5); ctx.restore(); } }
                 blob(x, 171.5, 1.8, 1.8, flags.dialsSolved ? '#22c55e' : '#7f1d1d'); if (flags.dialsSolved) glow(x, 171.5, 7, '34, 197, 94', 0.5);
             }
-            if (flags.dialsSolved) { prop('hatch', 413.5, 201.0, 43.0, 33.0); }
+            if (flags.dialsSolved) { prop('hatch-green', 413.5, 201.0, 43.0, 33.0); }
             for (const [n, c] of [[0, '#ffffff'], [1, '#fbbf24']]) {
                 const x = 96 + n * 480 + Math.sin(time * 0.6 + n * 2) * 34, y = 252 + Math.sin(time * 1.3 + n) * 16, w = 1.2 + 3 * Math.abs(Math.sin(time * 11 + n));
                 px(x - w, y - 2, w, 4, c); px(x + 0.8, y - 2, w, 4, c); px(x, y - 2, 0.9, 5, '#3b2a1c');
             }
             const sky = (time * 0.05) % 1;
             for (const [dx, dy] of [[0, 0], [-14, 6], [-13, -5]]) { const x = 150 + sky * 520 + dx, y = 48 + dy + Math.sin(sky * 9) * 5, f = Math.sin(time * 7 + dx) * 2.5; ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(x - 5, y - f); ctx.lineTo(x, y); ctx.lineTo(x + 5, y - f); ctx.stroke(); }
-            for (const x of [250, 341]) glow(x, 124, 46, '255, 200, 110', 0.16 + 0.03 * Math.sin(time * 3 + x));
+            for (const x of [212, 357]) glow(x, 148, 30, '255, 200, 110', 0.18 + 0.03 * Math.sin(time * 3 + x));
+            // The string lights and the lanterns on the table
+            [[80, 90], [88.5, 82], [173.8, 91.4], [217.4, 92.2], [258.4, 93.3], [293.2, 92.6], [327.7, 92.6], [369, 92.6], [409.2, 94.5], [448.6, 94.5], [487.7, 92.2], [37, 213], [103, 213]]
+                .forEach(([x, y], i) => glow(x, y, 15, '255, 205, 110', 0.34 + 0.1 * Math.sin(time * (1.3 + i % 3 * 0.4) + i * 2)));
             for (let i = 0; i < 6; i++) { const q = (time * 0.05 + i * 0.21) % 1; px(20 + (i * 47) % 130 + Math.sin(q * 8 + i) * 12, 110 + q * 160, 4.5, 2.4, `rgba(120, 170, 60, ${Math.sin(q * Math.PI)})`); }
         },
+        ramon(time) {
+            // The sky, breathing a little
+            for (let i = 0; i < 40; i++) { const a = Math.sin(time * (0.8 + i % 5 * 0.25) + i * 1.7); if (a > 0.2) px((i * 97) % 636, 4 + (i * 53) % 84, i % 6 ? 1 : 2, i % 6 ? 1 : 2, `rgba(230, 238, 255, ${a * 0.8})`); }
+            const fall = (time % 13) / 0.8;
+            if (fall < 1) for (let i = 0; i < 9; i++) px(470 + fall * 80 - i * 4, 20 + fall * 36 - i * 2, 3, 1.4, `rgba(255, 255, 255, ${(1 - i / 9) * Math.sin(fall * Math.PI)})`);
+            // The star that walks along with him, seen only through the window
+            const x = windowStarX(), y = 152, k = 1 + 0.12 * Math.sin(time * 2.6);
+            ctx.save(); ctx.beginPath(); ctx.moveTo(277, 127); ctx.lineTo(332, 126); ctx.lineTo(330, 142); ctx.lineTo(329, 166); ctx.lineTo(331, 188); ctx.lineTo(284, 190); ctx.lineTo(284, 150); ctx.closePath(); ctx.clip();
+            glow(x, y, 20 * k, '205, 225, 255', 0.75); glow(x, y, 7, '255, 255, 255', 1);
+            px(x - 7 * k, y - 0.5, 14 * k, 1, '#ffffff'); px(x - 0.5, y - 7 * k, 1, 14 * k, '#ffffff'); px(x - 1.5, y - 1.5, 3, 3, '#ffffff');
+            for (const o of [-7, 0, 7]) px(x + o, y + 17, 1.5, 1.5, '#dbe7ff');
+            ctx.restore();
+            prop('bus-stop', 6.5, 246.0, 24.0, 95.0);
+        },
         eilat(time) {
-            for (let i = 0; i < 34; i++) { const a = Math.sin(time * 1.5 + i * 1.9); if (a > 0) px(300 + (i * 61) % 240, 188 + (i * 23) % 26, 5 + (i % 4) * 2, 1, `rgba(190, 200, 255, ${a * 0.5})`); }
-            for (let i = 0; i < 16; i++) { const a = Math.sin(time * 2 + i * 2.3); if (a > 0) px(582 + (i * 7) % 20, 185 + i * 2.6, 9, 1.2, `rgba(255, 226, 150, ${a * 0.8})`); }
-            glow(104, 136, 60, '255, 200, 100', 0.2 + 0.04 * Math.sin(time * 5));
-            if (!flags.whistleTaken) { prop('whistle', 167.0, 174.0, 8.5, 28.0); }
+            for (let i = 0; i < 40; i++) { const a = Math.sin(time * 1.5 + i * 1.9); if (a > 0) px(300 + (i * 61) % 330, 230 + (i * 23) % 50, 5 + (i % 4) * 2, 1, `rgba(190, 240, 255, ${a * 0.45})`); }
+            for (let i = 0; i < 14; i++) { const a = Math.sin(time * 2 + i * 2.3); if (a > 0) px(242 + (i * 7) % 18, 229 + i * 2.8, 8, 1.2, `rgba(255, 226, 150, ${a * 0.8})`); }
+            for (const [x, y] of [[35, 90], [208, 168]]) glow(x, y, 24, '255, 205, 110', 0.4 + 0.07 * Math.sin(time * 5 + x));
+            glow(134, 96, 44, '255, 205, 120', 0.12);
+            for (let i = 0; i < 9; i++) { const a = Math.sin(time * 1.2 + i * 2.1); if (a > 0) px([69, 171, 240, 255, 352, 391, 494, 550, 503][i], [13, 16, 26, 35, 25, 27, 38, 21, 9][i], 1.5, 1.5, `rgba(255, 255, 255, ${a})`); }
+            if (flags.domeOpen) { prop('reef-door-open', 121, 197, 46, 79); glow(157, 208, 18, '255, 205, 110', 0.35 + 0.06 * Math.sin(time * 4)); }
+            if (!flags.whistleTaken) { prop('whistle', 179.75, 176.0, 8.5, 28.0); }
             // The beach rules, and the bus stop
-            prop('beach-rules', 182.5, 236.0, 43.0, 47.0); prop('bus-stop', 6.5, 246.0, 24.0, 95.0);
+            prop('beach-rules', 203, 238.0, 43.0, 47.0); prop('bus-stop', 6.5, 246.0, 24.0, 95.0);
             // He jumps every time flags.dolphinJump goes up
             const jumps = flags.dolphinJump || 0, d = engine.dolphin || (engine.dolphin = { seen: jumps, at: -9 });
             if (jumps !== d.seen) { d.seen = jumps; d.at = time; }
             const q = (time - d.at) / 1.7;
             if (q >= 0 && q < 1) {
-                const x = 330 + q * 130, y = 226 - Math.sin(q * Math.PI) * 66, fish = art('dolphin');
-                if (fish) { ctx.save(); ctx.beginPath(); ctx.rect(280, 0, 360, 212); ctx.clip(); ctx.drawImage(fish, 144 * Math.min(3, Math.floor(q * 4)), 0, 144, 128, x - 36, y - 32, 72, 64); ctx.restore(); }
+                const x = 462 + q * 130, y = 262 - Math.sin(q * Math.PI) * 74, fish = art('dolphin');
+                if (fish) { ctx.save(); ctx.beginPath(); ctx.rect(280, 0, 360, 248); ctx.clip(); ctx.drawImage(fish, 144 * Math.min(3, Math.floor(q * 4)), 0, 144, 128, x - 36, y - 32, 72, 64); ctx.restore(); }
             }
-            if (q >= 0 && q < 1.3) for (const [sx, s] of [[332, q], [458, q - 0.95]]) if (s > 0 && s < 0.35) for (let i = 0; i < 9; i++) px(sx + (i - 4) * s * 34, 210 - Math.sin(s / 0.35 * Math.PI) * (6 + (i * 5) % 14), 2, 3, '#dbeafe');
-            if (!flags.lensFound && q > 1.3 && time % 6 < 2.6) { const x = 320 + (time % 6) * 44; prop('dolphin-fin', x - 14, 197.5, 46.0, 17.5);  }
-            if (flags.domeOpen) glow(254, 106, 26, '255, 214, 130', 0.75);
+            if (q >= 0 && q < 1.3) for (const [sx, s] of [[464, q], [590, q - 0.95]]) if (s > 0 && s < 0.35) for (let i = 0; i < 9; i++) px(sx + (i - 4) * s * 34, 246 - Math.sin(s / 0.35 * Math.PI) * (6 + (i * 5) % 14), 2, 3, '#dbeafe');
+            if (!flags.lensFound && q > 1.3 && time % 6 < 2.6) { const x = 320 + (time % 6) * 44; prop('dolphin-fin', x - 14, 232.5, 46.0, 17.5);  }
         },
         observatory(time) {
             for (let i = 0; i < 26; i++) { const x = 262 + (i * 71) % 120, y = 8 + (i * 37) % 64; const s = i % 4 ? 1.8 : 2.8; px(x, y, s, s, `rgba(255, 255, 255, ${0.5 + 0.5 * Math.sin(time * 2.4 + i * 1.7)})`); }
@@ -7825,7 +8010,7 @@
 
     // Ways out: a plain click always goes there. Anything else is looked at first, and used from the second click on.
     const WAYS_OUT = new Set(['studioDoorSpot', 'courtyardExitSpot', 'kRoad', 'kDoor', 'jhbDoor', 'farmRoad', 'train', 'wayOut', 'homeDoor', 'trainsStairs', 'staffDoor', 'vExit', 'egyptExit',
-        'sDoor', 'sCanalWay', 'cOut', 'nStairs', 'dDoor', 'aDoor', 'fExit', 'yDoor', 'yRoad', 'lHall', 'tDoor', 'pDoor', 'jArch', 'rBike', 'ePath', 'eBus', 'oStairs']);
+        'sDoor', 'sCanalWay', 'cOut', 'nStairs', 'dDoor', 'aDoor', 'fExit', 'yDoor', 'yRoad', 'lHall', 'tDoor', 'pDoor', 'jArch', 'rBike', 'mBus', 'ePath', 'eBus', 'oStairs']);
     const looked = new Set();
     function usualVerb(spot) {
         const verb = spot.defaultVerb || 'Look at';
@@ -9940,7 +10125,7 @@
         jerusalem: { rooms: ['jerusalem'], loop: 53.3333, level: 0.3 },
         rishpon: { rooms: ['rishpon'], loop: 34.2857, level: 0.28 },
         eilat: { rooms: ['eilat'], loop: 38.9189, level: 0.3 },
-        stars: { rooms: ['observatory'], loop: 49.6552, level: 0.3 },
+        stars: { rooms: ['observatory', 'ramon'], loop: 49.6552, level: 0.3 },
         travel: { rooms: [], loop: 30.4762, level: 0.42, quick: true } // the old map, and the red line across it
     };
     const score = {
