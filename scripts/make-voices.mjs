@@ -43,6 +43,7 @@ const SAY = [
     [/Tottenham/g, 'Tottnum'],
     [/Van Bree Straat/g, 'Van Bray Straht'],
     [/\bOW\b/g, 'Ouch'],
+    [/Portugali/g, 'Portoogahlee'], [/Kfar Giladi/g, 'Kfahr Gilahdee'], [/Ma'agan Michael/g, 'Mah-ahgahn Meekha-ell'],
     [/Gefeliciteerd/g, 'Huh-fay-lee-see-tairt'],
     [/Deur dicht/g, 'Dur dikht'],
     [/Mevrouw/g, 'Muh-vrau'],

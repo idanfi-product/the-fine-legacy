@@ -1072,7 +1072,7 @@
                     id: 'workBench', name: "Low Stone with Tools",
                     x: 44, y: 318, w: 78, h: 40, walkTo: { x: 190, y: 352 }, lean: true, defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': "Long points, a branch and a lot of stone dust, exactly where somebody put them down to go and have lunch.",
+                        'Look at': () => lookAtFirstTools(),
                         'Pick up': "He put it down there. I would only have to put it back.",
                         'Use': "I tap the stone once with my knuckles. It makes a very small, very final sound.",
                         'Push': "A little dust falls off. I feel I have joined in."
@@ -4011,6 +4011,21 @@
         3: 'I lean on it, in case it was only stiff. It was only locked.'
     };
 
+    // David's own sign, from one of his exhibitions, in English.
+    function lookAtFirstTools() {
+        sayLines([
+            [null, 'Long points, a branch and a lot of stone dust, exactly where somebody put them down to go and have lunch.'],
+            [null, "And under the oldest handles, a sign in Grandpa's own lettering."]
+        ], () => showPaper(`
+            <div class="bday-front">THANK YOU</div>
+            <p data-by="narrator">To Abraham Portugali, one of the first sons of Kibbutz Kfar Giladi, and one of the first pilots of the Air Force. Later a member of Kibbutz Ma'agan Michael.</p>
+            <p data-by="narrator">Because of you, I was let in on the secrets of sculpture.</p>
+            <p class="bday-sign" data-by="narrator">David Fine</p>
+            <p data-by="narrator"><em>And on a small card beside it:</em> Original tools, made by the hands of Abraham Portugali.</p>
+        `, 'Leave it with the tools', () => say("Grandpa's very first tools came from him. That's how it starts. Somebody hands you something."), '#e6c79a'));
+        return null;
+    }
+
     function lookAtFamily() {
         const picture = () => showPaper(`<img src="assets/family-photo.webp" alt="Hilda, David, Basil and Miriam Fine, in their best clothes" style="display:block;width:auto;max-width:100%;max-height:46vh;margin:0 auto 10px">
             <p data-by="narrator" style="text-align:center">Kilkenny Court. Hilda, David, Basil and Miriam.</p>`, 'Put it back', null, '#e9dfc8');
@@ -5078,7 +5093,7 @@
 
     const STORY = [
         { ask: ['merchant', "First. The best friend ran away in the night. Dressed as what?"], options: ['A soldier.', 'A priest.', 'A baker.'], right: 'A priest.' },
-        { ask: ['merchant', 'Ha! Second. The letter from the Museum. What was under the stamp?'], options: ['Another stamp.', 'A gold coin.', 'Nothing at all.'], right: 'Another stamp.' },
+        { ask: ['merchant', "Ha! Second. Every sculptor begins with somebody else's tools. Who gave him his?"], options: ['Michelangelo.', 'Abraham Portugali.', 'Nobody. He made them himself.'], right: 'Abraham Portugali.' },
         { ask: ['merchant', 'Good, good. And third. The key in Amsterdam. Who was guarding it?'], options: ['Rembrandt.', 'Erasmus.', 'Spinoza.'], right: 'Spinoza.' }
     ];
 
