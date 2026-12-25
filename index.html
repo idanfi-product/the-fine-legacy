@@ -4420,10 +4420,9 @@
         flags.crateOpened = true;
         removeItem('ironBar'); // it stays with the crate
         addItem('ironstone');
-        const opened = "Every nail complains, one after the other. Straw, a smell like 1948, and one lump of ironstone with a note tied to it.";
-        if (hasJournal()) return opened;
+        if (hasJournal()) return "Every nail complains, one after the other. Straw, a smell like 1948, and one lump of ironstone with a note tied to it.";
         takeJournal();
-        sayLines([[null, opened], [null, 'And beside it, a family journal, and an old map of the world, rolled up tight.']]);
+        sayLines([[null, "Every nail complains, one after the other. Straw, a smell like 1948, and one lump of ironstone with a note tied to it."], [null, 'And beside it, a family journal, and an old map of the world, rolled up tight.']]);
         return null;
     }
 
@@ -4758,14 +4757,14 @@
 
     function getInCab() {
         if (engine.currentRoomId === 'liliesleaf') {
-            sayLines(nextOf('back', GOING_BACK), () => showChoices([
+            sayLines(nextOf('back', GOING_BACK), () => talk([
                 { text: 'Back to Kilkenny Court, please.', pick: () => rideTo('kilkennystreet') },
                 { text: 'Not yet.', pick: () => sayLines([['themba', 'Then I was never here.']]) }
             ]));
             return null;
         }
         if (!knowsFarm()) { sayLines(nextOf('nowhere', NOWHERE)); return null; }
-        sayLines([['themba', 'Where to?']], () => showChoices([
+        sayLines([['themba', 'Where to?']], () => talk([
             { text: 'Round the block, please.', pick: () => sayLines([['themba', 'Round the block it is.'], [null, "It's a very good block. We are back before the ink on the crossword is dry."]]) },
             { text: "Ma'ayan Baruch.", pick: () => sayLines([['themba', 'That is at the other end of Africa, and then some. I would need a sandwich.']]) },
             { text: 'Wherever Arthur hides things.', pick: () => sayLines([['themba', 'Is Arthur in the car?']]) },
@@ -4800,7 +4799,7 @@
 
     function driverMenu() {
         const farm = engine.currentRoomId === 'liliesleaf';
-        showChoices([
+        talk([
             { text: "What's your name?", pick: () => sayLines([['themba', 'Themba. It means hope. I think my mother was looking at my school report.']], driverMenu) },
             { text: 'What are you reading?', pick: () => sayLines(nextOf('crossword', CROSSWORD), driverMenu) },
             farm
@@ -5116,14 +5115,14 @@
     function ringIntercom() {
         if (flags.vaultOpen) { sayLines([['intercom', "It's open. It said not to ring twice."]]); return null; }
         const later = { text: "I'll come back.", pick: () => sayLines([['intercom', "They always say that."]]) };
-        const shelf = () => sayLines([['intercom', 'And the shelf?']], () => showChoices([
+        const shelf = () => sayLines([['intercom', 'And the shelf?']], () => talk([
             ...[4, 12, 40, 48, 63].map(n => ({ text: `Shelf ${n}.`, pick: () => {
                 if (n !== 40) { sayLines([['intercom', `Shelf ${n} is umbrellas. Good afternoon.`]]); return; }
                 if (!flags.shelfRead) { sayLines([['intercom', 'And who told you that?'], [null, 'Er... I guessed.'], ['intercom', 'We do not guess here. Find it in writing. Good afternoon.']]); return; }
                 flags.vaultOpen = true;
                 sayLines([['intercom', 'Shelf 40. Goodness. ...I had better put the kettle on.'], [null, 'Bzzzt. The staff door clicks open.']]);
             } })), later]));
-        sayLines([['intercom', 'Restricted Archives. Whose papers, please?']], () => showChoices([
+        sayLines([['intercom', 'Restricted Archives. Whose papers, please?']], () => talk([
             { text: 'Fine.', pick: shelf },
             { text: 'Goldreich.', pick: () => sayLines([['intercom', 'Goldreich. No papers. One travelling case, and it went home years ago. Good afternoon.']]) },
             { text: "The Pharaoh's.", pick: () => sayLines([['intercom', 'He has not written to us in some time. Good afternoon.']]) },
@@ -5155,7 +5154,7 @@
         ], keeperMenu) });
         opts.push({ text: 'Who is the scarf for?', pick: () => sayLines([['pemberton', 'The scarf is for February.']], keeperMenu) });
         opts.push({ text: "I'll look around.", pick: () => sayLines([['pemberton', 'Do. Touch nothing.']]) });
-        showChoices(opts);
+        talk(opts);
     }
 
     function askProof() {
@@ -5305,7 +5304,7 @@
             ['brouwer', 'He thinks all day, and he pays no rent.']
         ], clockmakerMenu) });
         opts.push({ text: 'Tot ziens.', pick: () => sayLines([['brouwer', 'Not bad. Terrible, but not bad.']]) });
-        showChoices(opts);
+        talk(opts);
     }
 
     function warmTheCat() {
@@ -5487,7 +5486,7 @@
             ['dani', "I always brushed it off. I wouldn't now."]
         ], daniMenu) });
         opts.push({ text: "I'd better go.", pick: () => sayLines([['dani', 'Go. And look at everything twice. The second time is when you see it.']]) });
-        showChoices(opts);
+        talk(opts);
     }
 
     function readFridge() {
@@ -5529,7 +5528,7 @@
 
     // --- The film festival ---
     function talkToDoorkeeper() {
-        sayLines([['doorkeeper', flags.reelGiven ? "They're on the second showing. A man in row four has cried twice." : flags.passShown ? engine.inventory.includes('soundReel') ? "Wait. That face. That's the face of somebody with a film." : "Any luck? Two hundred people in there, and nobody has left. They trust him." : 'Good evening. Pass?']], () => showChoices([
+        sayLines([['doorkeeper', flags.reelGiven ? "They're on the second showing. A man in row four has cried twice." : flags.passShown ? engine.inventory.includes('soundReel') ? "Wait. That face. That's the face of somebody with a film." : "Any luck? Two hundred people in there, and nobody has left. They trust him." : 'Good evening. Pass?']], () => talk([
             ...(flags.passShown && !flags.reelGiven && !engine.inventory.includes('soundReel') ? [{ text: 'What exactly is missing?', pick: () => sayLines([
                 ['doorkeeper', "The picture. The director restored it himself, and it came in a round tin. Then one of us tidied up. It was not my finest hour."],
                 ['doorkeeper', "And the sound. He said that part was on its way, with family. He didn't sound worried. He never does."]
@@ -5677,7 +5676,7 @@
             ['poppy', "I gave as good as I got. I was very fond of him."]
         ], poppyMenu) });
         opts.push({ text: "I'll look around.", pick: () => sayLines([['poppy', "Look at anything you like. If it falls on you, it was going to anyway."]]) });
-        showChoices(opts);
+        talk(opts);
     }
 
     function lookAtTable() {
@@ -5766,7 +5765,7 @@
     // --- Jerusalem ---
     function talkToMerchant() {
         if (flags.toolsTraded) { sayLines([['merchant', 'Rishpon, my friend! Your wife, or an old man and his tea. This is not a difficult one.']]); return; }
-        sayLines([['merchant', 'Welcome, welcome. Look with the eyes, pay with whatever you have.']], () => showChoices([
+        sayLines([['merchant', 'Welcome, welcome. Look with the eyes, pay with whatever you have.']], () => talk([
             ...(flags.storyStep ? [{ text: 'About that story.', pick: () => tellStory() }] : flags.stallSeen ? [{ text: 'That leather roll?', pick: () => sayLines([
                 ['merchant', "Those are not for sale. A sculptor left them with me. He said: somebody will come who knows my story. Give them to that one."],
                 ['merchant', "So. Tell me the story. Three true things. I will know."]
@@ -5786,7 +5785,7 @@
     function tellStory() {
         const step = Math.min(2, flags.storyStep || 0);
         const q = STORY[step];
-        sayLines([q.ask], () => showChoices(q.options.map(text => ({ text, pick: () => {
+        sayLines([q.ask], () => talk(q.options.map(text => ({ text, pick: () => {
             if (text !== q.right) { sayLines([['merchant', "That is a good story. It is not a true story. Drink some tea, and think."]]); return; }
             flags.storyStep = step + 1;
             if (step < 2) { tellStory(); return; }
@@ -5819,7 +5818,7 @@
         opts.push({ text: 'Why a container?', pick: () => sayLines([['reut', "Your grandfather told me his whole life came in one crate. So I got a bigger crate."]], reutMenu) });
         opts.push({ text: 'I missed you.', pick: () => sayLines([['reut', "Good. I missed you too. I'd say it more nicely, but I'm holding a wrench."]], reutMenu) });
         opts.push({ text: 'See you tonight.', pick: () => sayLines([['reut', "I'll hold you to that. Take an orange for the bus."]]) });
-        showChoices(opts);
+        talk(opts);
     }
 
     const DIALS = [
@@ -8630,6 +8629,10 @@
         });
         choicesEl.style.display = 'flex';
         engine.choicesOpen = options;
+    }
+    // Choices that are things he says: he says the one that was picked, and then gets his answer.
+    function talk(options) {
+        showChoices(options.map(o => ({ text: o.text, pick: () => sayLines([[null, o.text]], o.pick) })));
     }
     function hideChoices() {
         choicesEl.style.display = 'none';

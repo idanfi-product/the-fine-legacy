@@ -40,7 +40,7 @@ const SAY = [
     [/Ma'ayan Baruch/g, 'Mah-yahn Bah-rookh'],
     [/\bSaba\b/g, 'Sahbah'],
     [/\bSavta\b/g, 'Sahvtah'],
-    [/\bIdan\b/g, 'Eedahn'], [/\b31st\b/g, 'thirty-first'], [/\b40th\b/g, 'fortieth'], [/\b40\b/g, 'forty'], [/\b9 years\b/g, 'nine years'],
+    [/\bIdan\b/g, 'Eedan'], [/\b31st\b/g, 'thirty-first'], [/\b40th\b/g, 'fortieth'], [/\b40\b/g, 'forty'], [/\b9 years\b/g, 'nine years'],
     [/Kiryat Shmona/g, 'Keeryaht Shuhmohna'],
     [/NEDERLAND/g, 'Nayderlahnt'],
     [/Tottenham/g, 'Tottnum'],

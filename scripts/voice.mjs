@@ -99,6 +99,7 @@ function paper(n) {
     });
     for (const m of rest.matchAll(/<(p|div)\b[^>]*>([^<]+)/g)) if (plain(m[2])) silent.push(`${where(n).fn.replace('show ', '')}: ${plain(m[2])}`);
 }
+const talks = n => { for (let p = n.parent; p; p = p.parent) if (p.kind === K.FunctionDeclaration) return p.name.text !== 'talk' && /\btalk\(/.test(p.body.getText()); return false; };
 const speakerOf = n => n.kind === K.NullKeyword ? PLAYER : n.kind === K.StringLiteral && /^[a-z]+$/.test(n.text) ? n.text : null;
 (function walk(n) {
     if ((n.kind === K.TemplateExpression || n.kind === K.NoSubstitutionTemplateLiteral) && /data-by=/.test(n.getText())) paper(n);
@@ -110,6 +111,10 @@ const speakerOf = n => n.kind === K.NullKeyword ? PLAYER : n.kind === K.StringLi
         spoken(n.arguments[0], n.arguments[1] ? speakerOf(n.arguments[1]) || PLAYER : PLAYER);
     if (n.kind === K.ArrayLiteralExpression && n.elements.length === 2 && speakerOf(n.elements[0]) && n.elements[1].kind !== K.NumericLiteral
         && n.elements[1].kind !== K.ArrayLiteralExpression) spoken(n.elements[1], speakerOf(n.elements[0]), true);
+    // What he can choose to say in a conversation: options shown with talk()
+    if (n.kind === K.PropertyAssignment && keyOf(n) === 'text' && talks(n)) { spoken(n.initializer, PLAYER); if (/^`Shelf/.test(n.initializer.getText())) emit('Shelf 40.', PLAYER, n); }
+    if (n.kind === K.VariableDeclaration && n.name.getText() === 'STORY')
+        for (const q of n.initializer.elements) for (const o of q.properties.find(p => keyOf(p) === 'options').initializer.elements) emit(o.text, PLAYER, o);
     if (n.kind === K.ReturnStatement) spoken(n.expression, PLAYER, true);
     if (n.kind === K.PropertyAssignment && keyOf(n) === 'say') spoken(n.initializer, PLAYER, true);
     if (n.kind === K.VariableDeclaration && /_(STOPS|LINES)$/.test(n.name.getText()) && n.initializer?.properties)
