@@ -6892,7 +6892,7 @@
         const img = art('prop-' + name);
         if (img) ctx.drawImage(img, ...place);
     }
-    for (const name of 'cat-key mask-key light-pull arrivals-board reef-door-open-2 peacock-frames peacock-fan beach-rules bus-stop clay-horse desk-bare desk-gear desk-lamp desk-lens dial dial-needle dolphin-fin envelope exit-sign film-tin hatch-green hoist-control lemon nail newspaper photo-frame pigeon popcorn-box sheet-notes sheet-plan sheet-script sheet-yearbook station-wall sticker sticky-note street-note tape-player tape-player-open timetable whistle'.split(' ')) art('prop-' + name);
+    for (const name of 'cat-key light-pull arrivals-board reef-door-open-2 peacock-frames peacock-fan beach-rules bus-stop clay-horse desk-bare desk-gear desk-lamp desk-lens dial dial-needle dolphin-fin envelope exit-sign film-tin hatch-green hoist-control lemon nail newspaper photo-frame pigeon popcorn-box sheet-notes sheet-plan sheet-script sheet-yearbook station-wall sticker sticky-note street-note tape-player tape-player-open timetable whistle'.split(' ')) art('prop-' + name);
 
     // OBJECT ANIMATION. Everything here only looks at flags, never sets them, so no puzzle or save
     // can depend on it. Someone who arrives later, or loads a save, sees only the end.
@@ -7498,13 +7498,12 @@
         }
         if (LATER_FX[room.id]) LATER_FX[room.id](time);
         if (room.id === 'studio' && !flags.keyTaken && fx.maskGlint) {
-            // The key itself, dark in the eye; gone once he has it
+            // Something in the eye catches the light for a moment, every few seconds; gone once he has the key
             const k = fx.maskGlint;
-            prop('mask-key', k.x - 6.5, k.y - 4.5, 12.5, 9);
-            const a = Math.max(0, Math.sin(time * 2.6));
-            if (a > 0.15) {
-                // A glint on its ring: a bright point with rays that thin out
-                const x = k.x + 2.5, y = k.y - 2.5, reach = Math.round(a * 8) / 2;
+            const beat = time % 4.5, a = beat < 0.9 ? Math.sin(beat / 0.9 * Math.PI) * 0.9 : 0;
+            if (a > 0.1) {
+                // A bright point with rays that thin out
+                const x = k.x + 1, y = k.y, reach = Math.round(a * 8) / 2;
                 const dot = (dx, dy, c) => { ctx.fillStyle = c; ctx.fillRect(x + dx, y + dy, 0.5, 0.5); };
                 glow(x, y, 7, '255, 236, 180', 0.35 * a);
                 for (let d = 0.5; d <= reach; d += 0.5) {

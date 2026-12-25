@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Small painted things for the rooms: the two old keys, taken from their pictures in the
-bag and lit like the room they lie in, and the pull cord of the studio's striplight.
+"""Small painted things for the rooms: the cat's old key, taken from its picture in the
+bag and lit like the room it lies in, and the pull cord of the studio's striplight.
 Two picture pixels are one room unit, as on the canvas."""
 from PIL import Image, ImageEnhance
 import numpy as np
@@ -22,7 +22,6 @@ def key(name, out, width, light, tint, colour):
     Image.fromarray(pic).save(f'assets/prop-{out}.png'); print(out, pic.shape[1] / 2, pic.shape[0] / 2)
 
 key('souterrainKey', 'cat-key', 46, .86, (1, .95, .88), .72)
-key('hoistKey', 'mask-key', 23, .78, (1, .96, .9), .8)
 
 # The cord: twisted cotton gone grey with dust, a knot, and a turned wooden pull with a brass cap.
 W, H, C = 14, 226, 6
