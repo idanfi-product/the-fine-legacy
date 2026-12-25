@@ -126,8 +126,10 @@ const all = [...lines.values()].map(l => ({ ...l, id: `${l.speaker}-${slug(l.tex
 const VOICE = path.join(ROOT, 'assets', 'voice');
 fs.mkdirSync(VOICE, { recursive: true });
 const found = new Map(fs.readdirSync(VOICE).filter(f => /\.(mp3|m4a|wav|ogg)$/i.test(f)).map(f => [f.replace(/\.[^.]+$/, ''), f]));
+// Changes with the sound, so a browser never plays an old recording from its cache
+const mark = f => createHash('sha1').update(fs.readFileSync(path.join(VOICE, f))).digest('hex').slice(0, 6);
 const index = {};
-for (const l of all) if (found.has(l.id)) { index[`${l.speaker}|${l.text}`] = found.get(l.id); l.file = found.get(l.id); found.delete(l.id); }
+for (const l of all) if (found.has(l.id)) { index[`${l.speaker}|${l.text}`] = `${found.get(l.id)}?v=${mark(found.get(l.id))}`; l.file = found.get(l.id); found.delete(l.id); }
 fs.writeFileSync(path.join(VOICE, 'index.json'), JSON.stringify(index, null, 1) + '\n');
 
 // --- The script ---

@@ -12,10 +12,10 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TOOLS = process.env.VOICE_TOOLS || path.join(os.homedir(), 'fine-legacy-voices');
-const OUT = path.join(ROOT, 'assets', 'voice');
+const OUT = process.env.VOICE_OUT || path.join(ROOT, 'assets', 'voice'); // VOICE_OUT: make them somewhere else first
 
 export const CAST = {
-    'The player': { voice: 'am_michael', speed: 1 },
+    'The player': { voice: 'am_onyx', speed: 1 }, // a dry, deep adventurer; the user's choice
     'Mr. Pemberton': { voice: 'bm_george', speed: 0.88 },
     // The same man, through an old speaker.
     'Intercom (Mr. Pemberton)': { voice: 'bm_george', speed: 0.88, filter: 'highpass=f=450,lowpass=f=2800,acrusher=bits=10:mix=0.25' },
@@ -77,7 +77,7 @@ async function main() {
     }
     const [part, parts] = (process.argv[process.argv.indexOf('--part') + 1] || '').match(/^\d+\/\d+$/) ? process.argv[process.argv.indexOf('--part') + 1].split('/').map(Number) : [1, 1];
     const have = new Set(fs.readdirSync(OUT).map(f => f.replace(/\.[^.]+$/, '')));
-    const todo = readCsv(path.join(ROOT, 'voice', 'script.csv')).filter((l, i) => CAST[l.who] && !have.has(l.id) && i % parts === part - 1);
+    const todo = readCsv(path.join(ROOT, 'voice', 'script.csv')).filter((l, i) => CAST[l.who] && (!process.env.VOICE_WHO || l.who === process.env.VOICE_WHO) && !have.has(l.id) && i % parts === part - 1);
     const load = p => import(pathToFileURL(path.join(TOOLS, 'node_modules', p)));
     const { env } = await load('@huggingface/transformers/dist/transformers.node.mjs');
     env.cacheDir = path.join(TOOLS, 'models');

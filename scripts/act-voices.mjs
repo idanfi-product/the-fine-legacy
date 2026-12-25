@@ -4,7 +4,7 @@
 // make-voices.mjs.   node scripts/act-voices.mjs           make what is missing (can be stopped and started again)
 //                    node scripts/act-voices.mjs --plan    only list what it would do
 //                    node scripts/act-voices.mjs --install copy the finished ones into the game
-// Run one copy at a time: it needs about 2 GB of memory.
+// Each copy needs about 2 GB of memory; run several with --part 1/3, 2/3, 3/3 only when there is plenty free.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -17,7 +17,8 @@ const TOOLS = process.env.VOICE_TOOLS || path.join(os.homedir(), 'fine-legacy-vo
 const HOME = path.join(TOOLS, 'expressive'), OUT = path.join(HOME, 'final'), REFS = path.join(HOME, 'refs');
 const GAME = path.join(ROOT, 'assets', 'voice');
 const RATE = 24000;
-const FEEL = { 'Narrator': 0.4, 'Mr. Pemberton': 0.45, 'Intercom (Mr. Pemberton)': 0.45 };
+const FEEL = { 'The player': 0.45, 'Narrator': 0.4, 'Mr. Pemberton': 0.45, 'Intercom (Mr. Pemberton)': 0.45 };
+const HEAT = { 'The player': 0.55 }; // lower keeps a voice steadier from line to line
 const SAMPLE = "Oh, I remember this place! Wait... did you hear that? No, it's nothing. You know, people used to tell me the strangest stories in here, and I believed every single one of them. Well, almost every one!";
 
 // One sentence at a time; a lone word joins its neighbour, because the model stumbles over it.
@@ -39,7 +40,8 @@ const lines = readCsv(path.join(ROOT, 'voice', 'script.csv')).filter(l => CAST[l
 fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(REFS, { recursive: true });
 const only = process.argv.includes('--who') ? process.argv[process.argv.indexOf('--who') + 1] : null; // one character: --who Narrator
 const skip = process.argv.includes('--skip') ? process.argv[process.argv.indexOf('--skip') + 1] : null; // leave one out while their lines change
-const todo = lines.filter(l => (!only || l.who === only) && l.who !== skip && !fs.existsSync(path.join(OUT, l.id + '.mp3')));
+const [part, parts] = process.argv.includes('--part') ? process.argv[process.argv.indexOf('--part') + 1].split('/').map(Number) : [1, 1]; // share the work: --part 1/2
+const todo = lines.filter((l, i) => i % parts === part - 1 && (!only || l.who === only) && l.who !== skip && !fs.existsSync(path.join(OUT, l.id + '.mp3')));
 if (process.argv.includes('--plan')) {
     const said = todo.flatMap(l => sentences(spokenText(l.text)));
     console.log(`${lines.length} lines, ${todo.length} to make, ${said.length} sentences, ${said.reduce((n, t) => n + words(t), 0)} words; ${freeGB().toFixed(1)} GB free`);
@@ -91,7 +93,7 @@ async function perform(text, who) {
     const feel = (FEEL[who] ?? 0.5) + (/!/.test(text) ? 0.1 : 0), n = words(text);
     let best = null;
     for (let take = 0; take < 3; take++) {
-        const wave = await model.generate({ ...await processor(text), ...await speaker(CAST[who].voice), exaggeration: feel, do_sample: true, temperature: 0.7 - take * 0.1, max_new_tokens: Math.min(900, 80 + n * 22) });
+        const wave = await model.generate({ ...await processor(text), ...await speaker(CAST[who].voice), exaggeration: feel, do_sample: true, temperature: (HEAT[who] ?? 0.7) - take * 0.1, max_new_tokens: Math.min(900, 80 + n * 22) });
         const a = tight(Float32Array.from(wave.data)), pace = n / (a.length / RATE);
         const off = pace < 1.1 ? 1.1 / pace : pace > 5.5 ? pace / 5.5 : 1; // babbling or swallowed words
         if (!best || off < best.off) best = { a, off };
