@@ -8661,7 +8661,11 @@
             if (flags.dialsSolved) { prop('hatch-green', 413.5, 201.0, 43.0, 33.0); }
             for (const [n, c] of [[0, '#ffffff'], [1, '#fbbf24']]) {
                 const x = 96 + n * 480 + Math.sin(time * 0.6 + n * 2) * 34, y = 252 + Math.sin(time * 1.3 + n) * 16, w = 1.2 + 3 * Math.abs(Math.sin(time * 11 + n));
-                px(x - w, y - 2, w, 4, c); px(x + 0.8, y - 2, w, 4, c); px(x, y - 2, 0.9, 5, '#3b2a1c');
+                for (const side of [-1, 1]) {
+                    ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + side * w * 1.2, y - 3.6); ctx.lineTo(x + side * w * 1.35, y - 0.8); ctx.lineTo(x + side * w * 0.4, y + 0.4); ctx.lineTo(x + side * w, y + 2.4); ctx.lineTo(x + side * w * 0.3, y + 2.6); ctx.closePath(); ctx.fill();
+                    px(x + side * w * 1.1 - 0.4, y - 3.2, 0.8, 1.2, 'rgba(59, 42, 28, 0.65)');
+                }
+                px(x - 0.4, y - 2, 0.8, 4.4, '#3b2a1c');
             }
             const sky = (time * 0.05) % 1;
             for (const [dx, dy] of [[0, 0], [-14, 6], [-13, -5]]) { const x = 150 + sky * 520 + dx, y = 48 + dy + Math.sin(sky * 9) * 5, f = Math.sin(time * 7 + dx) * 2.5; ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(x - 5, y - f); ctx.lineTo(x, y); ctx.lineTo(x + 5, y - f); ctx.stroke(); }
@@ -10294,7 +10298,8 @@
             <p data-by="narrator">If you are reading this you looked under the stamp, so you are one of us. If you went to Egypt first, you are <strong>definitely</strong> one of us.</p>
             <p data-by="narrator">I left Johannesburg with one stone, and I have been leaving pieces of the story behind me ever since. A thing like that is too heavy to carry alone.</p>
             <p data-by="narrator">The next piece isn't mine. It belongs to your side of the family. Go to <strong>Amsterdam</strong>, to <strong>Van Bree Straat</strong>, down the steps, to the room under the house.</p>
-            <p class="bday-sign" data-by="narrator">Keep going,<br>Saba David</p>
+            <p data-by="narrator">Keep going.</p>
+            <p class="bday-sign" data-by="narrator">Saba David</p>
         `, 'Fold the letter', flags.passageComplete ? null : showPassageComplete);
     }
 
@@ -10386,7 +10391,8 @@
             <p data-by="narrator">It wasn't. A stone you can put down. What I couldn't put down were the people: the ones I left, the ones who fed me, the ones who kept my letters and my glasses and my dust. So I gave each of them a piece to hold. And all of them held on, until you came.</p>
             <p data-by="narrator">The thing that was too heavy to carry alone was never the stone.</p>
             <p data-by="narrator">You're forty. Good. That's about the age when a person starts to have something worth carrying. Don't do it by yourself.</p>
-            <p class="bday-sign" data-by="narrator">Happy birthday.<br>Saba</p>
+            <p data-by="narrator">Happy birthday.</p>
+            <p class="bday-sign" data-by="narrator">Saba</p>
         `, 'Fold the letter', flags.gameComplete ? null : () => sayLines([
             [null, "The last things he made were horses. We found them when we opened his studio, with one leg in the air, ready to go."],
             [null, "Maybe he was setting us on a journey."]
