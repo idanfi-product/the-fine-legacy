@@ -190,7 +190,7 @@
         schoolOpen: false,      // Street: the 8:20 shuttle
         scriptRead: false,      // Souterrain: the script has been opened
         scriptStep: 0,          // School: pages on the stand so far
-        scriptOrdered: false,   // School: pages in order (night, sunrise, noon, evening)
+        scriptOrdered: false,   // School: the four acts in order (bedroom, farmhouse, court, cell)
         stageLight: -1,         // School: the light that is up now (-1 = none)
         curtainOpen: false,     // School: lights right (blue, pink, yellow, red)
         daniLetterTaken: false, // School: Dani's letter from the stage
@@ -2246,7 +2246,7 @@
                 {
                     id: 'nScript', name: 'Drama Script', gone: () => flags.scriptTaken,
                     x: 34, y: 268, w: 80, h: 40, walkTo: { x: 150, y: 349 }, lean: true, defaultVerb: 'Pick up',
-                    verbs: { 'Look at': "'The Long Way Home', by our drama class. Four loose pages. There's a note clipped to the front.", 'Pick up': () => takeScript(), 'Open': () => takeScript() }
+                    verbs: { 'Look at': "'The Crucible', by Arthur Miller. My copy, from drama class. There's a note clipped to the front.", 'Pick up': () => takeScript(), 'Open': () => takeScript() }
                 },
                 {
                     id: 'nComputer', name: 'Old Computer',
@@ -2311,7 +2311,7 @@
 
         school: {
             id: 'school',
-            title: 'Amsterdam - International School, Drama Room',
+            title: 'Amsterdam - International School, Theatre',
             perspective: { minY: 272, maxY: 352, minScale: 1.16, maxScale: 1.42 },
             fx: {},
             hotspots: [
@@ -2319,7 +2319,7 @@
                     id: 'dLectern', name: 'Wooden Stand',
                     x: 376, y: 172, w: 56, h: 98, walkTo: { x: 366, y: 284 }, defaultVerb: 'Use',
                     verbs: {
-                        'Look at': () => flags.scriptOrdered ? 'The four pages, in the right order at last.' : "The reader's stand. It has held some terrible plays.",
+                        'Look at': () => flags.scriptOrdered ? 'The four acts, in the right order at last.' : "The reader's stand. It has held some terrible plays.",
                         'Use': () => orderScript(), 'Pick up': 'It belongs to the stage.', 'Push': 'It wobbles, dramatically.'
                     },
                     onItem: { script: () => orderScript() }
@@ -2327,13 +2327,13 @@
                 {
                     id: 'dEnvelope', name: 'Envelope', gone: () => !flags.curtainOpen || flags.daniLetterTaken,
                     x: 304, y: 208, w: 34, h: 22, walkTo: { x: 316, y: 276 }, defaultVerb: 'Pick up',
-                    verbs: { 'Look at': "An envelope, standing on the stage floor. 'FOR THE LEAD', it says.", 'Pick up': () => takeDaniLetter(), 'Open': () => takeDaniLetter() }
+                    verbs: { 'Look at': "An envelope, standing on the stage floor. 'FOR JOHN PROCTOR', it says. That was my part.", 'Pick up': () => takeDaniLetter(), 'Open': () => takeDaniLetter() }
                 },
                 {
                     id: 'dCurtain', name: 'Stage',
                     x: 200, y: 60, w: 240, h: 200, walkTo: { x: 300, y: 278 }, defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': () => flags.curtainOpen ? 'A painted backdrop: New York on the left, Boston on the right, and a paper boat in between.' : 'A heavy red curtain. It opens by itself, but only when the play goes right. Our teacher was very proud of that.',
+                        'Look at': () => flags.curtainOpen ? 'New York on the left, Boston on the right, and a paper boat in between. Salem would be just past the edge.' : 'A heavy purple curtain. It opens by itself, but only when the play goes right. Our teacher was very proud of that.',
                         'Open': () => flags.curtainOpen ? 'It is open. Bravo, everybody.' : "It won't move. It never did as it was told.",
                         'Pull': () => flags.curtainOpen ? 'It is open. Bravo, everybody.' : "It won't move. It never did as it was told.",
                         'Use': 'I step up, look out at all the empty seats, and forget my line. Some things never change.'
@@ -2351,22 +2351,27 @@
                 {
                     id: 'dTrunk', name: 'Prop Trunk',
                     x: 60, y: 200, w: 114, h: 66, walkTo: { x: 118, y: 284 }, defaultVerb: 'Open',
-                    verbs: { 'Look at': "A trunk full of other people's adventures.", 'Open': 'A crown, a plastic skull, and a rubber chicken. The chicken was in every single play.', 'Pick up': 'I pick up the chicken. I put the chicken back. We nod.' }
+                    verbs: { 'Look at': "A trunk full of other people's adventures.", 'Open': 'A crown, a plastic skull, and a rubber chicken. The chicken was in every single play. Even The Crucible.', 'Pick up': 'I pick up the chicken. I put the chicken back. We nod.' }
                 },
                 {
                     id: 'dRack', name: 'Costume Rack',
                     x: 462, y: 92, w: 98, h: 174, walkTo: { x: 510, y: 286 }, defaultVerb: 'Look at',
-                    verbs: { 'Look at': 'Capes, a pirate, half a horse. I was the other half.', 'Use': 'I try on the hat with the feather. It still suits nobody.', 'Pick up': 'The label says: RETURN BY FRIDAY. It does not say which Friday.' }
+                    verbs: { 'Look at': 'Black cloaks from Salem, a pirate, and half a horse. I was the other half. Not in the same play.', 'Use': 'I try on the hat with the feather. It still suits nobody.', 'Pick up': 'The label says: RETURN BY FRIDAY. It does not say which Friday.' }
                 },
                 {
                     id: 'dPosters', name: 'School Play Posters',
                     x: 34, y: 74, w: 150, h: 118, walkTo: { x: 120, y: 284 }, defaultVerb: 'Look at',
-                    verbs: { 'Look at': "Every play the school ever put on. One poster says 'THE LONG WAY HOME. In one day, from midnight on.' That was ours." }
+                    verbs: { 'Look at': "Every play the school ever put on. The dark one says 'THE CRUCIBLE. From spring to autumn.' That was ours." }
+                },
+                {
+                    id: 'dSeats', name: 'Seats', far: true,
+                    x: 150, y: 328, w: 490, h: 32, walkTo: { x: 330, y: 318 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': 'Yellow in front, green behind, blue at the back. From up there, every single one of them is looking at you.', 'Use': 'I sit down for a minute. It is much easier from this side.' }
                 },
                 {
                     id: 'dDoor', name: 'Shuttle Back',
                     x: 0, y: 90, w: 28, h: 180, walkTo: { x: 24, y: 300 }, defaultVerb: 'Use',
-                    verbs: { 'Look at': 'The shuttle waits outside. It never used to wait.', 'Use': () => backToStreet(true), 'Open': () => backToStreet(true) }
+                    verbs: { 'Look at': 'The white van waits outside. It never used to wait.', 'Use': () => rideShuttle(true), 'Open': () => rideShuttle(true) }
                 }
             ],
             exits: []
@@ -2386,7 +2391,7 @@
                     x: 398, y: 140, w: 58, h: 146, walkTo: { x: 372, y: 300 }, defaultVerb: 'Talk to',
                     verbs: { 'Look at': "Dani, my uncle. Grandpa David's son. He makes art out of moving pictures, and a festival out of other people's.", 'Talk to': () => talkToDani(), 'Push': "He's my uncle. Also, he'd win." },
                     onItem: {
-                        script: () => { sayLines([['dani', "The play. 'Carry it the rest of the way for me.' That's my father talking, that line. You were listening."]]); },
+                        script: () => { sayLines([['dani', "The Crucible. You were John Proctor, the man who won't put his name to a lie. You carried that one, up there."]]); },
                         cassette: () => { sayLines([['dani', "There it is. The other half of the film. I knew who would have kept it."]]); },
                         soundReel: () => { sayLines([['dani', "Picture and sound, together. Don't show me here. It's made to be seen in the dark, with strangers."]]); },
                         birthdayCard: () => { sayLines([['dani', "Forty. That's when the picture finally comes into focus. Then you need glasses."]]); },
@@ -4242,8 +4247,8 @@
             [null, "My old room! Nobody has touched a thing. Nobody has even turned off the computer."]
         ],
         school: [
-            [null, 'The drama room! It still smells of paint and nerves.'],
-            [null, "We never finished our play."]
+            [null, 'The theatre! It still smells of paint and nerves.'],
+            [null, 'We did The Crucible here. I was John Proctor. Everybody in black, and everybody pointing at me.']
         ],
         dani: [
             [null, "That's Dani, my uncle. Grandpa David's son. There's a whole film festival waiting for him tonight, and he's waiting for me."],
@@ -4556,7 +4561,7 @@
     }
 
     function waitForShuttle() {
-        if (flags.schoolOpen) return enterRoom('school');
+        if (flags.schoolOpen) return rideShuttle(false);
         if (!flags.timetableTaken) return "I can't remember when it comes.";
         if (!flags.diaryRead) return 'Three shuttles, and only one of them was mine. I let all three go by, to be fair to them.';
         sayLines([[null, 'The school shuttle. Three of them every morning. Which one was mine?']], () => showChoices([
@@ -4564,10 +4569,7 @@
             { text: 'The 8:05.', pick: () => say('It takes me to the swimming pool. I have no towel. I walk back.') },
             { text: 'The 8:20.', pick: () => {
                 flags.schoolOpen = true;
-                sayLines([
-                    [null, 'The 8:20! I sit on the left, for the windmill.'],
-                    [null, 'And there it goes past the window, right on time. The windmill, I mean.']
-                ], () => enterRoom('school'));
+                sayLines([[null, 'The 8:20! The same white van. I sit on the left, for the windmill.']], () => rideShuttle(false));
             } },
             { text: "I'll wait a bit.", pick: () => say('That is exactly how I used to miss it.') }
         ]));
@@ -4627,7 +4629,7 @@
     function takeScript() {
         flags.scriptTaken = true;
         addItem('script');
-        return "'The Long Way Home', by our drama class. Four loose pages, and somebody has shuffled them. I bet it was me.";
+        return "The Crucible! My copy, all four acts, and somebody has shuffled them. I bet it was me.";
     }
 
     function takeCassette() {
@@ -4642,38 +4644,39 @@
         return null;
     }
 
-    // --- The drama room ---
+    // --- The school theatre ---
+    // The Crucible, by Arthur Miller, which Noam's class really did. Only described here in his own words, never quoted.
     const SCRIPT_PAGES = [
-        { page: 'The page with the ice cream.', at: 2 },
-        { page: 'The page with the suitcase in the dark.', at: 0 },
-        { page: 'The page with Grandfather.', at: 3 },
-        { page: 'The page with the ship and the sunrise.', at: 1 }
+        { page: 'The act in the court.', at: 2 },
+        { page: 'The act in the prison cell.', at: 3 },
+        { page: 'The act in the bedroom.', at: 0 },
+        { page: 'The act in the farmhouse.', at: 1 }
     ];
     const PAGE_LINES = {
-        0: 'Midnight. Somebody packs a suitcase in the dark. Good beginning.',
-        1: 'Then the sun comes up over the sea. So far, so good.',
-        2: 'Noon, and somebody has lost an ice cream. Every play needs a tragedy.',
-        3: "And evening. 'Carry it the rest of the way for me.' ...We were twelve. How did we write that?"
+        0: "Spring. A girl who won't wake up, and a whole village with opinions about it. Good beginning.",
+        1: 'Eight days later, and nobody is enjoying their supper.',
+        2: 'The court. Everybody sees a bird. There is no bird.',
+        3: 'And the cell. All he has left is his name, and he keeps it. ...We were teenagers. How did we get through that?'
     };
     const PAGE_WRONG_LINES = {
-        0: 'The play starts in broad daylight, and nobody knows why.',
-        1: 'And then the sun jumps across the sky. The critics will not be kind.',
+        0: "Not yet. Things have to begin before they can get worse.",
+        1: 'That skips a whole act. The critics will not be kind.',
         2: 'That page is on the stand already. It can only be in one place at a time. I envy it.'
     };
 
     // The pages already on the stand stay there after a wrong one.
     function orderScript() {
         if (!engine.inventory.includes('script')) return "I have nothing to put on it.";
-        if (flags.scriptOrdered) return 'The pages are in order.';
+        if (flags.scriptOrdered) return 'The acts are in order.';
         if (!flags.scriptRead) { showScript(); return null; }
         const step = flags.scriptStep || 0;
-        say(step ? 'And the next page?' : 'Which page comes first?');
+        say(step ? 'And the next act?' : 'Which act comes first?');
         showChoices([
             ...SCRIPT_PAGES.map(p => ({ text: p.page, pick: () => {
                 if (p.at !== step) { say(PAGE_WRONG_LINES[p.at < step ? 2 : step ? 1 : 0]); return; }
                 flags.scriptStep = step + 1;
                 if (step === 3) flags.scriptOrdered = true;
-                sayLines([[null, PAGE_LINES[step]]], step === 3 ? () => say('All four in order.') : () => orderScript());
+                sayLines([[null, PAGE_LINES[step]]], step === 3 ? () => say('All four acts, in order.') : () => orderScript());
             } })),
             { text: 'Let me read it again.', pick: () => showScript() }
         ]);
@@ -4681,12 +4684,13 @@
     }
 
     const LIGHTS = ['BLUE', 'PINK', 'YELLOW', 'RED'];
+    const LIGHT_FOR_ACT = [1, 3, 2, 0]; // morning, the fire, the sun and the yellow bird, the moon
     const LIGHT_LINES = {
-        0: 'Blue. The stage turns into the middle of the night.',
-        1: 'Pink. It looks like the inside of a shell.',
-        2: 'Yellow. I can almost feel it on my neck.'
+        0: 'Pink. Early morning, through one small window.',
+        1: 'Red. The fire is lit, and so is everybody.',
+        2: 'Yellow. High windows, hot sun, and that bird.'
     };
-    const LIGHT_ASK_LINES = { 0: 'Page one. Which light?', 1: 'Page two. Which light?', 2: 'Page three. Which light?', 3: 'The last page. Which light?' };
+    const LIGHT_ASK_LINES = { 0: 'Act one. Which light?', 1: 'Act two. Which light?', 2: 'Act three. Which light?', 3: 'The last act. Which light?' };
     // By the light that was wrong
     const LIGHT_WRONG_LINES = {
         0: 'Blue. That looks like an aquarium. I pull it down again.',
@@ -4703,14 +4707,16 @@
         say(LIGHT_ASK_LINES[step]);
         showChoices([
             ...LIGHTS.map((name, i) => ({ text: name, pick: () => {
-                if (i !== step) { say(LIGHT_WRONG_LINES[i]); return; }
-                flags.stageLight = i;
+                if (i !== LIGHT_FOR_ACT[step]) { say(LIGHT_WRONG_LINES[i]); return; }
+                flags.stageLight = step;
                 if (step < 3) { sayLines([[null, LIGHT_LINES[step]]], () => setLights()); return; }
-                flags.curtainOpen = true;
-                sayLines([
-                    [null, 'Red, like a brick wall in the evening sun. And the curtain... the curtain is opening!'],
-                    [null, "A painted backdrop. New York on one side, Boston on the other."]
-                ]);
+                sayLines([[null, 'Blue. Moonlight, and a very cold cell.']], () => {
+                    flags.curtainOpen = true;
+                    sayLines([
+                        [null, 'And then the sun comes up. And the curtain... the curtain is opening!'],
+                        [null, "That's not Salem. Somebody has changed the backdrop. New York on one side, Boston on the other."]
+                    ]);
+                });
             } })),
             { text: 'Let me check the script.', pick: () => showScript() }
         ]);
@@ -4937,7 +4943,7 @@
     const DOCUMENTS = {
         escapePlan: { flag: 'laidPlan', line: ['poppy', "The escape plan. That's Johannesburg."] },
         transitNotes: { flag: 'laidNotes', line: ['poppy', "The travel notes. That's London. Backwards, but London."] },
-        script: { flag: 'laidScript', line: ['poppy', "The school play. That's Amsterdam. With stage directions!"] },
+        script: { flag: 'laidScript', line: ['poppy', "The school play. That's Amsterdam. And it's all about Salem! That's just up the road from here."] },
         yearbook: { flag: 'laidYearbook', line: ['poppy', "The yearbook chart. That's New York, and it's the sky I was missing."] }
     };
     const laidCount = () => Object.values(DOCUMENTS).filter(d => flags[d.flag]).length;
@@ -6595,7 +6601,7 @@
         ctx.fill();
     }
 
-    const LIGHT_COLOURS = ['60, 110, 255', '255, 120, 190', '255, 230, 90', '255, 80, 50'];
+    const LIGHT_COLOURS = ['255, 120, 190', '255, 80, 50', '255, 230, 90', '60, 110, 255', '255, 190, 90']; // the four acts, then the sunrise
 
     const camelHead = new Image();
     camelHead.src = 'assets/camel-head.png';
@@ -6686,11 +6692,13 @@
             }
         },
         school(time) {
+            // The class's own play, among the posters
+            if (art('poster-crucible')) ctx.drawImage(art('poster-crucible'), 39.5, 95.5, 29.5, 43);
             // The way out: a half-open door with daylight behind it
             if (art('school-exit')) ctx.drawImage(art('school-exit'), 0, 75, 30, 190);
             glow(14, 268, 46, '255, 250, 220', 0.28);
             const slide = engine.curtain = Math.max(0, Math.min(1, (engine.curtain || 0) + (flags.curtainOpen ? 0.012 : -1)));
-            const lit = flags.curtainOpen ? 3 : flags.stageLight;
+            const lit = flags.curtainOpen ? 4 : flags.stageLight;
             const stage = art('school-curtain', 'webp');
             if (slide > 0 && stage) ctx.drawImage(stage, 464 * Math.min(4, Math.floor(slide * 4.999)), 0, 464, 326, 204, 62, 232, 163);
             if (slide >= 1 && !flags.daniLetterTaken) { px(309, 212, 24, 15, '#6b4b2a'); px(309, 211, 24, 15, '#fbf3dc'); ctx.strokeStyle = '#b08d57'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(309, 211); ctx.lineTo(321, 219); ctx.lineTo(333, 211); ctx.stroke(); px(320, 217, 3, 3, '#b91c1c'); }
@@ -8425,8 +8433,8 @@
             <div class="bday-front">MY_DIARY.TXT - PRIVATE!!</div>
             <p data-by="narrator"><strong>Shuttle rules.</strong> Never the first one, it's for the little kids. Never the second one, it goes to the swimming pool. Mine is the one Mum always thinks I've missed. Sit on the left, for the windmill.</p>
             <p data-by="narrator"><strong>The little boy in the front seat</strong> said it again today: "I have to go to Egypt." He says it every single morning. Nobody knows why. The driver says it's not on the route.</p>
-            <p data-by="narrator"><strong>Drama.</strong> The play is finished!! It takes one whole day, starting at midnight. I put the pages somewhere safe, so now I can't find them.</p>
-            <p data-by="narrator"><strong>Grandpa David</strong> came to see it. He said the ending was the best part, and then he had something in his eye.</p>
+            <p data-by="narrator"><strong>Drama.</strong> We are doing <em>The Crucible</em>!! I'm John Proctor. It's the main part, so it's also the most lines. Four acts. It starts in spring, it ends in autumn, and it only gets worse. I put my script somewhere safe, so now I can't find it.</p>
+            <p data-by="narrator"><strong>Grandpa David</strong> is coming to see it. I told him there are no jokes in it. He says he will bring his own.</p>
         `, 'Close the file', null, '#d9f2e3');
     }
 
@@ -8442,19 +8450,20 @@
     function showScript() {
         flags.scriptRead = true;
         showPaper(`
-            <div class="bday-front">THE LONG WAY HOME</div>
-            <p data-by="narrator" style="background:#f7e27a;padding:0.4em">HAND IN AT THE DRAMA ROOM. The curtain won't open without it.</p>
-            <p data-by="narrator"><em>(A play in four pages. The pages are loose, and not in order.)</em></p>
-            <p data-by="narrator"><strong>GIRL:</strong> The sun is right over our heads, and my ice cream is gone! <em>(Light: like a lemon.)</em></p>
-            <p data-by="narrator"><strong>BOY:</strong> It's so dark I can't see my own suitcase. <em>(Light: like the deep end of the pool.)</em></p>
-            <p data-by="narrator"><strong>GRANDFATHER:</strong> The sun is going down. Carry it the rest of the way for me. <em>(Light: like a brick wall.)</em></p>
-            <p data-by="narrator"><strong>BOY:</strong> Look, from the ship! The sun is coming up! <em>(Light: like a flamingo.)</em></p>
+            <div class="bday-front">THE CRUCIBLE</div>
+            <p data-by="narrator"><em>By Arthur Miller. A play in four acts. Drama class, International School of Amsterdam. (The pages are loose, and not in order.)</em></p>
+            <p data-by="narrator" style="background:#f7e27a;padding:0.4em">HAND IN AT THE THEATRE. The curtain won't open without it.</p>
+            <p data-by="narrator">My part: <strong>John Proctor</strong>, a farmer. In the margins, in my own handwriting:</p>
+            <p data-by="narrator"><strong>The court.</strong> Sun through the high windows. The girls all point at a yellow bird that isn't there. <em>(Light: like the bird.)</em></p>
+            <p data-by="narrator"><strong>The cell.</strong> It's autumn by now, and still dark. The moon comes in between the bars. <em>(Light: like the deep end of the pool.)</em></p>
+            <p data-by="narrator"><strong>The bedroom.</strong> Spring. A girl won't wake up. The first sun of the morning, through a very small window. <em>(Light: like a flamingo.)</em></p>
+            <p data-by="narrator"><strong>The farmhouse.</strong> Eight days after the bedroom. Supper on the fire, and nobody is hungry. <em>(Light: like hot coals.)</em></p>
         `, 'Close the script', null, '#f4ecd8');
     }
 
     function showDaniLetter() {
         showPaper(`
-            <div class="bday-front">FOR THE LEAD</div>
+            <div class="bday-front">FOR JOHN PROCTOR</div>
             <p data-by="narrator">If the curtain opened, you got the lights right. I never doubted it.</p>
             <p data-by="narrator">Now come to <strong>New York</strong>. I am closing the experimental film festival with an old film of all of us. I have restored the picture. The sound I don't have, and I think you do. (Look in your old room. You recorded <strong>everything</strong>.)</p>
             <p data-by="narrator">There is a pass for you at my place. I am my father's son, so you will have to look for it.</p>
@@ -8896,13 +8905,49 @@
         if (dark > 0) { ctx.fillStyle = `rgba(0, 0, 0, ${Math.min(1, dark)})`; ctx.fillRect(0, 0, 640, 360); }
     }
 
+    // --- The school shuttle: a white van along the canal, past the windmill, to the school. Skipped like the taxi. ---
+    const SHUTTLE_ART = { hub: [397.5, 83.5], sails: 70, wheels: 318, foot: 98, stop: 250 }; // the windmill's hub, the van's wheels on the road, `foot`: the wheels within its picture
+    const SHUTTLE_ROAD = 4.6, SHUTTLE_SCHOOL = 4.8; // seconds of each half; only the road on the way back
+    for (const name of ['shuttle-road.webp', 'shuttle-school.webp', 'shuttle-van', 'shuttle-sails']) setTimeout(() => art(...name.split('.')), 3500);
+    function rideShuttle(back) {
+        const arrive = () => back ? backToStreet(true) : enterRoom('school');
+        if (ui.calm()) return arrive();
+        stopVoice();
+        engine.keysDown = {};
+        engine.hoveredSpot = null;
+        engine.journey = { ride: 'shuttle', back, time: 0, lasts: back ? SHUTTLE_ROAD : SHUTTLE_ROAD + SHUTTLE_SCHOOL, arrive };
+        document.getElementById('sentence-display').textContent = 'The school shuttle';
+        return null;
+    }
+
+    function drawShuttleRide() {
+        const { time, back } = engine.journey, second = time >= SHUTTLE_ROAD, t = second ? time - SHUTTLE_ROAD : time, lasts = second ? SHUTTLE_SCHOOL : SHUTTLE_ROAD;
+        const place = art(second ? 'shuttle-school' : 'shuttle-road', 'webp'), van = art('shuttle-van'), sails = art('shuttle-sails');
+        ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 640, 360);
+        if (!place || !van) return;
+        ctx.drawImage(place, 0, 0, 640, 360);
+        if (!second && sails) { ctx.save(); ctx.translate(SHUTTLE_ART.hub[0], SHUTTLE_ART.hub[1]); ctx.rotate(time * 0.55); const r = SHUTTLE_ART.sails; ctx.drawImage(sails, -r, -r, r * 2, r * 2); ctx.restore(); }
+        const w = van.naturalWidth / 2 / 2, h = van.naturalHeight / 2;
+        // Across the picture on the road; at the school it brakes and stops by the entrance
+        const p = Math.max(0, t - 0.2) / (lasts - 0.4), stop = Math.min(1, t / 3.1);
+        const x = second ? -w - 10 + (SHUTTLE_ART.stop + w + 10) * (1 - (1 - stop) ** 2) : -w - 10 + (650 + w) * p;
+        const moving = !second || stop < 1, bump = moving && t % 0.9 < 0.13 ? 1 : 0;
+        blob(back ? 640 - x - w / 2 : x + w / 2, SHUTTLE_ART.wheels + 1, w / 2, 4.5, 'rgba(12, 10, 14, 0.42)');
+        ctx.save();
+        if (back) { ctx.translate(640, 0); ctx.scale(-1, 1); }
+        ctx.drawImage(van, bump * w * 2, 0, w * 2, h * 2, x, SHUTTLE_ART.wheels - SHUTTLE_ART.foot - bump, w, h);
+        ctx.restore();
+        const dark = Math.max(1 - t / 0.35, 1 - (lasts - t) / 0.4, 0);
+        if (dark > 0) { ctx.fillStyle = `rgba(0, 0, 0, ${Math.min(1, dark)})`; ctx.fillRect(0, 0, 640, 360); }
+    }
+
     const JOURNEY_LEAD = 0.8; // seconds on the starting pin before the line sets off
     const JOURNEY_REST = 1.0; // seconds on the arrival pin
 
     function updateJourney(dt) {
         const j = engine.journey;
         j.time += dt;
-        if (j.time >= (j.ride ? RIDE_TIME : JOURNEY_LEAD + j.travel + JOURNEY_REST)) endJourney();
+        if (j.time >= (j.lasts ? j.lasts : j.ride ? RIDE_TIME : JOURNEY_LEAD + j.travel + JOURNEY_REST)) endJourney();
     }
 
     function endJourney() {
@@ -8914,7 +8959,7 @@
 
     function drawJourney() {
         const j = engine.journey;
-        if (j.ride) { drawCabRide(); return; }
+        if (j.ride) { j.ride === 'shuttle' ? drawShuttleRide() : drawCabRide(); return; }
         const progress = smooth((j.time - JOURNEY_LEAD) / j.travel);
         const reach = progress * j.length;
         const tip = j.curve.find(p => p.at >= reach) || j.b;
