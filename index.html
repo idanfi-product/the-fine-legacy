@@ -128,7 +128,7 @@
         front: 'Happy 40th Birthday!',
         paragraphs: [
             'Forty years! Where did they all go?',
-            'Grandpa David always said that a stone only shows you what is inside it when you are patient enough to really look. He was patient with stone, and he was patient with all of us.',
+            'Saba David always said that a stone only shows you what is inside it when you are patient enough to really look. He was patient with stone, and he was patient with all of us.',
             'Before he passed, he asked us to give you this card on your fortieth, and to send you back to Ma\'ayan Baruch. He said he left something there for you, something he started carrying from Johannesburg in 1948.',
             'And you know what he always told us: "Look everybody in the eye. It is only polite, and you would be surprised what some of them are keeping."'
         ],
@@ -200,7 +200,7 @@
         act3Complete: false,    // New York and Boston open
 
         // ACT IV: THE AMERICAN PASSAGE
-        fridgeRead: false,      // Dani: the pass is filed under what was on Grandpa's sleeves
+        fridgeRead: false,      // Dani: the pass is filed under what was on Saba's sleeves
         passFound: false,       // Dani: 'Dust on My Sleeves'; the festival opens
         passShown: false,       // Festival: the doorkeeper has seen the pass
         reelTaken: false,       // Festival: round tin from under the popcorn machine
@@ -232,7 +232,7 @@
         lensFound: false,       // Eilat: two short, one long
         dolphinJump: 0,         // Eilat: goes up with every jump
         ramonVisited: false,
-        windowStar: false,      // Mitzpe Ramon: he saw which star stands in Grandpa's window
+        windowStar: false,      // Mitzpe Ramon: he saw which star stands in Saba's window
         domeOpen: false,        // Eilat: brass part in the dome door
         partFitted: false,      // Observatory: the desk's three sockets
         lensFitted: false,
@@ -257,7 +257,7 @@
 
         // OLD STORY: THE OLD WORLD
         act2Complete: false,    // Library: read the sketchbook to the end; London opens
-        slipGiven: false,       // Archive: Pemberton handed over Grandpa's deposit slip
+        slipGiven: false,       // Archive: Pemberton handed over Saba's deposit slip
         slipOpened: false,      // Archive: slip steamed open over the kettle
         brotherFound: false,    // Archive: second ironstone found; Amsterdam opens
         stoneShown: false,      // Shop: Brouwer has seen the stone
@@ -270,10 +270,10 @@
     const ITEMS = {
         satchel: {
             label: 'Satchel',
-            name: "Grandpa's Satchel",
+            name: "Saba's Satchel",
             icon: 'satchel',
             verbs: {
-                'Look at': "Grandpa's battered canvas satchel. It has seen more countries than I have.",
+                'Look at': "Saba's battered canvas satchel. It has seen more countries than I have.",
                 'Open': "A pencil stub, a sketchbook full of hands and horses, and a sandwich with a note on it: 'Eat this. Reut.' My wife knows me.",
                 'Close': "It's already buckled."
             }
@@ -309,7 +309,7 @@
             name: 'Old Map',
             icon: 'map',
             verbs: {
-                'Look at': "Grandpa's old map of the world, soft as cloth along the folds. He marked his places as he went.",
+                'Look at': "Saba's old map of the world, soft as cloth along the folds. He marked his places as he went.",
                 'Open': () => { showMap(); },
                 'Use': () => { showMap(); }
             }
@@ -323,7 +323,7 @@
         },
         glasses: {
             label: 'Glasses',
-            name: "Grandpa's Glasses",
+            name: "Saba's Glasses",
             icon: 'glasses',
             verbs: { 'Look at': 'Round reading glasses, a little bent. Everything small becomes big, and everything big becomes soup.' }
         },
@@ -362,7 +362,7 @@
         },
         lastLetter: {
             label: 'Letter',
-            name: "Grandpa's Letter",
+            name: "Saba's Letter",
             icon: 'letter',
             verbs: { 'Look at': () => { showLastLetter(); }, 'Open': () => { showLastLetter(); } }
         },
@@ -439,7 +439,7 @@
             verbs: { 'Look at': "A star of polished ironstone. 'For the hands that are already full.'" }
         },
         finalLetter: {
-            label: 'Last Page', name: "Grandpa's Last Page", icon: 'letter',
+            label: 'Last Page', name: "Saba's Last Page", icon: 'letter',
             verbs: { 'Look at': () => { showFinalLetter(); }, 'Open': () => { showFinalLetter(); } }
         },
         sandGlobe: {
@@ -517,7 +517,7 @@
             name: 'Jazz Club Photo',
             icon: 'photo',
             verbs: {
-                'Look at': "Grandpa David at a crowded jazz club, next to a big man with a double bass. On the back, in pencil: 'The Iron Lily, New York, 1952. Lou played B7 for me. The saddest, finest tune I ever heard. D.'",
+                'Look at': "Saba David at a crowded jazz club, next to a big man with a double bass. On the back, in pencil: 'The Iron Lily, New York, 1952. Lou played B7 for me. The saddest, finest tune I ever heard. D.'",
                 'Open': "It's a photograph. The back is more interesting than you'd think: 'Lou played B7 for me.'"
             }
         },
@@ -526,7 +526,7 @@
             name: 'Amsterdam Address',
             icon: 'note',
             verbs: {
-                'Look at': "A scrap of paper in Grandpa's hand: 'Mevr. Brouwer - Clocks & Stones - Herengracht, Amsterdam.'",
+                'Look at': "A scrap of paper in Saba's hand: 'Mevr. Brouwer - Clocks & Stones - Herengracht, Amsterdam.'",
                 'Open': "It's just one line. Herengracht, Amsterdam. The map will get me there."
             }
         },
@@ -566,7 +566,7 @@
         },
         sketchbook: {
             label: 'Sketchbook',
-            name: "Grandpa's Sketchbook",
+            name: "Saba's Sketchbook",
             icon: 'book',
             verbs: {
                 'Look at': "A leather sketchbook, soft as a glove. 'D. FINE - NEW WORLD - 1952' is pressed into the cover.",
@@ -622,7 +622,7 @@
         },
         chisel: {
             label: 'Chisel',
-            name: "Grandpa's Chisel",
+            name: "Saba's Chisel",
             icon: 'hammer',
             verbs: {
                 'Look at': "A small stone chisel with its hammer. The handles are worn to the shape of his hand. Mine almost fits."
@@ -746,7 +746,7 @@
                     walkTo: { x: 272, y: 282 }, far: true,
                     defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': 'The sign reads "הפסל דוד פיין": The Sculptor David Fine. Grandpa came here from South Africa in 1948, and met Grandma Ruth, who was in the Palmach. Everybody called him the Stone Man.',
+                        'Look at': 'The sign reads "הפסל דוד פיין": The Sculptor David Fine. Saba came here from South Africa in 1948, and met Savta Ruth, who was in the Palmach. Everybody called him the Stone Man.',
                         'Pick up': "It's bolted to the fence."
                     }
                 },
@@ -810,7 +810,7 @@
                     walkTo: { x: 382, y: 268 },
                     defaultVerb: 'Open',
                     verbs: {
-                        'Look at': "The green steel door to Grandpa David's sculpture studio.",
+                        'Look at': "The green steel door to Saba David's sculpture studio.",
                         'Open': () => { loadRoom('studio', { x: 560, y: 302, facing: -1 }); },
                         'Use': () => { loadRoom('studio', { x: 560, y: 302, facing: -1 }); }
                     }
@@ -1229,7 +1229,7 @@
                     walkTo: { x: 380, y: 272 },
                     defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': 'Running children and galloping riders, all along the wall. Grandpa herded cattle here for years. He got off the horse in the end, but his hands never did.'
+                        'Look at': 'Running children and galloping riders, all along the wall. Saba herded cattle here for years. He got off the horse in the end, but his hands never did.'
                     }
                 },
                 {
@@ -1268,7 +1268,7 @@
         // His workshop, beside the studio: painted from a photograph the family sent. Nothing here is a puzzle.
         toolwall: {
             id: 'toolwall',
-            title: "Ma'ayan Baruch - Grandpa's Workshop",
+            title: "Ma'ayan Baruch - Saba's Workshop",
             perspective: { minY: 318, maxY: 358, minScale: 2, maxScale: 2.2 },
             fx: {},
             hotspots: [
@@ -1277,8 +1277,8 @@
                     x: 500, y: 199, w: 140, h: 161, walkTo: { x: 474, y: 346 }, far: true, defaultVerb: 'Look at',
                     verbs: {
                         'Look at': () => {
-                            sayLines(flags.starPlaced ? [[null, "Grandpa's last horses. I think I know now where they were going."]] : [
-                                [null, "A blue horse and a white one. The last things Grandpa made. We found them when we opened his studio."],
+                            sayLines(flags.starPlaced ? [[null, "Saba's last horses. I think I know now where they were going."]] : [
+                                [null, "A blue horse and a white one. The last things Saba made. We found them when we opened his studio."],
                                 [null, "One front leg in the air, both of them. All ready to go somewhere."]
                             ]);
                             return null;
@@ -1304,7 +1304,7 @@
                     x: 0, y: 108, w: 156, h: 252, walkTo: { x: 412, y: 344 }, far: true, defaultVerb: 'Look at',
                     verbs: {
                         'Look at': "A woman in pale marble, looking down at something only she can see. He never gave her a name. I think it's Ruthi.",
-                        'Talk to': "Hello, Grandma. If it's you.",
+                        'Talk to': "Hello, Savta. If it's you.",
                         'Pick up': "She's marble all the way through. And she's staying close to his chair.",
                         'Use': "I put my hand on the stone. It's cool, and very smooth. Somebody took a long time over her."
                     }
@@ -1372,7 +1372,7 @@
                         'Use': "I sit down. From here you see everything: the tools, the table, the door. I stay a little longer than I meant to.",
                         'Push': "No. It stands where it stands.",
                         'Pick up': "No. It stands where it stands.",
-                        'Talk to': "Hello, Grandpa. I'm forty. I know. I can't believe it either."
+                        'Talk to': "Hello, Saba. I'm forty. I know. I can't believe it either."
                     }
                 },
                 {
@@ -1522,7 +1522,7 @@
                 {
                     id: 'kSign', name: 'Name over the Door',
                     x: 293, y: 143, w: 100, h: 30, walkTo: { x: 342, y: 334 }, far: true, defaultVerb: 'Look at',
-                    verbs: { 'Look at': "'KILKENNY.' The letters are from the thirties. They were already old-fashioned when Grandpa walked out under them with one stone.", 'Pick up': 'It stays. It has seniority.' }
+                    verbs: { 'Look at': "'KILKENNY.' The letters are from the thirties. They were already old-fashioned when Saba walked out under them with one stone.", 'Pick up': 'It stays. It has seniority.' }
                 },
                 {
                     id: 'kLower', name: 'Ground-floor Windows',
@@ -1537,7 +1537,7 @@
                 {
                     id: 'kBalcony', name: 'Balcony',
                     x: 44, y: 0, w: 218, h: 178, walkTo: { x: 160, y: 336 }, defaultVerb: 'Look at',
-                    verbs: { 'Look at': "Grandpa's journal says everything he couldn't carry stayed here with his mother. I wonder if she stood up there to wave.", 'Talk to': "I wave. The pigeon doesn't wave back." }
+                    verbs: { 'Look at': "Saba's journal says everything he couldn't carry stayed here with his mother. I wonder if she stood up there to wave.", 'Talk to': "I wave. The pigeon doesn't wave back." }
                 },
                 {
                     id: 'kWindows', name: 'Steel Windows',
@@ -1755,7 +1755,7 @@
                         'Look at': () => { sayLines([
                             [null, 'Hazel and Arthur lived here in the early 1960s. To the neighbours: a young family with a painter for a father. Behind the curtains: the leaders of the struggle against apartheid.'],
                             [null, 'When the police came, Hazel was the only one who asked to see their warrant. Then she took Arthur his supper, and told them it was his right to eat.'],
-                            [null, 'They locked her up for three months, away from her boys. Miriam, Grandpa\'s sister, looked after them. Hazel hardly ever spoke about it. So I will.']
+                            [null, 'They locked her up for three months, away from her boys. Miriam, Saba\'s sister, looked after them. Hazel hardly ever spoke about it. So I will.']
                         ]); },
                         'Open': "The house is a museum now. I'd rather not go in with sculptor's dust on my shoes."
                     }
@@ -1779,7 +1779,7 @@
                 {
                     id: 'jacaranda', name: 'Jacaranda',
                     x: 0, y: 30, w: 130, h: 130, walkTo: { x: 250, y: 226 }, defaultVerb: 'Look at',
-                    verbs: { 'Look at': "A jacaranda in full purple. Grandpa could never carve a colour, and I think it annoyed him." }
+                    verbs: { 'Look at': "A jacaranda in full purple. Saba could never carve a colour, and I think it annoyed him." }
                 },
                 {
                     id: 'farmBarrels', name: 'Water Barrels',
@@ -1896,7 +1896,7 @@
                 {
                     id: 'stationSign', name: 'Station Sign',
                     x: 402, y: 74, w: 118, h: 24, walkTo: { x: 420, y: 276 }, defaultVerb: 'Look at',
-                    verbs: { 'Look at': "Marble Arch. Grandpa studied in the marble quarries at Carrara, in Italy. He'd have stopped to check the workmanship." }
+                    verbs: { 'Look at': "Marble Arch. Saba studied in the marble quarries at Carrara, in Italy. He'd have stopped to check the workmanship." }
                 },
                 {
                     id: 'wayOut', name: 'Way Out',
@@ -1920,7 +1920,7 @@
                     id: 'mantelEnvelope', name: 'Envelope',
                     x: 296, y: 125, w: 28, h: 13, walkTo: { x: 266, y: 284 }, defaultVerb: 'Pick up',
                     verbs: {
-                        'Look at': () => flags.notesTaken ? 'The empty envelope. It looks right up there, so I left it.' : "An envelope on the mantelpiece. 'For whoever comes', in Grandpa's handwriting.",
+                        'Look at': () => flags.notesTaken ? 'The empty envelope. It looks right up there, so I left it.' : "An envelope on the mantelpiece. 'For whoever comes', in Saba's handwriting.",
                         'Pick up': () => takeNotes(), 'Open': () => takeNotes()
                     }
                 },
@@ -1944,7 +1944,7 @@
                         'Look at': "The fire is lit. Somebody still comes in and keeps it going. 'They will feed you before they ask you anything.'",
                         'Use': 'I warm my hands. London has got into my bones already.'
                     },
-                    onItem: { transitNotes: "Burn Grandpa's notes? He'd haunt me. Neatly." }
+                    onItem: { transitNotes: "Burn Saba's notes? He'd haunt me. Neatly." }
                 },
                 {
                     id: 'homeMirror', name: 'Mirror',
@@ -1955,7 +1955,7 @@
                     },
                     onItem: {
                         transitNotes: () => mirrorNotes(),
-                        glasses: 'I try them on. For one second Grandpa looks back at me.'
+                        glasses: 'I try them on. For one second Saba looks back at me.'
                     }
                 },
                 {
@@ -1975,7 +1975,7 @@
                     id: 'overcoat', name: 'Old Overcoat',
                     x: 138, y: 68, w: 60, h: 200, walkTo: { x: 170, y: 284 }, defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': () => flags.sixpenceTaken ? "Grandpa's London coat. Lighter now, by one sixpence." : "An enormous overcoat. 'D. FINE' is sewn inside the collar. One pocket hangs lower than the other.",
+                        'Look at': () => flags.sixpenceTaken ? "Saba's London coat. Lighter now, by one sixpence." : "An enormous overcoat. 'D. FINE' is sewn inside the collar. One pocket hangs lower than the other.",
                         'Open': () => searchCoat(), 'Pick up': () => searchCoat(), 'Use': () => searchCoat(), 'Pull': () => searchCoat()
                     }
                 },
@@ -2029,7 +2029,7 @@
                     id: 'clayFigure', name: 'Clay Figure',
                     x: 410, y: 116, w: 82, h: 150, walkTo: { x: 450, y: 288 }, defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': "A little clay figure with both arms in the air, holding up nothing. I know that pose. I know those hands! That's one of Grandpa's.",
+                        'Look at': "A little clay figure with both arms in the air, holding up nothing. I know that pose. I know those hands! That's one of Saba's.",
                         'Open': "The glass is locked. And I'm fairly sure that's how people end up in the news.",
                         'Talk to': "'Your brother is in a studio in the Galilee. He's found his stone.'"
                     },
@@ -2202,7 +2202,7 @@
                 {
                     id: 'signpost', name: 'Signpost',
                     x: 328, y: 162, w: 98, h: 102, walkTo: { x: 330, y: 330 }, defaultVerb: 'Look at',
-                    verbs: { 'Look at': "'WRONG WAY. I TOLD YOU.' That is Grandpa's handwriting. In Egypt. How?!", 'Push': 'I turn it around. Now it says it to everybody else.' }
+                    verbs: { 'Look at': "'WRONG WAY. I TOLD YOU.' That is Saba's handwriting. In Egypt. How?!", 'Push': 'I turn it around. Now it says it to everybody else.' }
                 },
                 {
                     id: 'camel', name: 'Camel',
@@ -2228,7 +2228,7 @@
                     x: 0, y: 60, w: 560, h: 176, walkTo: { x: 384, y: 300 }, defaultVerb: 'Look at',
                     verbs: {
                         'Look at': "The pyramids of Giza. Enormous, ancient, and nothing whatsoever to do with my family.",
-                        'Pick up': "Grandpa moved big stones, but he'd have needed a second crane.", 'Push': 'Solid.'
+                        'Pick up': "Saba moved big stones, but he'd have needed a second crane.", 'Push': 'Solid.'
                     }
                 },
                 {
@@ -2325,7 +2325,7 @@
                     x: 281, y: 206, w: 18, h: 54, also: { x: 283, y: 260, w: 23, h: 30 }, walkTo: { x: 308, y: 295 }, lean: true, defaultVerb: 'Look at',
                     verbs: {
                         'Look at': "Two doors, side by side. The left one goes down. The right one goes up.",
-                        'Open': "That one goes up. Grandpa's letter said down.", 'Use': "That one goes up. Grandpa's letter said down.", 'Push': "That one goes up. Grandpa's letter said down."
+                        'Open': "That one goes up. Saba's letter said down.", 'Use': "That one goes up. Saba's letter said down.", 'Push': "That one goes up. Saba's letter said down."
                     }
                 },
                 {
@@ -2457,7 +2457,7 @@
                 {
                     id: 'cWindow', name: 'Rainy Window',
                     x: 0, y: 0, w: 316, h: 220, walkTo: { x: 376, y: 312 }, defaultVerb: 'Look at',
-                    verbs: { 'Look at': 'Rain on the canal, a bridge, and a houseboat minding its own business. Grandpa would have drawn it, and got the page wet.' }
+                    verbs: { 'Look at': 'Rain on the canal, a bridge, and a houseboat minding its own business. Saba would have drawn it, and got the page wet.' }
                 },
                 {
                     id: 'cOut', name: 'Shop Door',
@@ -2625,7 +2625,7 @@
                 {
                     id: 'aDani', name: 'Dani',
                     x: 398, y: 140, w: 58, h: 146, walkTo: { x: 372, y: 300 }, defaultVerb: 'Talk to',
-                    verbs: { 'Look at': "Dani, my uncle. Grandpa David's son. He makes art out of moving pictures, and a festival out of other people's.", 'Talk to': () => talkToDani(), 'Push': "He's my uncle. Also, he'd win." },
+                    verbs: { 'Look at': "Dani, my uncle. Saba David's son. He makes art out of moving pictures, and a festival out of other people's.", 'Talk to': () => talkToDani(), 'Push': "He's my uncle. Also, he'd win." },
                     onItem: {
                         script: () => { sayLines([['dani', "The Crucible. You were John Proctor, the man who won't put his name to a lie. You carried that one, up there."]]); },
                         cassette: () => { sayLines([['dani', "There it is. The other half of the film. I knew who would have kept it."]]); },
@@ -3102,7 +3102,7 @@
                 {
                     id: 'pPhoto', name: 'Photograph',
                     x: 91, y: 101, w: 24, h: 23, walkTo: { x: 140, y: 292 }, lean: true, defaultVerb: 'Look at',
-                    verbs: { 'Look at': 'Two brothers in a small frame. Basil and Grandpa David.', 'Pick up': 'I hold it for a moment, and put it back exactly where it was. It has the best place in the room.' }
+                    verbs: { 'Look at': 'Two brothers in a small frame. Basil and Saba David.', 'Pick up': 'I hold it for a moment, and put it back exactly where it was. It has the best place in the room.' }
                 },
                 {
                     id: 'pFire', name: 'Fireplace',
@@ -3296,7 +3296,7 @@
                     verbs: {
                         'Look at': () => lookThroughWindow(),
                         'Open': "It has been open since 1986.", 'Close': "I wouldn't dare.", 'Use': () => lookThroughWindow(),
-                        'Talk to': "Goodnight, Grandpa. ...It carries further than I meant it to."
+                        'Talk to': "Goodnight, Saba. ...It carries further than I meant it to."
                     }
                 },
                 {
@@ -3310,10 +3310,10 @@
                     verbs: { 'Look at': "Between the big stones there are little ones, holding everything level. You don't notice them until you look. I think that was the point.", 'Pick up': 'I know what happens in films when somebody does that.', 'Push': 'No. Absolutely not.', 'Pull': 'No. Absolutely not.' }
                 },
                 {
-                    id: 'mWall', name: "Grandpa's Stones",
+                    id: 'mWall', name: "Saba's Stones",
                     x: 10, y: 88, w: 630, h: 190, walkTo: { x: 372, y: 294 }, lean: true, defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': "Grandpa put these up in 1986, on the edge of the crater. It has no name. It's a window, for looking at the biggest thing he could find.",
+                        'Look at': "Saba put these up in 1986, on the edge of the crater. It has no name. It's a window, for looking at the biggest thing he could find.",
                         'Use': "I put my hand flat on the stone. It's still warm from the day.",
                         'Push': "Tons of rock, one on top of the other. I push. We both pretend I didn't.",
                         'Talk to': 'They look like they were in the middle of a conversation, and stopped when I came.'
@@ -3357,8 +3357,8 @@
                     id: 'ePeacock', name: 'Peacock', far: true,
                     get x() { return reefPeacock().x - 34; }, y: 268, w: 68, h: 54, get walkTo() { return { x: reefPeacock().x - 70, y: 322 }; }, defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': "So it was you. Two of your feathers are in Grandpa's workshop.",
-                        'Talk to': "Grandpa says thank you for the feathers. ...He looks at me as if there had been an agreement.",
+                        'Look at': "So it was you. Two of your feathers are in Saba's workshop.",
+                        'Talk to': "Saba says thank you for the feathers. ...He looks at me as if there had been an agreement.",
                         'Pick up': "I take one step. He takes one step. We both know how this would end.",
                         'Push': "He was here first. He has made that very clear."
                     }
@@ -3421,7 +3421,7 @@
                         'Use': () => callDolphin(), 'Talk to': () => { if (flags.lensFound) { sayLines([['dolphin', 'Eee-ee-ee!'], [null, 'Same to you!']]); return null; } return 'I shout hello. A fin turns round, waits, and goes away.'; },
                         'Pick up': 'It runs out between my fingers. It always did.'
                     },
-                    onItem: { whistle: () => callDolphin(), glasses: "I'm not lending Grandpa's glasses to a dolphin. I know exactly how that ends." }
+                    onItem: { whistle: () => callDolphin(), glasses: "I'm not lending Saba's glasses to a dolphin. I know exactly how that ends." }
                 },
                 {
                     id: 'eBus', name: 'Bus Stop',
@@ -3442,7 +3442,7 @@
                     id: 'oDesk', name: 'Control Desk',
                     x: 86, y: 164, w: 116, h: 104, walkTo: { x: 146, y: 288 }, defaultVerb: 'Look at',
                     verbs: { 'Look at': () => lookAtDesk(), 'Use': () => lookAtDesk(), 'Push': () => lookAtDesk() },
-                    onItem: { brassPart: () => fitDesk('brassPart'), lens: () => fitDesk('lens'), tools: () => fitDesk('tools'), glasses: "No. Grandpa's glasses have done enough." }
+                    onItem: { brassPart: () => fitDesk('brassPart'), lens: () => fitDesk('lens'), tools: () => fitDesk('tools'), glasses: "No. Saba's glasses have done enough." }
                 },
                 {
                     id: 'oScope', name: 'Big Telescope',
@@ -3614,7 +3614,7 @@
                             : 'A glass case with a carved stone owl inside. A brass plate on the base has a small keyhole, and a thin cable runs from the case up toward the balcony.',
                         'Open': () => openOwlCase(),
                         'Use': () => openOwlCase(),
-                        'Pick up': "The whole case? I'd need Grandpa's crane.",
+                        'Pick up': "The whole case? I'd need Saba's crane.",
                         'Talk to': 'Who? Who opens you? ...The owl does not answer.'
                     },
                     onItem: {
@@ -3815,7 +3815,7 @@
                         depositSlip: () => steamOpenSlip(),
                         openSlip: "It's already open. Any more steam and it'll be soup.",
                         birthdayCard: "Steam my birthday card? It's survived this long.",
-                        sketchbook: "Old pencil and hot steam? Grandpa would come back just to stop me."
+                        sketchbook: "Old pencil and hot steam? Saba would come back just to stop me."
                     }
                 },
                 {
@@ -3849,7 +3849,7 @@
                     defaultVerb: 'Look at',
                     verbs: {
                         'Look at': 'A cast-iron radiator, ticking and gurgling. It heats the kettle, the basement and probably half of Bloomsbury.',
-                        'Push': "It weighs more than Grandpa's boulders."
+                        'Push': "It weighs more than Saba's boulders."
                     }
                 },
                 {
@@ -4180,7 +4180,7 @@
 
     function operateHoist() {
         if (!flags.hoistUnlocked) {
-            return "Locked. Grandpa never liked things to be too easy.";
+            return "Locked. Saba never liked things to be too easy.";
         }
         if (flags.slabLifted) return 'The slab is already up. Better not push my luck.';
         return 'It hums. The hook sways. Nobody has told it what to do.';
@@ -4292,7 +4292,7 @@
     // It runs from the poster in the Underground, to this plaque, to the stamp on the envelope.
     const PHARAOH_LINES = {
         0: "Will you look at that. I recognize the name of that young archaeologist. I guess that kid finally did go to Egypt.",
-        1: "Three thousand years old, and still not a scratch on the eyelids. Grandpa would've stood here all day."
+        1: "Three thousand years old, and still not a scratch on the eyelids. Saba would've stood here all day."
     };
 
     const CABINET_LINES = {
@@ -4402,21 +4402,21 @@
     function lookAtFirstTools() {
         sayLines([
             [null, 'Long points, a branch and a lot of stone dust, exactly where somebody put them down to go and have lunch.'],
-            [null, "And under the oldest handles, a sign in Grandpa's own lettering."]
+            [null, "And under the oldest handles, a sign in Saba's own lettering."]
         ], () => showPaper(`
             <div class="bday-front">THANK YOU</div>
             <p data-by="narrator">To Abraham Portugali, one of the first sons of Kibbutz Kfar Giladi, and one of the first pilots of the Air Force. Later a member of Kibbutz Ma'agan Michael.</p>
             <p data-by="narrator">Because of you, I was let in on the secrets of sculpture.</p>
             <p class="bday-sign" data-by="narrator">David Fine</p>
             <p data-by="narrator"><em>And on a small card beside it:</em> Original tools, made by the hands of Abraham Portugali.</p>
-        `, 'Leave it with the tools', () => say("Grandpa's very first tools came from him. That's how it starts. Somebody hands you something."), '#e6c79a'));
+        `, 'Leave it with the tools', () => say("Saba's very first tools came from him. That's how it starts. Somebody hands you something."), '#e6c79a'));
         return null;
     }
 
     // His own words: translated from the board he wrote and signed, which stands in the real workshop.
     function readStoneBoard() {
         sayLines([
-            [null, "A dark board, covered in small white letters. That's Grandpa's signature at the bottom."]
+            [null, "A dark board, covered in small white letters. That's Saba's signature at the bottom."]
         ], () => showPaper(`
             <p data-by="narrator">Stone, to my mind, is the best material for a place of remembrance.</p>
             <p data-by="narrator">For generations people have set up a stone, or stones, to mark an event or a memory.</p>
@@ -4430,7 +4430,7 @@
 
     function lookAtRuth() {
         sayLines([
-            [null, "Grandma Ruth and Grandpa David. She fought in the Palmach. He had come all the way from Johannesburg."],
+            [null, "Savta Ruth and Saba David. She fought in the Palmach. He had come all the way from Johannesburg."],
             [null, "They met right here, in Ma'ayan Baruch. So all of this is really her fault."]
         ], () => showPaper(`<img src="assets/ruth-david.png" alt="Ruth and David Fine, young and smiling, side by side" style="display:block;width:auto;max-width:100%;max-height:46vh;margin:0 auto 10px;image-rendering:pixelated">
             <p data-by="narrator" style="text-align:center">Ruth and David.</p>`, 'Leave them together', null, '#e9dfc8'));
@@ -4443,7 +4443,7 @@
         if (flags.hazelNoteFound) { picture(); return null; }
         sayLines([
             [null, 'The people who lived here. My great-grandmother Hilda, with Miriam, David and Basil, all in their best clothes.'],
-            [null, "Grandpa is the tall one at the back. The frame hangs crooked. He'd have fixed that."]
+            [null, "Saba is the tall one at the back. The frame hangs crooked. He'd have fixed that."]
         ], picture);
         return null;
     }
@@ -4630,7 +4630,7 @@
         addItem('escapePlan');
         sayLines([
             [null, 'I work the trowel around the middle step. Sorry, museum. Sorry, Arthur. Sorry, everybody.'],
-            [null, "It lifts! Underneath, in a biscuit tin: a folded plan. Two handwritings, Arthur's and Grandpa's."]
+            [null, "It lifts! Underneath, in a biscuit tin: a folded plan. Two handwritings, Arthur's and Saba's."]
         ], showEscapePlan);
         return null;
     }
@@ -4689,7 +4689,7 @@
             [null, 'We did The Crucible here. I was John Proctor. Everybody in black, and everybody pointing at me.']
         ],
         dani: [
-            [null, "That's Dani, my uncle. Grandpa David's son. There's a whole film festival waiting for him tonight, and he's waiting for me."],
+            [null, "That's Dani, my uncle. Saba David's son. There's a whole film festival waiting for him tonight, and he's waiting for me."],
             ['dani', "There you are. Come in, let me look at you. Yes. You have your grandfather's patience. You're going to need it."]
         ],
         festival: [[null, "Dani's festival. Red rope, popcorn, and a full house behind the curtain, waiting for the last film."]],
@@ -4707,7 +4707,7 @@
             [null, "This is how it looks today. He walked down those steps with one stone, and now somebody has come back up."]
         ],
         porch: [
-            [null, "My great-aunt Poppy's house. She was married to Basil, Grandpa David's little brother."],
+            [null, "My great-aunt Poppy's house. She was married to Basil, Saba David's little brother."],
             [null, "The whole autumn has landed on her steps."]
         ],
         poppy: [['poppy', "There you are! In, in, out of the cold. I want to hear all of it, and I want to hear it in the right order."]],
@@ -4721,7 +4721,7 @@
         ],
         ramon: [
             [null, "Mitzpe Ramon. The bus stops here for ten minutes, on the way to Eilat. It's always more."],
-            [null, "And I know those stones. That's Grandpa's window."]
+            [null, "And I know those stones. That's Saba's window."]
         ],
         eilat: [
             [null, "The bus stopped at Mitzpe Ramon for ten minutes, and left at sunrise."],
@@ -4731,7 +4731,7 @@
         observatory: [
             [null, "I stopped on every step to look at the sea, so by the time I'm at the top, the stars are out."],
             [null, "The observatory. It's cool and dark, and it smells of oil and old brass."],
-            [null, 'Grandpa stood here once, looking up. I can just tell.']
+            [null, 'Saba stood here once, looking up. I can just tell.']
         ]
     };
 
@@ -4852,7 +4852,7 @@
     function readCard(withGlasses) {
         if (!withGlasses && !flags.shelfRead) return "The writing on the card is tiny. I can make out 'Fine', and that's all.";
         flags.shelfRead = true;
-        return "Through Grandpa's glasses: 'Figure Holding Up the Sky. Clay. Lent by D. FINE. Papers: Restricted Archives, SHELF 40.' Forty. He's doing this on purpose.";
+        return "Through Saba's glasses: 'Figure Holding Up the Sky. Clay. Lent by D. FINE. Papers: Restricted Archives, SHELF 40.' Forty. He's doing this on purpose.";
     }
 
     function ringIntercom() {
@@ -5219,7 +5219,7 @@
             ['dani', "I started it in 2010, and I still choose the films. The experimental kind, where you have to do some of the work yourself."],
             ['dani', "You knew my father. You've had practice."]
         ], daniMenu) });
-        opts.push({ text: 'What do you remember about Grandpa David?', pick: () => sayLines([
+        opts.push({ text: 'What do you remember about Saba David?', pick: () => sayLines([
             ['dani', "He'd come straight from the stone and put his arms round you, dust and all. You wore him for the rest of the day."],
             ['dani', "I always brushed it off. I wouldn't now."]
         ], daniMenu) });
@@ -5310,7 +5310,7 @@
         addItem('soundReel');
         sayLines([
             [null, 'Picture on the left, sound on the right. Clunk, whirr... and there they are. The whole family, talking at once.'],
-            [null, "And at the back, Grandpa David, saying nothing, smiling, covered in dust."]
+            [null, "And at the back, Saba David, saying nothing, smiling, covered in dust."]
         ]);
         return null;
     }
@@ -5409,7 +5409,7 @@
             ['poppy', "Because everybody in this story keeps moving. If you want to find your way, you need one thing that doesn't."],
             ['poppy', "And you can't lose them. I've tried. They're there every night, looking smug."]
         ], poppyMenu) });
-        opts.push({ text: 'What was Grandpa David like?', pick: () => sayLines([
+        opts.push({ text: 'What was Saba David like?', pick: () => sayLines([
             ['poppy', "As a brother-in-law? Clever, stubborn, and I never got one straight answer out of him."],
             ['poppy', "I gave as good as I got. I was very fond of him."]
         ], poppyMenu) });
@@ -5716,7 +5716,7 @@
         ]));
     }
 
-    // Three bright ones close together above its hands: Grandpa's window shows which
+    // Three bright ones close together above its hands: Saba's window shows which
     function pickHeldStar() {
         sayLines([[null, flags.windowStar ? "Through the telescope there are three bright ones up there, not one. But I've met one of them before." : "Through the telescope there are three bright ones up there, not one. On Poppy's chart they're all under the same dot."]], () => showChoices([
             { text: 'The red one.', pick: () => say("Handsome. The glass eye doesn't even blink.") },
@@ -5725,7 +5725,7 @@
             { text: 'The white one, with three little ones underneath.', pick: () => {
                 flags.cabinetOpen = true;
                 sayLines([
-                    [null, "The star in Grandpa's window. The light comes down the telescope, across the room, and into the glass eye."],
+                    [null, "The star in Saba's window. The light comes down the telescope, across the room, and into the glass eye."],
                     [null, "Click. And the cabinet opens, as if it had been waiting to breathe out."]
                 ]);
             } },
@@ -5826,7 +5826,7 @@
         closeModal();
         loadRoom('club');
         engine.banner = { text: 'ACT II: THE NEW WORLD', timer: 3.5 };
-        sayLines([[null, "New York. The address on the back of Grandpa's photo. The Iron Lily is still here, and it looks like nobody told it the 1950s ended."]]);
+        sayLines([[null, "New York. The address on the back of Saba's photo. The Iron Lily is still here, and it looks like nobody told it the 1950s ended."]]);
     }
 
     // --- Sal, the bartender ---
@@ -5856,7 +5856,7 @@
         if (flags.photoShown && !flags.songPlayed) {
             opts.push({ text: 'Which song was Lou\'s?', pick: () => sayLines([
                 ['sal', 'Lou wrote a hundred songs and I could never keep them straight. Your grandpa would have known which one.'],
-                [null, "Grandpa would have known... Maybe he wrote it down somewhere."]
+                [null, "Saba would have known... Maybe he wrote it down somewhere."]
             ], salMenu) });
         }
         opts.push({ text: 'Never mind.', pick: () => sayLines([['sal', "I'll be here. I'm always here."]]) });
@@ -6052,7 +6052,7 @@
 
     function readLedger() {
         sayLines(flags.slipGiven
-            ? [[null, "'1952. Fine, D. One ironstone. Crate: see slip.' And in the margin, in Grandpa's hand: 'He will never tell you. Don't bother asking. D.'"]]
+            ? [[null, "'1952. Fine, D. One ironstone. Crate: see slip.' And in the margin, in Saba's hand: 'He will never tell you. Don't bother asking. D.'"]]
             : [['pemberton', "That's confidential. Unless you're family. Are you family? Everybody says they're family."]]);
     }
 
@@ -6064,7 +6064,7 @@
     }
 
     const SPECIMEN_CRATES = [
-        { place: 'HAIFA', found: "Seashells, and a postcard that says 'Wrong crate.' It's in Grandpa's handwriting. Very funny, Grandpa." },
+        { place: 'HAIFA', found: "Seashells, and a postcard that says 'Wrong crate.' It's in Saba's handwriting. Very funny, Saba." },
         { place: 'BOSTON', found: "Forty years of letters tied with a ribbon, from 'A.W.' to 'My dear Pemberton'. I close this one very gently." },
         { place: 'JOHANNESBURG' },
         { place: 'CORNWALL', found: 'Tin ore, and half a very old pasty. It has been catalogued.' }
@@ -6083,7 +6083,7 @@
                 if (c.place === 'JOHANNESBURG') findBrotherStone();
                 else say(c.found);
             } })),
-            { text: 'Let me think.', pick: () => say("Grandpa carried it a long way. My birthday card said where he started.") }
+            { text: 'Let me think.', pick: () => say("Saba carried it a long way. My birthday card said where he started.") }
         ]);
     }
 
@@ -6092,7 +6092,7 @@
         removeItem('openSlip');
         addItem('brotherStone');
         sayLines([
-            [null, "Johannesburg. Where Grandpa started carrying it, in 1948. Under the straw... the same rust-red stone. The brother!"],
+            [null, "Johannesburg. Where Saba started carrying it, in 1948. Under the straw... the same rust-red stone. The brother!"],
             ['pemberton', "Ah. So that's what was in there. I never looked, you know. All these years, and I never looked."],
             ['pemberton', "You're off to Amsterdam, then. It's bitter there. Here, take a scarf. I think I've finally made enough of them."]
         ], () => {
@@ -6172,7 +6172,7 @@
         say("'The tall clock keeps Lou's time.' What hour should I set?");
         showChoices([
             ...CLOCK_HOURS.map(h => ({ text: `${h} o'clock`, pick: () => turnClockTo(h) })),
-            { text: 'Let me think.', pick: () => say("Lou's number. Lou only ever played one number for Grandpa. It's on the back of that photo.") }
+            { text: 'Let me think.', pick: () => say("Lou's number. Lou only ever played one number for Saba. It's on the back of that photo.") }
         ]);
     }
 
@@ -6741,7 +6741,7 @@
         ctx.fillRect(Math.floor(x), Math.floor(y), Math.floor(w), Math.floor(h));
     }
 
-    // Grandpa's blue hoist. It hangs from the long beam on the left; once unlocked it
+    // Saba's blue hoist. It hangs from the long beam on the left; once unlocked it
     // rolls along the beam to the crate, lowers its own hook and lifts the slab.
     const HOIST = { homeX: 190, crateX: 394, slabX: 394, slabRest: 246, rise: 74, raise: 1.6, roll: 3, lower: 1.8, grip: 0.5, up: 2.6 };
     const ease = u => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
@@ -7300,7 +7300,7 @@
             }
         },
         jerusalem(time) {
-            // Grandpa's roll of little tools, with its tag, until it is traded
+            // Saba's roll of little tools, with its tag, until it is traded
             if (!flags.toolsTraded) {
                 if (art('jerusalem-tools')) ctx.drawImage(art('jerusalem-tools'), 309, 185, 42, 22);
             }
@@ -8841,7 +8841,7 @@
             <div class="bday-card" style="background:#efe6cf;">
                 <div class="bday-front">D. FINE - NEW WORLD - 1952</div>
                 <p>Page after page in soft pencil: Lou's huge hands on the bass strings. Sal, much younger, laughing behind the bar. Boston harbour in the fog. Ada at this very desk, peering over her glasses.</p>
-                <p>On the last page, a careful drawing of the ironstone, and next to it a second stone, the same shape, the same rough skin. Under it Grandpa wrote:</p>
+                <p>On the last page, a careful drawing of the ironstone, and next to it a second stone, the same shape, the same rough skin. Under it Saba wrote:</p>
                 <p><em>"The stone has a brother. I left it in London, in Mr. Pemberton's care, at the archive in the basement where the specimen crates are kept. When you have both, Mevrouw Brouwer in Amsterdam will know what to do."</em></p>
             </div>
             <div class="modal-btns">
@@ -8858,7 +8858,7 @@
         showModal(`
             <h2>ACT II COMPLETE: THE NEW WORLD</h2>
             <p>A jazz tune nobody had played in decades, a promise kept behind a bar for thirty years, and a sketchbook that waited in a stone owl's belly for you to come and find it.</p>
-            <p>Grandpa David crossed the Atlantic east from Boston. Now it's your turn: a basement archive in London, a man called Pemberton, and the ironstone's long-lost brother.</p>
+            <p>Saba David crossed the Atlantic east from Boston. Now it's your turn: a basement archive in London, a man called Pemberton, and the ironstone's long-lost brother.</p>
             <p style="color:#facc15;">The journey continues in Act III: The Old World.</p>
             <div class="modal-btns">
                 <button class="ed-btn primary" id="start-act3-btn">Continue to London</button>
@@ -8872,7 +8872,7 @@
         showModal(`
             <h2>ACT III COMPLETE: THE OLD WORLD</h2>
             <p>A scarf that never found its Ada, a clock that waited for one number, and a stone with a secret in its middle.</p>
-            <p>On the back of the little olive tree, in letters you need a lens to read, Grandpa David carved: <em>"HAIFA. THE PORT GATE. 1948."</em></p>
+            <p>On the back of the little olive tree, in letters you need a lens to read, Saba David carved: <em>"HAIFA. THE PORT GATE. 1948."</em></p>
             <p>Mevrouw Brouwer folds your fingers around it. "It is not the end of the road," she says. "It is where he began it."</p>
             <p style="color:#facc15;">The journey ends in Act IV: Haifa. Coming soon.</p>
             <div class="modal-btns"><button class="ed-btn primary" data-close>Keep exploring</button></div>
@@ -8930,7 +8930,7 @@
         showPaper(`
             <div class="bday-front">THE WAY OUT</div>
             <p data-by="narrator"><em>In Arthur's hand:</em> Go at night. Travel light. Wear something nobody will question. I have painted costumes for a whole theatre. I will think of something.</p>
-            <p data-by="narrator"><em>In Grandpa David's:</em> Over the border, then north, then <strong>London</strong>. Go to the family's house first. They will feed you before they ask you anything.</p>
+            <p data-by="narrator"><em>In Saba David's:</em> Over the border, then north, then <strong>London</strong>. Go to the family's house first. They will feed you before they ask you anything.</p>
             <p data-by="narrator"><em>And at the bottom, David again:</em> What I can't keep at home I have left at the Museum, under our name. If I never get to fetch it, somebody in the family will.</p>
         `, 'Fold the plan', flags.act1Complete ? null : showActComplete);
     }
@@ -8952,7 +8952,7 @@
             <p data-by="narrator">If you are reading this you looked under the stamp, so you are one of us. If you went to Egypt first, you are <strong>definitely</strong> one of us.</p>
             <p data-by="narrator">I left Johannesburg with one stone, and I have been leaving pieces of the story behind me ever since. A thing like that is too heavy to carry alone.</p>
             <p data-by="narrator">The next piece isn't mine. It belongs to your side of the family. Go to <strong>Amsterdam</strong>, to <strong>Van Bree Straat</strong>, down the steps, to the room under the house.</p>
-            <p class="bday-sign" data-by="narrator">Keep going,<br>Grandpa David</p>
+            <p class="bday-sign" data-by="narrator">Keep going,<br>Saba David</p>
         `, 'Fold the letter', flags.passageComplete ? null : showPassageComplete);
     }
 
@@ -8963,7 +8963,7 @@
             <p data-by="narrator"><strong>Shuttle rules.</strong> Never the first one, it's for the little kids. Never the second one, it goes to the swimming pool. Mine is the one Mum always thinks I've missed. Sit on the left, for the windmill.</p>
             <p data-by="narrator"><strong>The little boy in the front seat</strong> said it again today: "I have to go to Egypt." He says it every single morning. Nobody knows why. The driver says it's not on the route.</p>
             <p data-by="narrator"><strong>Drama.</strong> We are doing <em>The Crucible</em>!! I'm John Proctor. It's the main part, so it's also the most lines. Four acts. It starts in spring, it ends in autumn, and it only gets worse. I put my script somewhere safe, so now I can't find it.</p>
-            <p data-by="narrator"><strong>Grandpa David</strong> is coming to see it. I told him there are no jokes in it. He says he will bring his own.</p>
+            <p data-by="narrator"><strong>Saba David</strong> is coming to see it. I told him there are no jokes in it. He says he will bring his own.</p>
         `, 'Close the file', null, '#d9f2e3');
     }
 
@@ -9044,7 +9044,7 @@
             <p data-by="narrator">It wasn't. A stone you can put down. What I couldn't put down were the people: the ones I left, the ones who fed me, the ones who kept my letters and my glasses and my dust. So I gave each of them a piece to hold. And all of them held on, until you came.</p>
             <p data-by="narrator">The thing that was too heavy to carry alone was never the stone.</p>
             <p data-by="narrator">You're forty. Good. That's about the age when a person starts to have something worth carrying. Don't do it by yourself.</p>
-            <p class="bday-sign" data-by="narrator">Happy birthday.<br>Grandpa David</p>
+            <p class="bday-sign" data-by="narrator">Happy birthday.<br>Saba</p>
         `, 'Fold the letter', flags.gameComplete ? null : () => sayLines([
             [null, "The last things he made were horses. We found them when we opened his studio, with one leg in the air, ready to go."],
             [null, "Maybe he was setting us on a journey."]
@@ -9071,7 +9071,7 @@
         flags.passageComplete = true;
         showModal(`
             <h2>ACT II COMPLETE: THE PASSAGE</h2>
-            <p>One mirror, one sixpence, one priest and one very hot kettle. Grandpa's trail runs on, under the stamp, to Amsterdam.</p>
+            <p>One mirror, one sixpence, one priest and one very hot kettle. Saba's trail runs on, under the stamp, to Amsterdam.</p>
             <p>${flags.egyptVisited ? 'And you went to Egypt first. He knew you would.' : 'There is, of course, still that pyramid on the map. You could always just have a quick look.'}</p>
             <p style="color:#facc15;">The journey continues in Act III: The Amsterdam Souterrain.</p>
             <div class="modal-btns"><button class="ed-btn primary" id="to-amsterdam">Continue to Amsterdam</button><button class="ed-btn" data-close>Keep exploring</button></div>
@@ -9785,7 +9785,7 @@
         { say: 'Hello?? ...What did I expect? No one has been here since 2018.' },
         { say: 'It still feels strange that the studio is so quiet. And dark.' },
         { walk: [[524, 320]], face: 1 },
-        { say: "Grandpa's riders. When I was little I was sure they moved whenever I looked away." },
+        { say: "Saba's riders. When I was little I was sure they moved whenever I looked away." },
         { walk: [[478, 330]], face: -1 },
         { say: 'This fellow has been holding up nothing at all for as long as I can remember.' },
         { walk: [[372, 349], [298, 349]], face: -1 },
@@ -10259,6 +10259,6 @@
     }
 })();
 </script>
-<script src="ui.js?v=1245"></script>
+<script src="ui.js?v=1246"></script>
 </body>
 </html>

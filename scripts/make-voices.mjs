@@ -38,6 +38,8 @@ export const CAST = {
 const SAY = [
     [/ "[\u0590-\u05ff ]+":/g, ':'],
     [/Ma'ayan Baruch/g, 'Mah-yahn Bah-rookh'],
+    [/\bSaba\b/g, 'Sahbah'],
+    [/\bSavta\b/g, 'Sahvtah'],
     [/Kiryat Shmona/g, 'Keeryaht Shuhmohna'],
     [/NEDERLAND/g, 'Nayderlahnt'],
     [/Tottenham/g, 'Tottnum'],
