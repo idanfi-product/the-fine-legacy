@@ -778,6 +778,8 @@
                                 ? 'Stenciled on the timber: "D. FINE - 1948". The lid is nailed down all the way round. He was thorough, at twenty.'
                                 : 'Stenciled on the timber: "D. FINE - 1948". A massive iron slab is lying on the lid.',
                         'Open': () => openCrate(),
+                        'Use': () => openCrate(),
+                        'Pull': () => openCrate(),
                         'Pick up': "It's heavier than I am.",
                         'Push': () => flags.slabLifted ? "It's not going anywhere, and I don't need it to." : "Not with that on top of it.",
                         'Close': () => flags.crateOpened ? "I'll leave it open. Whatever was inside is mine now." : "It's already closed."
@@ -3940,6 +3942,7 @@
         'ironBar+gantryCrane': 'I could force it. He would have heard that, wherever he is.',
         'ironBar+basaltFigure': 'I put the bar in its hands. Now it looks like a weightlifter with doubts. I take it back.',
         'ironBar+giantMask': 'No. We are family.',
+        'ironBar+lockedCabinet': 'I lean on the bar. Two layers of brown paint lean back.',
         'ironBar+kDoor': 'I have been in Johannesburg for ten minutes. I am not going to start like that.',
         'ironBar+shedDoor': 'I could. Then I would have to explain it to Arthur.',
         'ironBar+verandaSteps': 'The bar is twice as thick as the crack. It scratches the step and we both feel bad.',
@@ -8318,7 +8321,7 @@
             <p data-by="narrator">The crate is packed. This book, a map, and one stone, because Arthur says a sculptor who travels without a stone is only a tourist.</p>
             <p data-by="narrator">My cousin Hazel cried at the station, and then told me my shirt was wrong. Arthur, my best friend in the world, is coming with me, to a kibbutz called Ma'ayan Baruch at the very top of the map. He has packed four paintbrushes and no socks.</p>
             <p data-by="narrator">Everything I couldn't carry is with Hazel at Kilkenny Court.</p>
-            <p data-by="narrator"><em>Later, in pencil:</em> I kept Hazel's key. It is with somebody who has never once put his arms down, and he won't give it up for nothing.</p>
+            <p data-by="narrator"><em>In pencil, before I nailed it all up again:</em> I kept Hazel's key. It is with somebody who has never once put his arms down, and he won't give it up for nothing.</p>
         `, 'Close the journal', null, '#efe6cf');
     }
 
