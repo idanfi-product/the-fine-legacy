@@ -1,0 +1,10 @@
+{
+  "version": "1",
+  "namespace": "toolwall",
+  "resources": {
+    "background": {
+      "type": "background",
+      "image": "../../assets/toolwall.webp"
+    }
+  }
+}
