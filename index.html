@@ -1237,8 +1237,8 @@
                     x: 584, y: 324, w: 56, h: 36, walkTo: { x: 590, y: 344 }, far: true, defaultVerb: 'Open',
                     verbs: {
                         'Look at': "The floor goes on round the corner, to the room where he kept his tools.",
-                        'Open': () => enterRoom('toolwall', { x: 72, y: 332, facing: 1 }),
-                        'Use': () => enterRoom('toolwall', { x: 72, y: 332, facing: 1 })
+                        'Open': () => enterRoom('toolwall', { x: 470, y: 352, facing: -1 }),
+                        'Use': () => enterRoom('toolwall', { x: 470, y: 352, facing: -1 })
                     }
                 },
                 {
@@ -1269,12 +1269,29 @@
         toolwall: {
             id: 'toolwall',
             title: "Ma'ayan Baruch - Grandpa's Workshop",
-            perspective: { minY: 296, maxY: 358, minScale: 1.5, maxScale: 1.8 },
+            perspective: { minY: 318, maxY: 358, minScale: 2, maxScale: 2.2 },
             fx: {},
             hotspots: [
                 {
+                    id: 'wHorses', name: "Cut-out Horses",
+                    x: 544, y: 253, w: 92, h: 102, walkTo: { x: 512, y: 346 }, far: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': () => {
+                            sayLines(flags.starPlaced ? [[null, "Grandpa's last horses. I think I know now where they were going."]] : [
+                                [null, "A blue horse and a white one. The last things Grandpa made. We found them when we opened his studio."],
+                                [null, "One front leg in the air, both of them. All ready to go somewhere."]
+                            ]);
+                            return null;
+                        },
+                        'Use': "I put my hand on the white one's neck. It rocks a little, as if I'd said it was time.",
+                        'Push': "They rock on their stones. For a second it's a gallop.",
+                        'Pick up': "No. This is where he left them.",
+                        'Talk to': "I ask them where we're going. They're already looking that way."
+                    }
+                },
+                {
                     id: 'wStoneBoard', name: "Dark Board",
-                    x: 162, y: 210, w: 47, h: 81, walkTo: { x: 222, y: 304 }, lean: true, defaultVerb: 'Look at',
+                    x: 474, y: 206, w: 62, h: 94, walkTo: { x: 500, y: 330 }, far: true, defaultVerb: 'Look at',
                     verbs: {
                         'Look at': () => readStoneBoard(),
                         'Open': () => readStoneBoard(),
@@ -1283,47 +1300,27 @@
                     }
                 },
                 {
-                    id: 'wRelief', name: "Carved Plank",
-                    x: 333, y: 234, w: 76, h: 33, walkTo: { x: 414, y: 306 }, lean: true, defaultVerb: 'Look at',
+                    id: 'wMarble', name: "Marble Woman",
+                    x: 0, y: 226, w: 97, h: 134, walkTo: { x: 412, y: 344 }, far: true, defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': "A whole family, running hand in hand, from the biggest to the smallest. The dog is in front, as usual.",
-                        'Use': "I count them. Then I count us. It nearly works out.",
-                        'Pick up': "If I lift it, somebody might let go. I leave it.",
-                        'Talk to': "Wait for me!"
+                        'Look at': "A woman in pale marble, looking down at something only she can see. He never gave her a name. I think it's Ruthi.",
+                        'Talk to': "Hello, Grandma. If it's you.",
+                        'Pick up': "She's marble all the way through. And she's staying close to his chair.",
+                        'Use': "I put my hand on the stone. It's cool, and very smooth. Somebody took a long time over her."
                     }
                 },
                 {
-                    id: 'wHorses', name: "Cut-out Horses",
-                    x: 528, y: 251, w: 86, h: 90, walkTo: { x: 508, y: 330 }, lean: true, defaultVerb: 'Look at',
+                    id: 'wHammer', name: "Big Hammer",
+                    x: 285, y: 283, w: 82, h: 36, walkTo: { x: 412, y: 340 }, far: true, defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': "A blue horse and a white one, cut out flat and set on stones. They've been told to stand still, and they're thinking about it.",
-                        'Use': "I pat the white one. It wobbles, very proudly.",
-                        'Push': "They rock on their stones. For a second it's a gallop.",
-                        'Pick up': "Two horses, one bag. No.",
-                        'Talk to': "I ask which of them is faster. They both look at the floor."
-                    }
-                },
-                {
-                    id: 'wShoes', name: "Horseshoes",
-                    x: 477, y: 103, w: 52, h: 12, walkTo: { x: 500, y: 300 }, far: true, defaultVerb: 'Look at',
-                    verbs: {
-                        'Look at': "Seven old horseshoes in a row, to hang coats on. Seven times lucky, and dry as well.",
-                        'Use': "I hang up my jacket. Then I remember I'm on an adventure, and take it back.",
-                        'Pull': "They were put up by somebody who meant it."
-                    }
-                },
-                {
-                    id: 'wTable', name: "Work Table",
-                    x: 228, y: 298, w: 176, h: 56, walkTo: { x: 414, y: 340 }, lean: true, defaultVerb: 'Look at',
-                    verbs: {
-                        'Look at': "A slab of stone on four short legs. The top is all small cuts and white dust, like a map of every working day.",
-                        'Use': "I lean on it with both hands, the way you would before starting. Nothing starts.",
-                        'Push': "It has been standing exactly here longer than I have been standing anywhere."
+                        'Look at': "The handle is worn thin in two places. Two hands, always in the same spot.",
+                        'Pick up': "I can lift it. I can't imagine lifting it all day. I lay it down again, quietly.",
+                        'Use': "I tap the table. Somewhere outside, a pigeon leaves."
                     }
                 },
                 {
                     id: 'wCap', name: "Canvas Cap",
-                    x: 260, y: 254, w: 31, h: 18, walkTo: { x: 222, y: 318 }, lean: true, defaultVerb: 'Look at',
+                    x: 160, y: 238, w: 78, h: 46, walkTo: { x: 412, y: 344 }, far: true, defaultVerb: 'Look at',
                     verbs: {
                         'Look at': "A canvas cap, dropped over the chisels as if he'd be back for it in a minute.",
                         'Pick up': "I put it on. It's too big, or I'm too small. I put it back on the chisels.",
@@ -1332,7 +1329,7 @@
                 },
                 {
                     id: 'wChisels', name: "Cans of Chisels",
-                    x: 243, y: 272, w: 66, h: 24, walkTo: { x: 222, y: 318 }, lean: true, defaultVerb: 'Look at',
+                    x: 143, y: 250, w: 92, h: 110, walkTo: { x: 412, y: 346 }, far: true, defaultVerb: 'Look at',
                     verbs: {
                         'Look at': "Three old cans full of points and chisels. Every one is flat at the top, where the hammer has been.",
                         'Pick up': "I take one out. It is heavier than it looks, and it already knows what to do. I don't. I put it back.",
@@ -1340,72 +1337,36 @@
                     }
                 },
                 {
-                    id: 'wHammer', name: "Big Hammer",
-                    x: 339, y: 278, w: 54, h: 20, walkTo: { x: 414, y: 318 }, lean: true, defaultVerb: 'Look at',
+                    id: 'wTable', name: "Work Table",
+                    x: 235, y: 293, w: 148, h: 67, walkTo: { x: 412, y: 346 }, far: true, defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': "The handle is worn thin in two places. Two hands, always in the same spot.",
-                        'Pick up': "I can lift it. I can't imagine lifting it all day. I lay it down again, quietly.",
-                        'Use': "I tap the table. Somewhere outside, a pigeon leaves."
+                        'Look at': "A slab of stone on four short legs. The top is all small cuts and white dust, like a map of every working day.",
+                        'Use': "I lean on it with both hands, the way you would before starting. Nothing starts.",
+                        'Push': "It has been standing exactly here longer than I have been standing anywhere."
                     }
                 },
                 {
-                    id: 'wDiscs', name: "Grinding Discs",
-                    x: 156, y: 21, w: 81, h: 103, walkTo: { x: 196, y: 300 }, far: true, defaultVerb: 'Look at',
+                    id: 'wRelief', name: "Carved Plank",
+                    x: 320, y: 253, w: 60, h: 28, walkTo: { x: 412, y: 328 }, far: true, defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': "Grinding discs, from dinner plate down to biscuit. They hang there like planets.",
-                        'Use': "I spin the red one. It goes round for a surprisingly long time.",
-                        'Pick up': "They're arranged by size. I'm not going to be the one who ruins it."
+                        'Look at': "A whole family, running hand in hand, from the biggest to the smallest. The dog is in front, as usual.",
+                        'Use': "I count them. Then I count us. It nearly works out.",
+                        'Pick up': "If I lift it, somebody might let go. I leave it.",
+                        'Talk to': "Wait for me!"
                     }
                 },
                 {
-                    id: 'wBoard', name: "Tool Wall",
-                    x: 152, y: 15, w: 317, h: 117, walkTo: { x: 210, y: 300 }, far: true, defaultVerb: 'Look at',
+                    id: 'wGloves', name: "Work Glove",
+                    x: 438, y: 226, w: 26, h: 20, walkTo: { x: 446, y: 332 }, far: true, defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': "Every hammer, every pliers, every screwdriver has its own place. The studio next door is a crowd. This is an orchestra.",
-                        'Pick up': "If I took one down, there would be a gap. He would see the gap from wherever he is.",
-                        'Use': "I straighten one screwdriver. Then I straighten it back.",
-                        'Talk to': "I ask who's in charge here. I think it's the big hammer."
-                    }
-                },
-                {
-                    id: 'wShelfTools', name: "Long White Shelf",
-                    x: 228, y: 134, w: 222, h: 60, walkTo: { x: 222, y: 300 }, lean: true, defaultVerb: 'Look at',
-                    verbs: {
-                        'Look at': "Brushes, mallets, files and a tape measure. The bowl is for plaster. I hope the bowl is for plaster.",
-                        'Use': "I pull out the tape measure and measure myself. Forty years. No, that's the wrong side.",
-                        'Pick up': "Everything here is waiting for somebody who knows the order."
-                    }
-                },
-                {
-                    id: 'wGrinder', name: "Bench Grinder",
-                    x: 157, y: 129, w: 67, h: 45, walkTo: { x: 190, y: 300 }, lean: true, defaultVerb: 'Look at',
-                    verbs: {
-                        'Look at': "A bench grinder with two stone wheels. This is where the chisels came to be sharp again.",
-                        'Use': "I turn a wheel by hand. It whispers. With the power on, I think it shouts.",
-                        'Push': "It's bolted down. So would I be, next to that."
-                    }
-                },
-                {
-                    id: 'wBush', name: "Stone Hammers",
-                    x: 212, y: 203, w: 199, h: 60, walkTo: { x: 222, y: 300 }, lean: true, defaultVerb: 'Look at',
-                    verbs: {
-                        'Look at': "Eleven heavy hammers with teeth. You hit the stone with them, over and over, until it goes soft to look at.",
-                        'Pick up': "I lift one a little way out of the rack. My shoulder asks what I think I'm doing.",
-                        'Use': "I run a thumb over the teeth. That is what the skin of every statue next door is made of."
-                    }
-                },
-                {
-                    id: 'wGloves', name: "Work Gloves",
-                    x: 435, y: 226, w: 33, h: 17, walkTo: { x: 452, y: 304 }, lean: true, defaultVerb: 'Look at',
-                    verbs: {
-                        'Look at': "His gloves, one on top of the other. They've kept the shape of the hands.",
-                        'Pick up': "I hold them for a moment. Then I put them back, the same one on top.",
-                        'Use': "I put my hand in one. There's plenty of room."
+                        'Look at': "One of his gloves. It has kept the shape of the hand.",
+                        'Pick up': "I hold it for a moment. Then I put it back exactly the way it was.",
+                        'Use': "I put my hand in it. There's plenty of room."
                     }
                 },
                 {
                     id: 'wChair', name: "Empty Chair",
-                    x: 416, y: 184, w: 70, h: 109, walkTo: { x: 452, y: 304 }, lean: true, defaultVerb: 'Look at',
+                    x: 415, y: 187, w: 50, h: 122, walkTo: { x: 446, y: 332 }, far: true, defaultVerb: 'Look at',
                     verbs: {
                         'Look at': "His chair. It's turned towards the door, so whoever came in, he'd see them first.",
                         'Use': "I sit down. From here you see everything: the tools, the table, the door. I stay a little longer than I meant to.",
@@ -1415,17 +1376,8 @@
                     }
                 },
                 {
-                    id: 'wPot', name: "Clay Pot",
-                    x: 475, y: 120, w: 59, h: 164, walkTo: { x: 500, y: 304 }, lean: true, defaultVerb: 'Look at',
-                    verbs: {
-                        'Look at': "Peacock feathers, in a pot with a bamboo cane. I think I know that peacock. He walks around the Dolphin Reef in Eilat as if he owns the beach.",
-                        'Pick up': "I take one, fan myself like a king, and put it back. If they're from the reef, somebody carried them the whole length of the country.",
-                        'Push': "It makes a deep, round sound. There's still sand in the bottom."
-                    }
-                },
-                {
                     id: 'wFrame', name: "Framed Photograph",
-                    x: 480, y: 69, w: 40, h: 31, walkTo: { x: 500, y: 300 }, far: true, defaultVerb: 'Look at',
+                    x: 466, y: 50, w: 24, h: 24, walkTo: { x: 480, y: 326 }, far: true, defaultVerb: 'Look at',
                     verbs: {
                         'Look at': () => lookAtRuth(),
                         'Pick up': "They've been side by side on this wall a long time. I leave them there.",
@@ -1433,18 +1385,80 @@
                     }
                 },
                 {
-                    id: 'wMarble', name: "Marble Woman", gone: () => !art('prop-marble-woman'),
-                    x: 547, y: 140, w: 42, h: 110, walkTo: { x: 506, y: 304 }, far: true, defaultVerb: 'Look at',
+                    id: 'wShoes', name: "Horseshoes",
+                    x: 563, y: 76, w: 77, h: 28, walkTo: { x: 516, y: 330 }, far: true, defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': "A woman in pale marble, looking down at something only she can see. He never gave her a name. I think it's Ruthi.",
-                        'Talk to': "Hello, Grandma. If it's you.",
-                        'Pick up': "She's marble all the way through. And she's staying close to his chair.",
-                        'Use': "I put my hand on the stone. It's cool, and very smooth. Somebody took a long time over her."
+                        'Look at': "Seven old horseshoes in a row, to hang coats on. Seven times lucky, and dry as well.",
+                        'Use': "I hang up my jacket. Then I remember I'm on an adventure, and take it back.",
+                        'Pull': "They were put up by somebody who meant it."
+                    }
+                },
+                {
+                    id: 'wPot', name: "Sticks and Feathers",
+                    x: 338, y: 128, w: 67, h: 175, walkTo: { x: 412, y: 328 }, far: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Walking sticks in an old pipe, and peacock feathers. I think I know that peacock. He walks around the Dolphin Reef in Eilat as if he owns the beach.",
+                        'Pick up': "I take a feather, fan myself like a king, and put it back. If it's from the reef, somebody carried it the whole length of the country.",
+                        'Use': "I try a walking stick. I walk three steps like somebody who knows about stone, and put it back."
+                    }
+                },
+                {
+                    id: 'wStone', name: "Hollow Stone",
+                    x: 88, y: 266, w: 66, h: 45, walkTo: { x: 412, y: 342 }, far: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A stone with a hollow in it. Either somebody made it, or a lot of rain did.",
+                        'Pick up': "It would have to want to come."
+                    }
+                },
+                {
+                    id: 'wDiscs', name: "Grinding Discs",
+                    x: 124, y: 0, w: 82, h: 167, walkTo: { x: 412, y: 330 }, far: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Grinding discs, from dinner plate down to biscuit. They hang there like planets.",
+                        'Use': "I spin the red one. It goes round for a surprisingly long time.",
+                        'Pick up': "They're arranged by size. I'm not going to be the one who ruins it."
+                    }
+                },
+                {
+                    id: 'wBoard', name: "Tool Wall",
+                    x: 206, y: 0, w: 134, h: 175, walkTo: { x: 412, y: 328 }, far: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Every hammer, every pliers, every screwdriver has its own place. The studio next door is a crowd. This is an orchestra.",
+                        'Pick up': "If I took one down, there would be a gap. He would see the gap from wherever he is.",
+                        'Use': "I straighten one screwdriver. Then I straighten it back.",
+                        'Talk to': "I ask who's in charge here. I think it's the big hammer."
+                    }
+                },
+                {
+                    id: 'wShelfTools', name: "Long White Shelf",
+                    x: 122, y: 176, w: 258, h: 34, walkTo: { x: 412, y: 328 }, far: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Brushes, mallets, files and a tape measure. The bowl is for plaster. I hope the bowl is for plaster.",
+                        'Use': "I pull out the tape measure and measure myself. Forty years. No, that's the wrong side.",
+                        'Pick up': "Everything here is waiting for somebody who knows the order."
+                    }
+                },
+                {
+                    id: 'wGrinder', name: "Bench Grinder",
+                    x: 0, y: 155, w: 45, h: 30, walkTo: { x: 412, y: 334 }, far: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A bench grinder with two stone wheels. This is where the chisels came to be sharp again.",
+                        'Use': "I turn a wheel by hand. It whispers. With the power on, I think it shouts.",
+                        'Push': "It's bolted down. So would I be, next to that."
+                    }
+                },
+                {
+                    id: 'wBush', name: "Stone Hammers",
+                    x: 158, y: 205, w: 157, h: 88, walkTo: { x: 412, y: 336 }, far: true, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Eleven heavy hammers with teeth. You hit the stone with them, over and over, until it goes soft to look at.",
+                        'Pick up': "I lift one a little way out of the rack. My shoulder asks what I think I'm doing.",
+                        'Use': "I run a thumb over the teeth. That is what the skin of every statue next door is made of."
                     }
                 },
                 {
                     id: 'wBackRoom', name: "Back Room",
-                    x: 530, y: 22, w: 78, h: 256, walkTo: { x: 560, y: 302 }, far: true, defaultVerb: 'Look at',
+                    x: 404, y: 0, w: 134, h: 215, walkTo: { x: 480, y: 326 }, far: true, defaultVerb: 'Look at',
                     verbs: {
                         'Look at': "A little room at the back, with a row of small white figures under a green board. They look like a class waiting for the teacher.",
                         'Open': "I stay on this side. That's where the small ones live, and I have a big bag.",
@@ -1454,7 +1468,7 @@
                 },
                 {
                     id: 'wOveralls', name: "Blue Overalls",
-                    x: 609, y: 52, w: 31, h: 190, walkTo: { x: 590, y: 304 }, lean: true, defaultVerb: 'Look at',
+                    x: 535, y: 98, w: 105, h: 160, walkTo: { x: 516, y: 332 }, far: true, defaultVerb: 'Look at',
                     verbs: {
                         'Look at': "His blue overalls, on their hook by the door. White dust in every fold.",
                         'Pick up': "I put my face in the sleeve for a second. Stone dust, soap and a bit of machine oil. I leave them on the hook.",
@@ -1463,17 +1477,8 @@
                     }
                 },
                 {
-                    id: 'wShelf', name: "Old Shelf",
-                    x: 36, y: 60, w: 110, h: 128, walkTo: { x: 100, y: 302 }, lean: true, defaultVerb: 'Look at',
-                    verbs: {
-                        'Look at': "Small plaster people, and two saws underneath, in case of an argument.",
-                        'Pick up': "They're smaller than my hand, and every one of them has a face. I keep my hands in my pockets.",
-                        'Use': "I blow the dust off one head. It looks relieved."
-                    }
-                },
-                {
                     id: 'wSkull', name: "Plaster Skull",
-                    x: 115, y: 34, w: 21, h: 29, walkTo: { x: 110, y: 302 }, far: true, defaultVerb: 'Look at',
+                    x: 97, y: 112, w: 22, h: 32, walkTo: { x: 412, y: 332 }, far: true, defaultVerb: 'Look at',
                     verbs: {
                         'Look at': "A plaster skull. You have to know what's under a face before you can carve one.",
                         'Talk to': "I know this scene. I'm supposed to hold it and say something clever. I've got nothing.",
@@ -1482,34 +1487,15 @@
                 },
                 {
                     id: 'wFish', name: "Wooden Fish",
-                    x: 93, y: 12, w: 55, h: 21, walkTo: { x: 110, y: 302 }, far: true, defaultVerb: 'Look at',
+                    x: 80, y: 0, w: 32, h: 94, walkTo: { x: 412, y: 332 }, far: true, defaultVerb: 'Look at',
                     verbs: {
                         'Look at': "A fish cut out of wood. Or a leaf. It depends whether you've had lunch.",
                         'Pick up': "It has been swimming along that wall for years. Let it."
                     }
                 },
                 {
-                    id: 'wAnimal', name: "Basalt Animal",
-                    x: 30, y: 203, w: 79, h: 81, walkTo: { x: 96, y: 304 }, lean: true, defaultVerb: 'Look at',
-                    verbs: {
-                        'Look at': "A lion, lying down. Or a very proud poodle. I'd better not ask it.",
-                        'Use': "I scratch it behind the ear. The ear is basalt. So is the rest.",
-                        'Push': "It's on a block, and the block is on the kibbutz.",
-                        'Talk to': "Good boy. Or your majesty. Whichever it is."
-                    }
-                },
-                {
-                    id: 'wStone', name: "Rough Stone",
-                    x: 102, y: 233, w: 41, h: 51, walkTo: { x: 130, y: 302 }, lean: true, defaultVerb: 'Look at',
-                    verbs: {
-                        'Look at': "A pale stone nobody has touched yet. Whatever is in there, it's still in there.",
-                        'Use': "I put my hand flat on it and wait. He could hear them, I think. I hear a tractor.",
-                        'Pick up': "It would have to want to come."
-                    }
-                },
-                {
                     id: 'wExit', name: "Back to the Studio",
-                    x: 0, y: 28, w: 28, h: 264, walkTo: { x: 56, y: 322 }, far: true, defaultVerb: 'Open',
+                    x: 390, y: 351, w: 150, h: 9, walkTo: { x: 470, y: 357 }, far: true, defaultVerb: 'Open',
                     verbs: {
                         'Look at': "The way back, to the big statues.",
                         'Open': () => enterRoom('studio', { x: 572, y: 344, facing: -1 }),
@@ -3388,7 +3374,7 @@
                     id: 'ePeacock', name: 'Peacock', far: true,
                     get x() { return reefPeacock().x - 34; }, y: 268, w: 68, h: 54, get walkTo() { return { x: reefPeacock().x - 70, y: 322 }; }, defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': "So it was you. Two of your feathers are in a pot in Grandpa's workshop.",
+                        'Look at': "So it was you. Two of your feathers are in Grandpa's workshop.",
                         'Talk to': "Grandpa says thank you for the feathers. ...He looks at me as if there had been an agreement.",
                         'Pick up': "I take one step. He takes one step. We both know how this would end.",
                         'Push': "He was here first. He has made that very clear."
@@ -6919,7 +6905,7 @@
         const img = art('prop-' + name);
         if (img) ctx.drawImage(img, ...place);
     }
-    for (const name of 'arrivals-board marble-woman reef-door-open-2 peacock-frames peacock-fan beach-rules bus-stop clay-horse cut-horses desk-bare desk-gear desk-lamp desk-lens dial dial-needle dolphin-fin envelope exit-sign family-relief film-tin hatch-green hoist-control horseshoes lemon nail newspaper photo-frame pigeon popcorn-box sheet-notes sheet-plan sheet-script sheet-yearbook station-wall sticker sticky-note stone-board street-note tape-player tape-player-open timetable whistle'.split(' ')) art('prop-' + name);
+    for (const name of 'arrivals-board reef-door-open-2 peacock-frames peacock-fan beach-rules bus-stop clay-horse desk-bare desk-gear desk-lamp desk-lens dial dial-needle dolphin-fin envelope exit-sign film-tin hatch-green hoist-control lemon nail newspaper photo-frame pigeon popcorn-box sheet-notes sheet-plan sheet-script sheet-yearbook station-wall sticker sticky-note street-note tape-player tape-player-open timetable whistle'.split(' ')) art('prop-' + name);
 
     // OBJECT ANIMATION. Everything here only looks at flags, never sets them, so no puzzle or save
     // can depend on it. Someone who arrives later, or loads a save, sees only the end.
@@ -7081,17 +7067,15 @@
         if (!flags.saddleTaken && art('sheepskin')) ctx.drawImage(art('sheepskin'), 107, 283, 46, 21);
     }
 
-    const drawCutHorses = () => prop('cut-horses', 524.19, 247.5, 93.26, 96.8);
 
     function drawPiecesInFront() {
-        if (engine.currentRoomId === 'toolwall' && engine.player.y < 340) drawCutHorses();
         if (engine.currentRoomId === 'scarsdale' && engine.player.y < 333) drawKerb(true);
         if (engine.currentRoomId === 'eilat' && engine.player.y < 324) drawReefPeacock();
         if (['eilat', 'ramon'].includes(engine.currentRoomId) && engine.player.y < 340) prop('bus-stop', 6.5, 246.0, 24.0, 95.0);
         if (engine.currentRoomId === 'porch') drawPorchInFront();
         if (engine.currentRoomId === 'school' && art('theatre-seats')) ctx.drawImage(art('theatre-seats'), 0, 315, 640, 45);
         if (engine.currentRoomId === 'studio' && engine.player.y < 336) drawRiderInFront();
-        if (engine.currentRoomId === 'toolwall' && engine.player.y < 340 && art('toolwall-front')) ctx.drawImage(art('toolwall-front'), 227.91, 257.34, 176.05, 96.56);
+        if (engine.currentRoomId === 'toolwall' && art('workshop-front', 'webp')) ctx.drawImage(art('workshop-front', 'webp'), 0, 0, 640, 360);
         const pieces = (IN_FRONT[engine.currentRoomId] || []).filter(([foot]) => engine.player.y < foot + 10);
         if (!pieces.length) return;
         ctx.save();
@@ -7292,12 +7276,6 @@
             ctx.fillStyle = g; ctx.fillRect(0, 0, 640, 360);
             const hop = time % 9, x = 112 + (hop < 6 ? Math.floor(hop) * 7 : (9 - hop) * 14), y = PIGEON_Y, d = hop < 6 ? 1 : -1, peck = Math.sin(time * 5) > 0.6 && hop < 6 ? 2 : 0;
             const pg = peck ? 1 : hop < 6 ? (hop % 1 < 0.35 ? 2 + Math.floor(hop) % 2 : 0) : 2 + Math.floor(time * 6) % 2; if (art('prop-pigeon')) { ctx.save(); ctx.translate(x, y); ctx.scale(d, 1); ctx.drawImage(art('prop-pigeon'), pg * 104, 0, 104, 72, -13, -17.5, 26, 18); ctx.restore(); }
-        },
-        toolwall() {
-            prop('marble-woman', 542.33, 140.16, 51.16, 124.69);
-            prop('stone-board', 158.6, 206.48, 53.72, 87.89); prop('family-relief', 329.53, 230.62, 82.79, 40.31); prop('horseshoes', 473.49, 99.61, 58.84, 17.81);
-            if (engine.player.y >= 340) drawCutHorses();
-            if (art('ruth-david-small')) ctx.drawImage(art('ruth-david-small'), 486.2, 74.4, 27.1, 20.3);
         },
         porch(time) {
             // Leaves come down, and a few run along the paving
@@ -9069,7 +9047,10 @@
             <p data-by="narrator">The thing that was too heavy to carry alone was never the stone.</p>
             <p data-by="narrator">You're forty. Good. That's about the age when a person starts to have something worth carrying. Don't do it by yourself.</p>
             <p class="bday-sign" data-by="narrator">Happy birthday.<br>Grandpa David</p>
-        `, 'Fold the letter', flags.gameComplete ? null : startCredits);
+        `, 'Fold the letter', flags.gameComplete ? null : () => sayLines([
+            [null, "The last things he made were horses. We found them when we opened his studio, with one leg in the air, ready to go."],
+            [null, "Maybe he was setting us on a journey."]
+        ], startCredits));
     }
 
     // The box at the end of an act, with a button that draws the line on the map.
