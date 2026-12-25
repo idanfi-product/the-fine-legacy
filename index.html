@@ -6572,6 +6572,7 @@
         if (engine.currentRoomId === 'scarsdale' && engine.player.y < 333) drawKerb(true);
         if (engine.currentRoomId === 'eilat' && engine.player.y < 340) drawBusStop();
         if (engine.currentRoomId === 'porch') drawPorchInFront();
+        if (engine.currentRoomId === 'school' && art('theatre-seats')) ctx.drawImage(art('theatre-seats'), 0, 315, 640, 45);
         if (engine.currentRoomId === 'studio' && engine.player.y < 336) drawRiderInFront();
         const pieces = (IN_FRONT[engine.currentRoomId] || []).filter(([foot]) => engine.player.y < foot + 10);
         if (!pieces.length) return;
@@ -6694,12 +6695,14 @@
         school(time) {
             // The class's own play, among the posters
             if (art('poster-crucible')) ctx.drawImage(art('poster-crucible'), 39.5, 95.5, 29.5, 43);
-            // The way out: a half-open door with daylight behind it
-            if (art('school-exit')) ctx.drawImage(art('school-exit'), 0, 75, 30, 190);
-            glow(14, 268, 46, '255, 250, 220', 0.28);
+            // The way out: a lit sign over the door
+            glow(15, 66, 26, '90, 255, 150', 0.3);
+            px(2, 60, 26, 12, '#0d3b22'); px(3, 61, 24, 10, '#1f9d55');
+            ctx.fillStyle = '#eafff1'; ctx.font = 'bold 8px Verdana, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText('EXIT', 15, 66.5); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
             const slide = engine.curtain = Math.max(0, Math.min(1, (engine.curtain || 0) + (flags.curtainOpen ? 0.012 : -1)));
             const lit = flags.curtainOpen ? 4 : flags.stageLight;
-            const stage = art('school-curtain', 'webp');
+            const stage = art('theatre-curtain', 'webp');
             if (slide > 0 && stage) ctx.drawImage(stage, 464 * Math.min(4, Math.floor(slide * 4.999)), 0, 464, 326, 204, 62, 232, 163);
             if (slide >= 1 && !flags.daniLetterTaken) { px(309, 212, 24, 15, '#6b4b2a'); px(309, 211, 24, 15, '#fbf3dc'); ctx.strokeStyle = '#b08d57'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(309, 211); ctx.lineTo(321, 219); ctx.lineTo(333, 211); ctx.stroke(); px(320, 217, 3, 3, '#b91c1c'); }
             if (lit >= 0) { ctx.save(); ctx.globalCompositeOperation = 'soft-light'; glow(320, 160, 170, LIGHT_COLOURS[lit], 0.95); ctx.restore(); glow(320, 170, 130, LIGHT_COLOURS[lit], 0.2); }
