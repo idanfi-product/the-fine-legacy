@@ -55,13 +55,13 @@
       "name": "Floor edge, north",
       "location": [
         16.0,
-        7.5
+        7.55
       ],
       "collision": {
         "shape": {
           "box": [
             32.0,
-            15.0
+            15.1
           ]
         },
         "group": "obstacle"

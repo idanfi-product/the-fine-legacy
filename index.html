@@ -1418,8 +1418,8 @@
                     id: 'wPot', name: "Clay Pot",
                     x: 475, y: 120, w: 59, h: 164, walkTo: { x: 500, y: 304 }, lean: true, defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': "A bamboo cane and some peacock feathers in a big clay pot. One of them is useful. The other is a peacock.",
-                        'Pick up': "I take a feather, fan myself like a king, and put it back.",
+                        'Look at': "Peacock feathers, in a pot with a bamboo cane. I think I know that peacock. He walks around the Dolphin Reef in Eilat as if he owns the beach.",
+                        'Pick up': "I take one, fan myself like a king, and put it back. If they're from the reef, somebody carried them the whole length of the country.",
                         'Push': "It makes a deep, round sound. There's still sand in the bottom."
                     }
                 },
@@ -3367,51 +3367,76 @@
             hotspots: [
                 {
                     id: 'eWhistle', name: 'Whistle', gone: () => flags.whistleTaken,
-                    x: 175, y: 174, w: 18, h: 32, walkTo: { x: 188, y: 312 }, lean: true, defaultVerb: 'Pick up',
+                    x: 163, y: 172, w: 19, h: 34, walkTo: { x: 178, y: 312 }, lean: true, defaultVerb: 'Pick up',
                     verbs: { 'Look at': 'A brass whistle on a nail.', 'Pick up': () => takeWhistle(), 'Use': () => takeWhistle(), 'Pull': () => takeWhistle() }
                 },
                 {
                     id: 'eBoard', name: 'Beach Board',
-                    x: 203, y: 238, w: 43, h: 47, walkTo: { x: 262, y: 314 }, defaultVerb: 'Look at',
+                    x: 186, y: 250, w: 43, h: 47, walkTo: { x: 246, y: 318 }, defaultVerb: 'Look at',
                     verbs: { 'Look at': () => readBeachBoard(), 'Use': () => readBeachBoard(), 'Open': () => readBeachBoard() }
                 },
                 {
                     id: 'ePath', name: 'Observatory Door',
-                    x: 108, y: 189, w: 73, h: 93, walkTo: { x: 158, y: 308 }, defaultVerb: 'Open',
+                    x: 98, y: 175, w: 64, h: 110, walkTo: { x: 146, y: 308 }, defaultVerb: 'Open',
                     verbs: {
-                        'Look at': () => flags.domeOpen ? 'The door is open, and the stairs go up to the dome.' : "A wooden door at the foot of the tower. It has no handle, only a brass hole with teeth in it.",
+                        'Look at': () => flags.domeOpen ? 'The door is open, and the stairs go up into the dark.' : "A wooden door at the foot of the tower. It has no handle, only a brass hole with teeth in it.",
                         'Open': () => climbToDome(), 'Use': () => climbToDome(), 'Push': () => climbToDome()
                     },
                     onItem: { brassPart: () => climbToDome(true), tools: 'Too small. All of them.' }
                 },
                 {
-                    id: 'eScope', name: 'Woven Dome', far: true,
-                    x: 58, y: 22, w: 150, h: 78, walkTo: { x: 150, y: 312 }, defaultVerb: 'Look at',
-                    verbs: { 'Look at': "A dome woven out of reeds, like a basket somebody turned upside down over the stars. And a telescope, looking out to see if they've noticed." }
+                    id: 'ePeacock', name: 'Peacock', far: true,
+                    get x() { return reefPeacock().x - 34; }, y: 268, w: 68, h: 54, get walkTo() { return { x: reefPeacock().x - 70, y: 322 }; }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "So it was you. Two of your feathers are in a pot in Grandpa's workshop.",
+                        'Talk to': "Grandpa says thank you for the feathers. ...He looks at me as if there had been an agreement.",
+                        'Pick up': "I take one step. He takes one step. We both know how this would end.",
+                        'Push': "He was here first. He has made that very clear."
+                    }
                 },
                 {
-                    id: 'eStairs', name: 'Wooden Stairs',
-                    x: 42, y: 120, w: 64, h: 166, walkTo: { x: 84, y: 310 }, lean: true, defaultVerb: 'Look at',
-                    verbs: { 'Look at': "Stairs up to the deck. There's a rope across them, and a sign: 'WET FEET OTHER WAY'. I look at my feet.", 'Use': "I get as far as the rope. It's a very polite rope. I come back down." }
+                    id: 'eScope', name: 'Reed Roof', far: true,
+                    x: 0, y: 43, w: 245, h: 50, walkTo: { x: 150, y: 312 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "A roof of reeds, like a haystack that went to sea. And a telescope peeking out of it, waiting for the stars." }
+                },
+                {
+                    id: 'eStairs', name: 'Ladder',
+                    x: 20, y: 106, w: 56, h: 124, walkTo: { x: 72, y: 310 }, lean: true, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "A ladder up to the deck. There's a sign on it: 'WET FEET OTHER WAY'. I look at my feet.", 'Use': "Two steps up, it says something in wood that I don't want to hear again. I come back down." }
                 },
                 {
                     id: 'eTower', name: 'Wooden Tower',
-                    x: 20, y: 98, w: 218, h: 188, walkTo: { x: 200, y: 312 }, lean: true, defaultVerb: 'Look at',
+                    x: 0, y: 92, w: 250, h: 194, walkTo: { x: 190, y: 312 }, lean: true, defaultVerb: 'Look at',
                     verbs: { 'Look at': "All of it standing in the sand on crooked wooden legs. Nobody has ever found a straight line in it. That's why I like it.", 'Push': "It creaks. It's not a complaint. It's more of a hello." }
                 },
                 {
+                    id: 'eLounger', name: 'Lounger',
+                    x: 432, y: 261, w: 77, h: 38, walkTo: { x: 424, y: 314 }, defaultVerb: 'Use',
+                    verbs: { 'Look at': "The best seat in the country. There's always a towel on it, and it's never yours.", 'Use': "I lie down for one minute. The peacock comes to check my ticket. I get up.", 'Pick up': 'It stays where the shade is. So would I.' }
+                },
+                {
+                    id: 'eShade', name: 'Straw Sunshade', far: true,
+                    x: 447, y: 199, w: 126, h: 40, also: { x: 508, y: 238, w: 12, h: 60 }, walkTo: { x: 500, y: 314 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "A straw hat for people who forgot theirs." }
+                },
+                {
+                    id: 'ePier', name: 'Floating Pier',
+                    x: 539, y: 236, w: 101, h: 62, walkTo: { x: 552, y: 312 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "The floating pier. You lie on your stomach at the end and wait. Sooner or later somebody grey comes by to look at you.", 'Use': "I walk out and lie down at the end. A dolphin goes by underneath, on his side, looking up. For a while neither of us has anywhere to be." }
+                },
+                {
                     id: 'eNet', name: 'Net with Floats', far: true,
-                    x: 236, y: 205, w: 404, h: 22, walkTo: { x: 420, y: 312 }, defaultVerb: 'Look at',
+                    x: 236, y: 208, w: 90, h: 20, also: { x: 326, y: 196, w: 121, h: 18 }, walkTo: { x: 380, y: 314 }, defaultVerb: 'Look at',
                     verbs: { 'Look at': "A net, with a row of white floats along it. The dolphins know where the way out is. They go, and they come back. I've always loved that.", 'Pull': "That's not my net to pull." }
                 },
                 {
-                    id: 'eRaft', name: 'Floating Platforms', far: true,
-                    x: 394, y: 184, w: 52, h: 21, also: { x: 547, y: 187, w: 37, h: 17 }, walkTo: { x: 420, y: 312 }, defaultVerb: 'Look at',
-                    verbs: { 'Look at': 'Two little platforms with straw hats on, going nowhere, very slowly.' }
+                    id: 'eRaft', name: 'Straw Roofs', far: true,
+                    x: 246, y: 159, w: 124, h: 22, walkTo: { x: 330, y: 314 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': 'Little straw roofs, far out on the water. From here they look like three people waiting for a bus.' }
                 },
                 {
                     id: 'eHills', name: 'Mountains', far: true,
-                    x: 226, y: 134, w: 414, h: 52, walkTo: { x: 420, y: 312 }, defaultVerb: 'Look at',
+                    x: 236, y: 132, w: 404, h: 42, walkTo: { x: 420, y: 314 }, defaultVerb: 'Look at',
                     verbs: {
                         'Look at': "I gave Idan a mountain for his 30th birthday. All he did was make me a game for my 40th. What a brother.",
                         'Use': "We climbed it together, and there were greetings from the whole family planted all along the way. That's how you get people up a mountain.",
@@ -3421,7 +3446,7 @@
                 },
                 {
                     id: 'eSea', name: 'The Sea',
-                    x: 240, y: 186, w: 400, h: 108, walkTo: { x: 420, y: 312 }, defaultVerb: 'Look at',
+                    x: 236, y: 174, w: 404, h: 128, walkTo: { x: 476, y: 314 }, defaultVerb: 'Look at',
                     verbs: {
                         'Look at': () => flags.lensFound ? 'A fin, a splash, and what I can only call a wink.' : 'The Red Sea, which is blue. Now and then a fin goes by, and something glass glints next to it.',
                         'Use': () => callDolphin(), 'Talk to': () => { if (flags.lensFound) { sayLines([['dolphin', 'Eee-ee-ee!'], [null, 'Same to you!']]); return null; } return 'I shout hello. A fin turns round, waits, and goes away.'; },
@@ -4730,10 +4755,12 @@
             [null, "And I know those stones. That's Grandpa's window."]
         ],
         eilat: [
+            [null, "The bus stopped at Mitzpe Ramon for ten minutes, and left at sunrise."],
             [null, "The Dolphin Reef. If anybody ever asks me where I'd like to be, I say here, before they've finished asking."],
             [null, "We came here all the time when we were young, the whole family. Now I come with Reut and the kids, and I still run the last bit."]
         ],
         observatory: [
+            [null, "I stopped on every step to look at the sea, so by the time I'm at the top, the stars are out."],
             [null, "The observatory. It's cool and dark, and it smells of oil and old brass."],
             [null, 'Grandpa stood here once, looking up. I can just tell.']
         ]
@@ -5643,6 +5670,24 @@
             return null;
         }
         return enterRoom('observatory');
+    }
+
+    // --- The peacock at the reef: he walks up and down the sand, pecks, and now and then opens his tail ---
+    function reefPeacock() {
+        const t = (performance.now() / 1000) % 34, a = 330, b = 566;
+        if (t < 11) return { x: a + (b - a) * t / 11, dir: 1, pose: 1 + Math.floor(t * 3) % 2 };
+        if (t < 14) return { x: b, dir: 1, pose: t % 1 < 0.5 ? 3 : 0 };
+        if (t < 18) return { x: b, dir: 1, pose: 'fan' };
+        if (t < 29) return { x: b - (b - a) * (t - 18) / 11, dir: -1, pose: 1 + Math.floor(t * 3) % 2 };
+        return { x: a, dir: -1, pose: t % 1.4 < 0.6 ? 3 : 0 };
+    }
+    function drawReefPeacock() {
+        const p = reefPeacock(), feet = 324;
+        ctx.fillStyle = 'rgba(70, 45, 20, 0.22)'; ctx.beginPath(); ctx.ellipse(p.x, feet, 16, 2.6, 0, 0, 7); ctx.fill();
+        if (p.pose === 'fan') { prop('peacock-fan', p.x - 35, feet - 55.2, 70, 55.5); return; }
+        const img = art('prop-peacock-frames');
+        if (!img) return;
+        ctx.save(); ctx.translate(p.x, feet - 38.4); ctx.scale(p.dir, 1); ctx.drawImage(img, 292 * p.pose, 0, 292, 156, -36.5, 0, 73, 39); ctx.restore();
     }
 
     // --- Mitzpe Ramon ---
@@ -6874,7 +6919,7 @@
         const img = art('prop-' + name);
         if (img) ctx.drawImage(img, ...place);
     }
-    for (const name of 'arrivals-board marble-woman reef-door-open beach-rules bus-stop clay-horse cut-horses desk-bare desk-gear desk-lamp desk-lens dial dial-needle dolphin-fin envelope exit-sign family-relief film-tin hatch-green hoist-control horseshoes lemon nail newspaper photo-frame pigeon popcorn-box sheet-notes sheet-plan sheet-script sheet-yearbook station-wall sticker sticky-note stone-board street-note tape-player tape-player-open timetable whistle'.split(' ')) art('prop-' + name);
+    for (const name of 'arrivals-board marble-woman reef-door-open-2 peacock-frames peacock-fan beach-rules bus-stop clay-horse cut-horses desk-bare desk-gear desk-lamp desk-lens dial dial-needle dolphin-fin envelope exit-sign family-relief film-tin hatch-green hoist-control horseshoes lemon nail newspaper photo-frame pigeon popcorn-box sheet-notes sheet-plan sheet-script sheet-yearbook station-wall sticker sticky-note stone-board street-note tape-player tape-player-open timetable whistle'.split(' ')) art('prop-' + name);
 
     // OBJECT ANIMATION. Everything here only looks at flags, never sets them, so no puzzle or save
     // can depend on it. Someone who arrives later, or loads a save, sees only the end.
@@ -7041,6 +7086,7 @@
     function drawPiecesInFront() {
         if (engine.currentRoomId === 'toolwall' && engine.player.y < 340) drawCutHorses();
         if (engine.currentRoomId === 'scarsdale' && engine.player.y < 333) drawKerb(true);
+        if (engine.currentRoomId === 'eilat' && engine.player.y < 324) drawReefPeacock();
         if (['eilat', 'ramon'].includes(engine.currentRoomId) && engine.player.y < 340) prop('bus-stop', 6.5, 246.0, 24.0, 95.0);
         if (engine.currentRoomId === 'porch') drawPorchInFront();
         if (engine.currentRoomId === 'school' && art('theatre-seats')) ctx.drawImage(art('theatre-seats'), 0, 315, 640, 45);
@@ -7335,25 +7381,23 @@
             prop('bus-stop', 6.5, 246.0, 24.0, 95.0);
         },
         eilat(time) {
-            for (let i = 0; i < 40; i++) { const a = Math.sin(time * 1.5 + i * 1.9); if (a > 0) px(300 + (i * 61) % 330, 230 + (i * 23) % 50, 5 + (i % 4) * 2, 1, `rgba(190, 240, 255, ${a * 0.45})`); }
-            for (let i = 0; i < 14; i++) { const a = Math.sin(time * 2 + i * 2.3); if (a > 0) px(242 + (i * 7) % 18, 229 + i * 2.8, 8, 1.2, `rgba(255, 226, 150, ${a * 0.8})`); }
-            for (const [x, y] of [[35, 90], [208, 168]]) glow(x, y, 24, '255, 205, 110', 0.4 + 0.07 * Math.sin(time * 5 + x));
-            glow(134, 96, 44, '255, 205, 120', 0.12);
-            for (let i = 0; i < 9; i++) { const a = Math.sin(time * 1.2 + i * 2.1); if (a > 0) px([69, 171, 240, 255, 352, 391, 494, 550, 503][i], [13, 16, 26, 35, 25, 27, 38, 21, 9][i], 1.5, 1.5, `rgba(255, 255, 255, ${a})`); }
-            if (flags.domeOpen) { prop('reef-door-open', 121, 197, 46, 79); glow(157, 208, 18, '255, 205, 110', 0.35 + 0.06 * Math.sin(time * 4)); }
-            if (!flags.whistleTaken) { prop('whistle', 179.75, 176.0, 8.5, 28.0); }
+            // Sun on clear water
+            for (let i = 0; i < 46; i++) { const a = Math.sin(time * 1.6 + i * 1.9), y = 184 + (i * 23) % 84; if (a > 0) px(340 + (i * 61) % 290, y, 3 + (y - 180) / 18, 1, `rgba(255, 255, 255, ${a * 0.6})`); }
+            if (flags.domeOpen) { prop('reef-door-open-2', 108, 185, 43.5, 88); glow(142, 200, 16, '255, 205, 110', 0.35 + 0.06 * Math.sin(time * 4)); }
+            if (!flags.whistleTaken) { prop('whistle', 168.25, 175.5, 8.5, 28.0); }
             // The beach rules, and the bus stop
-            prop('beach-rules', 203, 238.0, 43.0, 47.0); prop('bus-stop', 6.5, 246.0, 24.0, 95.0);
+            prop('beach-rules', 186, 250.0, 43.0, 47.0); prop('bus-stop', 6.5, 246.0, 24.0, 95.0);
+            if (engine.player.y >= 324) drawReefPeacock();
             // He jumps every time flags.dolphinJump goes up
             const jumps = flags.dolphinJump || 0, d = engine.dolphin || (engine.dolphin = { seen: jumps, at: -9 });
             if (jumps !== d.seen) { d.seen = jumps; d.at = time; }
             const q = (time - d.at) / 1.7;
             if (q >= 0 && q < 1) {
-                const x = 462 + q * 130, y = 262 - Math.sin(q * Math.PI) * 74, fish = art('dolphin');
-                if (fish) { ctx.save(); ctx.beginPath(); ctx.rect(280, 0, 360, 248); ctx.clip(); ctx.drawImage(fish, 144 * Math.min(3, Math.floor(q * 4)), 0, 144, 128, x - 36, y - 32, 72, 64); ctx.restore(); }
+                const x = 340 + q * 76, y = 270 - Math.sin(q * Math.PI) * 78, fish = art('dolphin');
+                if (fish) { ctx.save(); ctx.beginPath(); ctx.rect(280, 0, 360, 258); ctx.clip(); ctx.drawImage(fish, 144 * Math.min(3, Math.floor(q * 4)), 0, 144, 128, x - 36, y - 32, 72, 64); ctx.restore(); }
             }
-            if (q >= 0 && q < 1.3) for (const [sx, s] of [[464, q], [590, q - 0.95]]) if (s > 0 && s < 0.35) for (let i = 0; i < 9; i++) px(sx + (i - 4) * s * 34, 246 - Math.sin(s / 0.35 * Math.PI) * (6 + (i * 5) % 14), 2, 3, '#dbeafe');
-            if (!flags.lensFound && q > 1.3 && time % 6 < 2.6) { const x = 320 + (time % 6) * 44; prop('dolphin-fin', x - 14, 232.5, 46.0, 17.5);  }
+            if (q >= 0 && q < 1.3) for (const [sx, s] of [[342, q], [414, q - 0.95]]) if (s > 0 && s < 0.35) for (let i = 0; i < 9; i++) px(sx + (i - 4) * s * 34, 257 - Math.sin(s / 0.35 * Math.PI) * (6 + (i * 5) % 14), 2, 3, '#dbeafe');
+            if (!flags.lensFound && q > 1.3 && time % 6 < 2.6) { const x = 330 + (time % 6) * 26; prop('dolphin-fin', x - 14, 240, 46.0, 17.5);  }
         },
         observatory(time) {
             for (let i = 0; i < 26; i++) { const x = 262 + (i * 71) % 120, y = 8 + (i * 37) % 64; const s = i % 4 ? 1.8 : 2.8; px(x, y, s, s, `rgba(255, 255, 255, ${0.5 + 0.5 * Math.sin(time * 2.4 + i * 1.7)})`); }
