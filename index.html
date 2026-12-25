@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>The Fine Legacy</title>
-    <link rel="stylesheet" href="ui.css?v=1234">
+    <link rel="stylesheet" href="ui.css?v=1235">
 </head>
 <body>
 
@@ -936,6 +936,7 @@
                             : 'Pale porous limestone with deep, hollow eyes. They never quite matched.',
                         'Pick up': () => takeKeyFromMask(),
                         'Use': () => takeKeyFromMask(),
+                        'Open': () => takeKeyFromMask(),
                         'Push': 'It weighs more than a car.',
                         'Pull': 'It weighs more than a car.',
                         'Talk to': () => flags.keyTaken ? 'The mask has nothing more to say.' : 'I look it in the eye. It looks back.'
@@ -1303,7 +1304,7 @@
                     x: 101, y: 72, w: 78, h: 68, walkTo: { x: 206, y: 286 }, defaultVerb: 'Look at',
                     verbs: {
                         'Look at': () => flags.hazelNoteFound
-                            ? 'David, Hazel and Arthur, squinting into the sun. It hangs straight in my heart, if not on the wall.'
+                            ? 'David, Hazel and Arthur, squinting into the sun. It looks happier on the floor.'
                             : "Three young people squinting into the sun: David, his cousin Hazel, and his best friend Arthur. The frame hangs crooked.",
                         'Pick up': () => takeHazelNote(), 'Pull': () => takeHazelNote(), 'Push': () => takeHazelNote(),
                         'Open': () => takeHazelNote(), 'Use': () => takeHazelNote()
@@ -1464,7 +1465,7 @@
                     x: 328, y: 198, w: 46, h: 16, walkTo: { x: 350, y: 222 }, defaultVerb: 'Look at',
                     verbs: {
                         'Look at': () => flags.planFound
-                            ? "The middle step is back in place. You'd never know. Well, I'd know."
+                            ? "The middle step, lifted. A step with a secret underneath, for all those years."
                             : 'Three stone steps. Somebody has mended the middle one.',
                         'Open': () => liftStep(false), 'Pull': () => liftStep(false), 'Pick up': () => liftStep(false), 'Use': () => liftStep(false),
                         'Push': 'It wobbles. Just a little.'
@@ -3788,7 +3789,7 @@
     };
 
     function takeHazelNote() {
-        if (flags.hazelNoteFound) return "I straighten the frame. It swings back. It likes being crooked.";
+        if (flags.hazelNoteFound) return "I'll leave it down here. It has been through enough today.";
         flags.hazelNoteFound = true;
         addItem('hazelNote');
         return "I lift the frame off its nail. There's a note taped to the back, in neat blue handwriting. It's from Hazel.";
@@ -8529,7 +8530,10 @@
         ctx.drawImage(sheet, f * fw, 0, fw, sheet.naturalHeight, c.x, c.y, c.w, c.h);
     }
 
-    function drawRide() {
+    // Fetched early, so the taxi is already standing there when he arrives
+    setTimeout(() => { art('cab-street'); art('cab-farm'); }, 3000);
+
+    function drawCabRide() {
         const t = engine.journey.time, road = art('cab-ride', 'webp'), car = art('cab-drive');
         ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 640, 360);
         if (!road || !car) return;
@@ -8560,7 +8564,7 @@
 
     function drawJourney() {
         const j = engine.journey;
-        if (j.ride) { drawRide(); return; }
+        if (j.ride) { drawCabRide(); return; }
         const progress = smooth((j.time - JOURNEY_LEAD) / j.travel);
         const reach = progress * j.length;
         const tip = j.curve.find(p => p.at >= reach) || j.b;
@@ -9261,6 +9265,6 @@
     }
 })();
 </script>
-<script src="ui.js?v=1233"></script>
+<script src="ui.js?v=1237"></script>
 </body>
 </html>

@@ -372,18 +372,82 @@
 
         // =================================================================
         // LOOK AROUND: every clickable thing, named. Also works by keyboard.
+        // Where the names don't all fit, each press shows another group of them.
         // =================================================================
+        let group = 0;
+        const isWay = (name) => /\b(exit|way|doors?|hall|entrance|gate|arch|stairs?|staircase|steps?|street|bus|train|taxi|back)\b/i.test(name) && !/^(name|note) |window/i.test(name);
+
+        // A visible part of a thing, near its middle (others may lie on top).
+        function visiblePart(s) {
+            const tries = [[.5, .5], [.5, .3], [.5, .7], [.3, .5], [.7, .5], [.2, .2], [.8, .2], [.2, .8], [.8, .8]];
+            for (let i = 0; i < 144; i++) tries.push([(i % 12 + .5) / 12, (Math.floor(i / 12) + .5) / 12]);
+            for (const part of [s, s.also]) for (const [a, b] of part ? tries : []) {
+                const x = part.x + part.w * a;
+                const y = part.y + part.h * b;
+                if (x > 8 && x < 632 && y > 8 && y < 352 && game.findHotspotAt({ x, y }) === s) return { x, y };
+            }
+            return null;
+        }
+
+        // Fill one group after another: a mark joins if its name has a free place in the picture
+        // and a finger can tell it from the others.
+        function groupsOf(marks, most) {
+            const hits = (a, b) => a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t;
+            const groups = [];
+            let left = marks;
+            while (left.length) {
+                const taken = [];
+                const here = [];
+                const later = [];
+                for (const m of left) {
+                    const { x, y, w, h } = m;
+                    const inside = Math.max(view.x + 2 - x, Math.min(view.x + view.w - 2 - w - x, -w / 2));
+                    const dot = { l: x - 8, t: y - 8, r: x + 8, b: y + 8 };
+                    const at = here.length < most && !here.some(o => Math.abs(o.m.x - x) < 36 && Math.abs(o.m.y - y) < 36) && !taken.some(o => hits(o, dot)) &&
+                        [[12, -h / 2], [-w - 12, -h / 2], [inside, 12], [inside, -h - 12], [10, 6], [10, -h - 6], [-w - 10, 6], [-w - 10, -h - 6]].find(([dx, dy]) => {
+                            const box = { l: x + dx, t: y + dy, r: x + dx + w, b: y + dy + h };
+                            return box.l >= view.x + 2 && box.t >= view.y + 2 && box.r <= view.x + view.w - 2 && box.b <= view.y + view.h - 2 && !taken.some(o => hits(o, box));
+                        });
+                    if (!at) { later.push(m); continue; }
+                    here.push({ m, at });
+                    taken.push(dot, { l: x + at[0], t: y + at[1], r: x + at[0] + w, b: y + at[1] + h });
+                }
+                if (!here.length) here.push({ m: later.shift(), at: [12, 12] });
+                groups.push(here);
+                left = later;
+            }
+            return groups;
+        }
+
+        // The ways out come first, the rest in no special order. Of many orders, take the one with
+        // the fewest groups, as equal as can be: a last group of one or two would look like a hint, and so
+        // would a group of only useful things. `plain` things have nothing but words to say.
+        function bestGroups(marks) {
+            const ways = marks.filter(m => m.way);
+            let best = null;
+            let seed = 7;
+            const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+            for (let i = 0; i < 80; i++) {
+                const rest = marks.filter(m => !m.way).map(m => [random(), m]).sort((a, b) => a[0] - b[0]).map(r => r[1]);
+                const loose = groupsOf([...ways, ...rest], Infinity);
+                const even = Math.ceil(marks.length / loose.length);
+                for (const groups of [loose, groupsOf([...ways, ...rest], even), groupsOf([...ways, ...rest], even + 1)]) {
+                    const plain = groups.map(g => g.filter(({ m }) => m.plain).length / g.length);
+                    const score = groups.length * 100 + 4 * (Math.max(...groups.map(g => g.length)) - Math.min(...groups.map(g => g.length))) + 40 * (Math.max(...plain) - Math.min(...plain))
+                        + 15 * plain.filter(p => p === 0 || p === 1).length;
+                    if (!best || score < best.score) best = { score, groups };
+                }
+                if (best.groups.length === 1) break;
+            }
+            return best ? best.groups : [];
+        }
+
         function showSpots() {
             spots.innerHTML = '';
+            spots.hidden = false;
             const marks = [];
             for (const s of ROOMS[engine.currentRoomId].hotspots) {
-                // A visible part of the spot, near its middle (others may lie on top).
-                let at = null;
-                for (const [a, b] of [[.5, .5], [.5, .3], [.5, .7], [.3, .5], [.7, .5], [.2, .2], [.8, .2], [.2, .8], [.8, .8]]) {
-                    const x = s.x + s.w * a;
-                    const y = s.y + s.h * b;
-                    if (x > 8 && x < 632 && y > 8 && y < 352 && game.findHotspotAt({ x, y }) === s) { at = { x, y }; break; }
-                }
+                const at = visiblePart(s);
                 if (!at) continue;
                 const x = view.x + at.x / 640 * view.w;
                 const y = view.y + at.y / 360 * view.h;
@@ -391,25 +455,45 @@
                 b.style.left = x + 'px';
                 b.style.top = y + 'px';
                 for (const type of ['pointerenter', 'focus']) b.addEventListener(type, () => { engine.hoveredSpot = s; game.updateSentenceBar(); });
-                marks.push({ tag: add(b, 'span', { className: 'tag', textContent: s.name }), x, y });
+                const tag = add(b, 'span', { className: 'tag', textContent: s.name });
+                // A name on two lines is only as wide as its longer line, so it stands close to its mark.
+                const words = document.createRange();
+                words.selectNodeContents(tag);
+                const pad = parseFloat(getComputedStyle(tag).paddingLeft);
+                tag.style.boxSizing = 'border-box';
+                tag.style.width = Math.ceil(words.getBoundingClientRect().width + pad * 2) + 1 + 'px';
+                marks.push({ b, tag, x, y, w: tag.offsetWidth, h: tag.offsetHeight, way: isWay(s.name),
+                    plain: !s.onItem && !Object.values(s.verbs || {}).some(v => typeof v === 'function') });
             }
-            spots.hidden = false;
+            const groups = bestGroups(marks);
+            group = Math.min(group, Math.max(0, groups.length - 1));
+            groups.forEach((g, i) => g.forEach(({ m, at }) => {
+                if (i !== group) { m.b.remove(); return; }
+                m.tag.style.transform = `translate(${at[0]}px, ${at[1]}px)`;
+            }));
+            spots.dataset.groups = groups.length;
             lookBtn.classList.add('on');
-            placeTags(marks, wrap.clientWidth, wrap.clientHeight);
+            lookBtn.textContent = groups.length > 1 ? `Look around ${group + 1}/${groups.length}` : 'Look around';
         }
 
         function hideSpots() {
             if (spots.hidden) return;
             spots.hidden = true;
             spots.innerHTML = '';
+            group = 0;
             lookBtn.classList.remove('on');
+            lookBtn.textContent = 'Look around';
             engine.hoveredSpot = null;
             game.updateSentenceBar();
         }
 
         function toggleSpots() {
-            if (spots.hidden && canOpen()) showSpots();
-            else hideSpots();
+            if (spots.hidden) { if (canOpen()) showSpots(); return; }
+            if (group + 1 >= Number(spots.dataset.groups)) { hideSpots(); return; }
+            group++;
+            engine.hoveredSpot = null;
+            showSpots();
+            game.updateSentenceBar();
         }
 
         // =================================================================
@@ -507,7 +591,7 @@
                     <li>Some machines need a second thing in the picture: choose <b class="verb">Use</b>, the machine, then the other thing.</li>
                     <li>To do more, choose <b class="verb">a word in the panel</b> first: <b class="verb">Open</b>, then the crate.</li>
                     <li><b>Your bag</b> is next to the words. ${Tap} an item, then the thing to use it on. ${Tap} the item twice to look at it.</li>
-                    <li><b>Look around</b> names everything in the picture. <b>Hint</b> helps when you're stuck.</li>
+                    <li><b>Look around</b> names everything in the picture. Press it again for more names. <b>Hint</b> helps when you're stuck.</li>
                     ${keys}
                     <li>The game saves by itself, and a wrong try never ends it.</li>
                 </ul>

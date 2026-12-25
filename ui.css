@@ -228,6 +228,7 @@ canvas#game-canvas {
     top: 50%;
     width: max-content;
     max-width: calc(var(--say) * 90);
+    text-wrap: balance;
     padding: var(--say);
     color: #fff;
     text-align: center;
