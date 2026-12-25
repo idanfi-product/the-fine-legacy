@@ -453,7 +453,7 @@
             label: 'Flat Key',
             name: 'Flat Key',
             icon: 'brasskey',
-            verbs: { 'Look at': "A brass door key on a loop of string. The tag says: 'Hazel's. Do not lose. D.'" }
+            verbs: { 'Look at': "A brass door key on a loop of string. The tag says: 'Mother's. Do not lose. D.'" }
         },
         hazelNote: {
             label: "Hazel's Note",
@@ -741,7 +741,7 @@
                     walkTo: { x: 272, y: 282 }, far: true,
                     defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': 'The sign reads "הפסל דוד פיין": The Sculptor David Fine. Grandpa came here from South Africa in 1948. Everybody called him the Stone Man.',
+                        'Look at': 'The sign reads "הפסל דוד פיין": The Sculptor David Fine. Grandpa came here from South Africa in 1948, and met Grandma Ruth, who was in the Palmach. Everybody called him the Stone Man.',
                         'Pick up': "It's bolted to the fence."
                     }
                 },
@@ -1299,7 +1299,7 @@
                 {
                     id: 'kBalcony', name: 'Balcony',
                     x: 44, y: 0, w: 218, h: 178, walkTo: { x: 160, y: 336 }, defaultVerb: 'Look at',
-                    verbs: { 'Look at': "Grandpa's journal says everything he couldn't carry stayed here with Hazel. I wonder if she stood up there to wave.", 'Talk to': "I wave. The pigeon doesn't wave back." }
+                    verbs: { 'Look at': "Grandpa's journal says everything he couldn't carry stayed here with his mother. I wonder if she stood up there to wave.", 'Talk to': "I wave. The pigeon doesn't wave back." }
                 },
                 {
                     id: 'kWindows', name: 'Steel Windows',
@@ -1340,9 +1340,7 @@
                     id: 'familyPhoto', name: 'Photograph',
                     x: 101, y: 72, w: 78, h: 68, walkTo: { x: 206, y: 286 }, defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': () => flags.hazelNoteFound
-                            ? 'David, Hazel and Arthur, squinting into the sun. It looks happier on the floor.'
-                            : "Three young people squinting into the sun: David, his cousin Hazel, and his best friend Arthur. The frame hangs crooked.",
+                        'Look at': () => lookAtFamily(),
                         'Pick up': () => takeHazelNote(), 'Pull': () => takeHazelNote(), 'Push': () => takeHazelNote(),
                         'Open': () => takeHazelNote(), 'Use': () => takeHazelNote()
                     }
@@ -1373,7 +1371,7 @@
                     id: 'easel', name: 'Easel',
                     x: 4, y: 120, w: 50, h: 152, walkTo: { x: 50, y: 290 }, defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': "A small landscape, half finished: red hills and an orange sun. 'A.G.' in the corner. Arthur was a painter.",
+                        'Look at': "A small landscape, half finished: red hills and an orange sun. 'A.G.' in the corner. Arthur was a painter, and he must have left this on a visit.",
                         'Pick up': "The paint's been dry for decades, but I still don't dare touch it."
                     }
                 },
@@ -1519,7 +1517,7 @@
                         'Look at': () => { sayLines([
                             [null, 'Hazel and Arthur lived here in the early 1960s. To the neighbours: a young family with a painter for a father. Behind the curtains: the leaders of the struggle against apartheid.'],
                             [null, 'When the police came, Hazel was the only one who asked to see their warrant. Then she took Arthur his supper, and told them it was his right to eat.'],
-                            [null, 'They locked her up for three months, away from her boys. She hardly ever spoke about it. So I will.']
+                            [null, 'They locked her up for three months, away from her boys. Miriam, Grandpa\'s sister, looked after them. Hazel hardly ever spoke about it. So I will.']
                         ]); },
                         'Open': "The house is a museum now. I'd rather not go in with sculptor's dust on my shoes."
                     }
@@ -4013,6 +4011,17 @@
         3: 'I lean on it, in case it was only stiff. It was only locked.'
     };
 
+    function lookAtFamily() {
+        const picture = () => showPaper(`<img src="assets/family-photo.webp" alt="Hilda, David, Basil and Miriam Fine, in their best clothes" style="display:block;width:auto;max-width:100%;max-height:46vh;margin:0 auto 10px">
+            <p data-by="narrator" style="text-align:center">Kilkenny Court. Hilda, David, Basil and Miriam.</p>`, 'Put it back', null, '#e9dfc8');
+        if (flags.hazelNoteFound) { picture(); return null; }
+        sayLines([
+            [null, 'The people who lived here. My great-grandmother Hilda, with Miriam, David and Basil, all in their best clothes.'],
+            [null, "Grandpa is the tall one at the back. The frame hangs crooked. He'd have fixed that."]
+        ], picture);
+        return null;
+    }
+
     function takeHazelNote() {
         if (flags.hazelNoteFound) return "I'll leave it down here. It has been through enough today.";
         flags.hazelNoteFound = true;
@@ -4265,7 +4274,7 @@
             [null, 'The study. The fish are still swimming.']
         ],
         kilkennystreet: [
-            [null, "Kilkenny Court. In Grandpa's journal it's only a name. I'd imagined something smaller."],
+            [null, "Kilkenny Court. My great-grandmother Hilda lived here, with Miriam, David and Basil."],
             [null, "This is how it looks today. He walked down those steps with one stone, and now somebody has come back up."]
         ],
         porch: [
@@ -6611,8 +6620,10 @@
 
     const LATER_FX = {
         kilkenny(time) {
+            // The family, in the frame on the wall
+            if (!flags.hazelNoteFound && art('kilkenny-family')) ctx.drawImage(art('kilkenny-family'), 112, 83, 55, 45);
             // The photograph comes off its nail and is set down
-            const down = sinceIt('kilkenny-2-photo-off', flags.hazelNoteFound, time), photo = art('kilkenny-2-photo-frames');
+            const down = sinceIt('kilkenny-2-photo-off', flags.hazelNoteFound, time), photo = art('kilkenny-family-frames');
             if (down < 1 && photo) {
                 const [i, k, from, to] = down < 0.3 ? [0, down / 0.3, [139.4, 105.4], [139, 99]] : down < 0.8 ? [1, (down - 0.3) / 0.5, [139, 99], [170, 200]] : [2, (down - 0.8) / 0.2, [170, 200], [182, 248]];
                 ctx.drawImage(photo, i * 184, 0, 184, 148, from[0] + (to[0] - from[0]) * k - 46, from[1] + (to[1] - from[1]) * k - 37, 92, 74);
@@ -8385,10 +8396,11 @@
         flags.journalRead = true;
         showPaper(`
             <div class="bday-front">D. FINE - JOHANNESBURG, 1948</div>
-            <p data-by="narrator">The crate is packed. This book, a map, and one stone, because Arthur says a sculptor who travels without a stone is only a tourist.</p>
-            <p data-by="narrator">My cousin Hazel cried at the station, and then told me my shirt was wrong. Arthur, my best friend in the world, is coming with me, to a kibbutz called Ma'ayan Baruch at the very top of the map. He has packed four paintbrushes and no socks.</p>
-            <p data-by="narrator">Everything I couldn't carry is with Hazel at Kilkenny Court.</p>
-            <p data-by="narrator"><em>In pencil, before I nailed it all up again:</em> I kept Hazel's key. It is with somebody who has never once put his arms down, and he won't give it up for nothing.</p>
+            <p data-by="narrator">The crate is packed, and it goes by sea. This book, a map, and one stone, because Arthur says a sculptor who travels without a stone is only a tourist.</p>
+            <p data-by="narrator">Arthur and I go by air, in an old bomber with seats bolted into it. Arthur is my best friend in the world. He has packed four paintbrushes and no socks. We are going to a kibbutz called Ma'ayan Baruch, at the very top of the map.</p>
+            <p data-by="narrator">My cousin Hazel cried, and then told me my shirt was wrong.</p>
+            <p data-by="narrator">Everything I couldn't carry is at Kilkenny Court, with Mother, Miriam and Basil.</p>
+            <p data-by="narrator"><em>In pencil, before I nailed it all up again:</em> I kept Mother's key. It is with somebody who has never once put his arms down, and he won't give it up for nothing.</p>
         `, 'Close the journal', null, '#efe6cf');
     }
 
@@ -8397,6 +8409,7 @@
             <p data-by="narrator"><em>David,</em></p>
             <p data-by="narrator">Arthur still writes to you, in his "secret ink". He is a grown man. Last week he read one over to himself at the kitchen table, and we nearly lost the curtains.</p>
             <p data-by="narrator">And he still hides things the way he did as a boy. I have lost two pairs of earrings. Both times I looked in the whole house, and both times I was standing on them.</p>
+            <p data-by="narrator">So I am leaving this at your mother's, behind the photograph, for your next visit. Arthur never looks behind things.</p>
             <p data-by="narrator">Yes, I married him. Stop laughing.</p>
             <p class="bday-sign" data-by="narrator">Your cousin,<br>Hazel</p>
         `, 'Fold the note', null, '#e4dcf6');
@@ -8408,7 +8421,7 @@
             <p data-by="narrator"><em>David, old friend,</em></p>
             <p data-by="narrator">We've moved to a farm called Liliesleaf, out in Rivonia. Hazel has a veranda, I have a shed, and we have rather a lot of guests. I can't write down who.</p>
             <p data-by="narrator">If things go wrong I'll need a way out, and you are the one I'd trust with it. We have crossed the world together once already. I have put our plan somewhere at the house. Hazel will tell you what I am like.</p>
-            <p data-by="narrator">There is a lock on the shed now, and I can never remember numbers. So it is the year you and I sailed off with one stone and no socks. I find I think about that a good deal.</p>
+            <p data-by="narrator">There is a lock on the shed now, and I can never remember numbers. So it is the year you and I flew off with one stone and no socks. I find I think about that a good deal.</p>
             <p class="bday-sign" data-by="narrator">Arthur</p>
         `, 'Fold the letter');
     }
