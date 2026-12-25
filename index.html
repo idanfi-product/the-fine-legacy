@@ -403,8 +403,8 @@
             verbs: { 'Look at': "Picture and sound, joined at last." }
         },
         contacts: {
-            label: 'Address', name: 'Scarsdale Address', icon: 'note',
-            verbs: { 'Look at': "'Scarsdale, the yellow house on Wynmore Road. The school things are in the study.'" }
+            label: 'Study Key', name: 'Study Key', icon: 'key',
+            verbs: { 'Look at': "A small key, with one line from Dani: 'Scarsdale, the study. Turn it twice.'" }
         },
         badge: {
             label: 'Badge', name: 'Heathcote Badge', icon: 'badge',
@@ -3057,6 +3057,23 @@
                     verbs: { 'Look at': () => readFridge(), 'Open': 'Everything in its place, and eleven kinds of mustard. New York.', 'Use': () => readFridge(), 'Pick up': () => readFridge() }
                 },
                 {
+                    id: 'aTurntable', name: "Turntable",
+                    x: 430, y: 162, w: 50, h: 20, walkTo: { x: 490, y: 286 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A turntable. The needle is parked, and the arm is as straight as everything else in here.",
+                        'Use': "I turn it with one finger. It plays the sound of one finger.",
+                        'Pick up': "I'd have to put it back in exactly the same place. I couldn't."
+                    }
+                },
+                {
+                    id: 'aLamp', name: "Little Lamp",
+                    x: 480, y: 150, w: 30, h: 30, walkTo: { x: 490, y: 286 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A lamp the shape of a mushroom. It's the only thing in here that isn't square.",
+                        'Use': "Off, and on again. Dani doesn't look round. He counts it, though."
+                    }
+                },
+                {
                     id: 'aRecords', name: 'Record Shelf',
                     x: 422, y: 105, w: 96, h: 157, walkTo: { x: 490, y: 286 }, defaultVerb: 'Use',
                     verbs: { 'Look at': () => flags.passFound ? 'Four hundred records, and only one of them had my pass in it.' : "Four hundred records, in perfect order. It just isn't the alphabet.", 'Use': () => searchRecords(), 'Pick up': () => searchRecords(), 'Pull': () => searchRecords(), 'Open': () => searchRecords() }
@@ -3082,9 +3099,27 @@
                     verbs: { 'Look at': 'A film projector on a tripod, running without a film. Just the light, being light.', 'Use': "I put my hand in the beam and make a dog. Dani says it's a strong debut.", 'Push': 'And that is how you make an uncle nervous. No.' }
                 },
                 {
+                    id: 'aMug', name: "Coffee Mug",
+                    x: 206, y: 214, w: 18, h: 18, walkTo: { x: 184, y: 284 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "The coffee is cold. Somebody was watching something more important.",
+                        'Pick up': "There's a ring under it. Under the ring there's another ring. It's a history of long nights.",
+                        'Use': "Cold, and strong enough to restore a film with."
+                    }
+                },
+                {
                     id: 'aTable', name: 'Coffee Table',
                     x: 130, y: 206, w: 100, h: 58, walkTo: { x: 184, y: 284 }, defaultVerb: 'Look at',
                     verbs: { 'Look at': "Two film cans, a coffee, and a black notebook. On the cover, in a very clear hand: 'Dan Fine, Director. Closing night.'", 'Pick up': "It's his closing night. I leave everything exactly where he put it." }
+                },
+                {
+                    id: 'aThrow', name: "Blanket",
+                    x: 338, y: 182, w: 42, h: 32, walkTo: { x: 300, y: 284 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A yellow blanket, folded over the back of the sofa. It's for guests. It has heard some snoring.",
+                        'Pick up': "If I pick it up, I'll sleep here. I know how this works.",
+                        'Use': "I put it round my shoulders. I look like somebody who's about to explain a film."
+                    }
                 },
                 {
                     id: 'aSofa', name: 'Sofa',
@@ -3092,9 +3127,25 @@
                     verbs: { 'Look at': 'Every one of us has slept on that sofa. It remembers.', 'Use': "If I sit down, it's tomorrow." }
                 },
                 {
+                    id: 'aFireEscape', name: "Fire Escape", far: true,
+                    x: 246, y: 58, w: 20, h: 106, walkTo: { x: 262, y: 284 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "In films, somebody is always running down one of those. In life they're mostly for plants.",
+                        'Use': "It's four floors down, and there's a door."
+                    }
+                },
+                {
                     id: 'aWindow', name: 'Window',
                     x: 216, y: 38, w: 208, h: 146, walkTo: { x: 316, y: 284 }, defaultVerb: 'Look at',
                     verbs: { 'Look at': "New York, showing off. It does this every evening.", 'Open': 'A siren, a saxophone, and somebody shouting about a parking space. I close it again.' }
+                },
+                {
+                    id: 'aSwitch', name: "Light Switch",
+                    x: 541, y: 145, w: 15, h: 17, walkTo: { x: 544, y: 288 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "One switch. The label says 'ON', on both sides.",
+                        'Use': "Off. New York comes in through the window. On again."
+                    }
                 },
                 {
                     id: 'aDoor', name: 'Front Door',
@@ -3129,11 +3180,28 @@
                     verbs: { 'Look at': () => lookAtTin(), 'Pick up': () => takeReel(), 'Open': () => takeReel(), 'Pull': () => takeReel(), 'Use': () => takeReel() }
                 },
                 {
+                    id: 'fSnacks', name: "Snack Counter",
+                    x: 422, y: 202, w: 90, h: 46, walkTo: { x: 474, y: 288 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Sweets under glass. One of the bars has been here since films were silent.",
+                        'Open': "It only opens from the other side. Somebody has thought about people like me.",
+                        'Pick up': "There's glass in the way. There's always glass in the way."
+                    }
+                },
+                {
+                    id: 'fCups', name: "Cups and Paper Bags",
+                    x: 476, y: 132, w: 36, h: 66, walkTo: { x: 474, y: 288 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Three sizes. The small one is large, the medium one is very large, and the large one is a bucket.",
+                        'Pick up': "I take one paper bag, for the feeling of it. I put it back."
+                    }
+                },
+                {
                     id: 'fPopcorn', name: 'Popcorn Stand',
                     x: 418, y: 108, w: 96, h: 152, walkTo: { x: 474, y: 288 }, defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': () => flags.reelTaken ? 'Popcorn. It leans a little, now that the tin is gone.' : "Popcorn. One leg of the machine is short, so somebody has propped it up.",
-                        'Use': 'I have one handful. Then I have eleven more handfuls.', 'Push': 'It wobbles.'
+                        'Look at': () => flags.reelTaken ? 'Popcorn. It leans a little, now that the tin is gone.' : "Popcorn. The whole machine leans a little, like a ship in a very light wind.",
+                        'Use': 'I have one handful. Then I have eleven more handfuls.', 'Push': 'It wobbles, but only on three legs.'
                     }
                 },
                 {
@@ -3141,6 +3209,16 @@
                     x: 36, y: 90, w: 64, h: 164, walkTo: { x: 72, y: 286 }, defaultVerb: 'Open',
                     verbs: { 'Look at': "PROJECTION. PASS HOLDERS ONLY.", 'Open': () => useBooth(), 'Use': () => useBooth() },
                     onItem: { cassette: () => useBooth('cassette'), filmReel: () => useBooth('filmReel'), guestPass: () => useBooth() }
+                },
+                {
+                    id: 'fRope', name: "Velvet Rope",
+                    x: 270, y: 196, w: 96, h: 62, walkTo: { x: 310, y: 292 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Two brass posts and a velvet rope. I could step over it. Nobody ever has.",
+                        'Open': "The doorkeeper looks at my hand. My hand comes back.",
+                        'Use': "The doorkeeper looks at my hand. My hand comes back.",
+                        'Push': "It swings. The doorkeeper stops it with one finger, without looking."
+                    }
                 },
                 {
                     id: 'fCurtain', name: 'Cinema Entrance',
@@ -3152,9 +3230,34 @@
                     onItem: { soundReel: () => { sayLines([['doorkeeper', 'Ah, ah. Anything round and shiny goes through me first.']]); } }
                 },
                 {
+                    id: 'fWallLamp', name: "Wall Lamp",
+                    x: 218, y: 112, w: 26, h: 34, walkTo: { x: 230, y: 286 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A lamp shaped like a fan. Whoever built this lobby wanted you to feel underdressed.",
+                        'Use': "It's hot. That was the whole discovery."
+                    }
+                },
+                {
+                    id: 'fSpots', name: "Lamps on the Ceiling", far: true,
+                    x: 20, y: 10, w: 600, h: 42, walkTo: { x: 310, y: 300 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Eight big lamps, and only a few of them are on. The rest are waiting for somebody famous.",
+                        'Talk to': "I wave. None of them turns round."
+                    }
+                },
+                {
                     id: 'fPosters', name: 'Film Posters',
                     x: 118, y: 78, w: 110, h: 114, walkTo: { x: 172, y: 286 }, defaultVerb: 'Look at',
                     verbs: { 'Look at': "'Man Looks at Sea.' 'Sea Looks Back.' And, on a small one at the bottom: 'A FAMILY FILM. Restored by Dan Fine. Closing night.'" }
+                },
+                {
+                    id: 'fCarpet', name: "Carpet",
+                    x: 110, y: 306, w: 420, h: 48, walkTo: { x: 310, y: 320 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "The carpet is so busy that you could lose a small dog in it. Somebody probably has.",
+                        'Pick up': "It's holding the floor down.",
+                        'Use': "I walk along one of the lines, like a tightrope. The doorkeeper gives me a six."
+                    }
                 },
                 {
                     id: 'fExit', name: 'Exit Doors',
@@ -3207,6 +3310,39 @@
                     }
                 },
                 {
+                    id: 'yRoofWindow', name: "Little Roof Window", far: true,
+                    x: 206, y: 104, w: 54, h: 54, walkTo: { x: 220, y: 294 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Up there you can hear every acorn land. In autumn it's like living in a drum.",
+                        'Talk to': "I call my own name. Nobody up there answers. That's probably for the best."
+                    }
+                },
+                {
+                    id: 'yChimney', name: "Chimney", far: true,
+                    x: 420, y: 84, w: 34, h: 56, walkTo: { x: 388, y: 290 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A white chimney. It was always just a little too narrow for the story we were told in December."
+                    }
+                },
+                {
+                    id: 'ySideWindow', name: "Small Window",
+                    x: 188, y: 176, w: 34, h: 56, walkTo: { x: 220, y: 294 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "If you stand on your toes you can see in. I'm forty, and I stand on my toes.",
+                        'Open': "It's shut. The door's right there, but this always felt faster.",
+                        'Talk to': "I tap on the glass. Old habit. It used to mean 'come out'."
+                    }
+                },
+                {
+                    id: 'yBushes', name: "Round Bushes",
+                    x: 318, y: 212, w: 58, h: 54, walkTo: { x: 330, y: 290 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Four balls went into those bushes. Three came out.",
+                        'Pick up': "I feel about in there. A leaf, a twig, and something that doesn't want to be felt.",
+                        'Push': "It rustles. Something in there was here first."
+                    }
+                },
+                {
                     id: 'yHouse', name: 'Yellow House',
                     x: 118, y: 86, w: 372, h: 184, walkTo: { x: 220, y: 294 }, defaultVerb: 'Look at',
                     verbs: { 'Look at': "The yellow house on Wynmore Road. Two small windows in the roof, like raised eyebrows. It looks surprised to see me." }
@@ -3215,6 +3351,25 @@
                     id: 'yMaple', name: 'Old Plane Trees',
                     x: 0, y: 0, w: 120, h: 284, walkTo: { x: 140, y: 306 }, defaultVerb: 'Look at',
                     verbs: { 'Look at': "Two enormous plane trees with bark like an old map. We raked these leaves every Sunday. They've come back. All of them.", 'Pick up': 'I put one leaf in my pocket. Then I put it back. It looked right where it was.', 'Push': 'It drops nine leaves on my head. Fair.' }
+                },
+                {
+                    id: 'ySteps', name: "Stepping Stones",
+                    x: 238, y: 266, w: 80, h: 72, walkTo: { x: 330, y: 318 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Flat stones, all the way to the door. You can't touch the leaves in between. Everybody knows that.",
+                        'Use': "I do it without touching the leaves. Nobody saw, so I do it again.",
+                        'Pick up': "They've been lying there so long that the grass has signed a contract."
+                    }
+                },
+                {
+                    id: 'yLeaves', name: "Sea of Leaves",
+                    x: 60, y: 322, w: 280, h: 34, walkTo: { x: 330, y: 322 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Knee deep. Somewhere under there is a lawn, and probably a rake.",
+                        'Pick up': "I pick up an armful. Now I have an armful of leaves, and no plan.",
+                        'Use': "I jump in. It was higher when I was shorter.",
+                        'Push': "I push them all to one side. The wind pushes them all back."
+                    }
                 },
                 {
                     id: 'yRoad', name: 'Way to the Station',
@@ -3250,6 +3405,14 @@
                     verbs: { 'Look at': 'The sun comes in here every afternoon and lies down on the carpet.', 'Open': "And let the leaves in? I've only just stopped sweeping." }
                 },
                 {
+                    id: 'lGourds', name: "Long-necked Gourds",
+                    x: 246, y: 120, w: 38, h: 46, walkTo: { x: 330, y: 300 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Two dried gourds with long necks, leaning towards each other. They stop talking when I come close.",
+                        'Pick up': "It rattles. The seeds are still in there, waiting for good news."
+                    }
+                },
+                {
                     id: 'lMantel', name: 'Mantelpiece',
                     x: 242, y: 120, w: 158, h: 48, walkTo: { x: 330, y: 300 }, defaultVerb: 'Look at',
                     verbs: { 'Look at': 'Gourds, candlesticks, a brass mortar and an iron from before electricity. Everything on this shelf has a story, and I was told all of them at dinner.', 'Pick up': 'I try the iron. The iron wins.' }
@@ -3258,6 +3421,15 @@
                     id: 'lPicture', name: 'Picture above the Fire',
                     x: 283, y: 82, w: 75, h: 38, walkTo: { x: 330, y: 300 }, far: true, defaultVerb: 'Look at',
                     verbs: { 'Look at': 'A man, a bull and a very pink cape. I always decided they both went home afterwards.', 'Pull': 'I check behind it. Wall. Not every picture in this family is hiding something.' }
+                },
+                {
+                    id: 'lPan', name: "Big Iron Pan",
+                    x: 366, y: 206, w: 32, h: 54, walkTo: { x: 360, y: 300 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "One egg would get lost in that.",
+                        'Pick up': "I lift it with two hands. I put it down with two hands and one knee.",
+                        'Use': "BONG. The whole house knows I'm home."
+                    }
                 },
                 {
                     id: 'lFire', name: 'Fireplace',
@@ -3293,6 +3465,15 @@
                     id: 'lChair', name: 'Tapestry Armchair',
                     x: 28, y: 216, w: 92, h: 100, walkTo: { x: 134, y: 330 }, defaultVerb: 'Look at',
                     verbs: { 'Look at': 'The chair for guests and grandfathers.', 'Use': 'I sit up very straight. The chair insists.' }
+                },
+                {
+                    id: 'lBlue', name: "Blue Cushion",
+                    x: 116, y: 204, w: 46, h: 38, walkTo: { x: 134, y: 330 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "One dark blue cushion on a white sofa. It has always sat exactly there. I don't know who checks.",
+                        'Pick up': "I pick it up, and the sofa looks bald. I put it back.",
+                        'Push': "I give it one karate chop in the middle. That's how it's done in magazines."
+                    }
                 },
                 {
                     id: 'lSofa', name: 'White Sofa',
@@ -3348,6 +3529,50 @@
                     verbs: { 'Look at': 'Four typed pages, pinned in a row. Somebody was thinking on their feet.' }
                 },
                 {
+                    id: 'tBag', name: "Black Leather Bag",
+                    x: 206, y: 132, w: 54, h: 32, walkTo: { x: 262, y: 318 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A bag that has been to a great many meetings, and never once enjoyed itself.",
+                        'Open': "One paper clip, and a very old toffee. I leave them together.",
+                        'Pick up': "It's lighter than it looks. All the worry has gone out of it."
+                    }
+                },
+                {
+                    id: 'tRolls', name: "Rolls of Paper",
+                    x: 136, y: 136, w: 70, h: 28, walkTo: { x: 250, y: 318 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Big plans, rolled up with a rubber band. The rubber band has given up, and the plans haven't noticed.",
+                        'Open': "I unroll one. It rolls itself up again, with my hand in it.",
+                        'Pull': "One comes out, and all the others want to come too."
+                    }
+                },
+                {
+                    id: 'tPhone', name: "Telephone",
+                    x: 266, y: 194, w: 42, h: 22, walkTo: { x: 286, y: 318 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A telephone with a cord. You could only ever be as private as the cord was long.",
+                        'Use': "There's a tone! I listen to it for a while. I don't know anybody's number by heart any more.",
+                        'Pick up': "I pick it up and say 'hello?' in my grown-up voice."
+                    }
+                },
+                {
+                    id: 'tTin', name: "Green Tin Box",
+                    x: 312, y: 195, w: 32, h: 20, walkTo: { x: 320, y: 318 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A small green box with a label: 'IMPORTANT'. In this family that usually means cables.",
+                        'Open': "Index cards, from A to Z. Under Z there is one card. It says 'zoo'."
+                    }
+                },
+                {
+                    id: 'tTubes', name: "Cardboard Tubes",
+                    x: 268, y: 264, w: 88, h: 26, walkTo: { x: 310, y: 318 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Two cardboard tubes. A telescope, a trumpet, and once, very briefly, a sword.",
+                        'Use': "I look through one. I can see a much smaller study.",
+                        'Open': "Empty. There's an echo, and it sounds eight years old."
+                    }
+                },
+                {
                     id: 'tShelves', name: 'Pine Shelves',
                     x: 134, y: 130, w: 236, h: 172, walkTo: { x: 310, y: 318 }, defaultVerb: 'Look at',
                     verbs: { 'Look at': 'A printer, a telephone, three phone books and some very long rolls of paper. Everything you need to run the world in 1998.', 'Open': 'The phone books fall open at pizza.' }
@@ -3366,6 +3591,15 @@
                     id: 'tCalendar', name: 'Calendar',
                     x: 543, y: 101, w: 46, h: 76, walkTo: { x: 556, y: 322 }, defaultVerb: 'Look at',
                     verbs: { 'Look at': 'Mountains, and a month nobody ever turned over. It must have been a good one.' }
+                },
+                {
+                    id: 'tCase', name: "Black Case",
+                    x: 506, y: 205, w: 54, h: 16, walkTo: { x: 556, y: 322 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A flat black case with two little number locks. Very official.",
+                        'Open': "I try 000. It opens. Inside there's another paper clip. They must be breeding.",
+                        'Pick up': "Something slides from one end to the other. Something very small."
+                    }
                 },
                 {
                     id: 'tDesk', name: 'Desk',
@@ -3398,6 +3632,15 @@
             fx: {},
             hotspots: [
                 {
+                    id: 'bMat', name: "Door Mat",
+                    x: 474, y: 234, w: 78, h: 12, walkTo: { x: 508, y: 249 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A brown mat. It doesn't say 'WELCOME'. It doesn't have to.",
+                        'Use': "I wipe my feet. Twice. She'll check.",
+                        'Pick up': "I look under it. No key. In this family that's almost disappointing."
+                    }
+                },
+                {
                     id: 'bDoor', name: 'Front Door',
                     x: 476, y: 94, w: 63, h: 142, walkTo: { x: 508, y: 247 }, defaultVerb: 'Open',
                     verbs: {
@@ -3420,6 +3663,15 @@
                     id: 'bWindow', name: 'Window',
                     x: 413, y: 97, w: 48, h: 91, walkTo: { x: 440, y: 249 }, lean: true, defaultVerb: 'Look at',
                     verbs: { 'Look at': 'A wooden blind, and a lamp behind it. Looking in would be rude, and I can only see the lamp anyway.', 'Open': "There's a door right next to it. Let's not start like that." }
+                },
+                {
+                    id: 'bColumn', name: "White Column",
+                    x: 366, y: 64, w: 42, h: 186, walkTo: { x: 420, y: 249 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A big white column. It's holding up the roof with a very straight face.",
+                        'Push': "If I win, we both lose.",
+                        'Talk to': "We both stand there for a bit. It's better at it."
+                    }
                 },
                 {
                     id: 'bChairs', name: 'Garden Chairs',
@@ -3462,6 +3714,13 @@
                     verbs: { 'Look at': 'A maple, as red as it is ever going to get. It has about a week, and it knows it.' }
                 },
                 {
+                    id: 'bChimney', name: "Chimney Next Door", far: true,
+                    x: 120, y: 72, w: 20, h: 32, walkTo: { x: 160, y: 312 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "No smoke. The neighbours are either out, or very well dressed."
+                    }
+                },
+                {
                     id: 'bRoof', name: 'Slate Roof', far: true,
                     x: 88, y: 75, w: 130, h: 106, walkTo: { x: 160, y: 312 }, defaultVerb: 'Look at',
                     verbs: { 'Look at': "The roof next door. Slate, and no two pieces the same grey. Somebody chose every one of those." }
@@ -3489,7 +3748,48 @@
                         escapePlan: () => layDocument('escapePlan'), transitNotes: () => layDocument('transitNotes'),
                         script: () => layDocument('script'), yearbook: () => layDocument('yearbook'),
                         timetable: () => layTimetable(),
+                        journal: () => { sayLines([['poppy', "That's a whole life. My table isn't big enough. Keep it in the bag, and keep the bag shut."]]); },
+                        lastLetter: () => { sayLines([['poppy', "No, no. That one is from him to you. I'd only cry on it."]]); },
+                        daniLetter: () => { sayLines([['poppy', "He writes beautifully, that boy. But he's telling you where to go. I need where you've been."]]); },
+                        ticket: () => { sayLines([['poppy', "A ticket! It has a place, I'll give you that. But no night. Everything is daytime on the Underground."]]); },
+                        badge: () => { sayLines([['poppy', "Safety patrol! Then I'll cross the room when you tell me to."]]); },
+                        guestPass: () => { sayLines([['poppy', "Is it any good, his festival? Of course it is. Did you eat?"]]); },
                         birthdayCard: () => { sayLines([['poppy', "Forty. That's nothing. The light from that star is four hundred, and it looks fine."]]); }
+                    }
+                },
+                {
+                    id: 'pSextant', name: "Brass Sextant",
+                    x: 350, y: 158, w: 36, h: 32, walkTo: { x: 340, y: 290 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A sextant. You point it at the sun and it tells you where you are. It doesn't tell you why.",
+                        'Use': "I point it at the lamp. According to this I'm in Greenland.",
+                        'Pick up': "Poppy says 'careful', without turning round."
+                    }
+                },
+                {
+                    id: 'pDeskLamp', name: "Green Desk Lamp",
+                    x: 202, y: 130, w: 44, h: 64, walkTo: { x: 240, y: 290 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A green lamp, for looking at small things late at night.",
+                        'Use': "Click. The whole table goes green. Click."
+                    }
+                },
+                {
+                    id: 'pCrate', name: "Crate of Charts",
+                    x: 192, y: 218, w: 52, h: 44, walkTo: { x: 240, y: 290 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Rolled-up charts, all the ones that aren't good enough for the wall. The wall has high standards.",
+                        'Open': "I unroll one. It's upside down, or I am.",
+                        'Pick up': "One of them tries to come with me. I talk it out of it."
+                    }
+                },
+                {
+                    id: 'pTrunk', name: "Green Trunk",
+                    x: 326, y: 222, w: 58, h: 40, walkTo: { x: 340, y: 290 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A green trunk with a brass lock.",
+                        'Open': "'That's Christmas,' says Poppy. I take my hand off it.",
+                        'Pull': "'That's Christmas,' says Poppy. I take my hand off it."
                     }
                 },
                 {
@@ -3502,6 +3802,20 @@
                         timetable: () => layTimetable(),
                         arthurLetter: "Poppy reads one line, and slides it back to me. 'That one is yours,' she says. 'But it's very good.'",
                         oldMap: () => { sayLines([['poppy', "That map tells you where. I need the papers that tell me when."]]); }
+                    }
+                },
+                {
+                    id: 'pMoon', name: "Moon Chart",
+                    x: 178, y: 40, w: 46, h: 62, walkTo: { x: 240, y: 290 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "The moon in all its moods. Somebody has written 'me too' next to the thin one."
+                    }
+                },
+                {
+                    id: 'pSeaMap', name: "Old Sea Map",
+                    x: 330, y: 36, w: 68, h: 74, walkTo: { x: 360, y: 290 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A coast that's mostly corners. There's a small cross in the water, and next to it: 'Bad sandwich.'"
                     }
                 },
                 {
@@ -3518,6 +3832,24 @@
                     id: 'pPhoto', name: 'Photograph',
                     x: 91, y: 101, w: 24, h: 23, walkTo: { x: 140, y: 292 }, lean: true, defaultVerb: 'Look at',
                     verbs: { 'Look at': 'Two brothers in a small frame. Basil and Saba David.', 'Pick up': 'I hold it for a moment, and put it back exactly where it was. It has the best place in the room.' }
+                },
+                {
+                    id: 'pGlobe', name: "Brass Globe",
+                    x: 8, y: 68, w: 44, h: 54, walkTo: { x: 150, y: 294 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Rings inside rings inside rings. It shows how the whole sky turns around us. It's wrong, but it's beautifully made.",
+                        'Use': "I give it a push. The planets go round. Somebody's year just went by in four seconds.",
+                        'Push': "I give it a push. The planets go round. Somebody's year just went by in four seconds."
+                    }
+                },
+                {
+                    id: 'pBooks', name: "Books on the Mantel",
+                    x: 130, y: 90, w: 38, h: 32, walkTo: { x: 150, y: 294 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Five books about stars, and one about squirrels. It's called 'Know Your Enemy'.",
+                        'Open': "The squirrel book has notes in the margins. They're not friendly.",
+                        'Pick up': "The squirrel book has notes in the margins. They're not friendly."
+                    }
                 },
                 {
                     id: 'pFire', name: 'Fireplace',
@@ -4734,6 +5066,49 @@
 
     // Good ideas that don't work: item + thing, and item + item
     const TRY_LINES = {
+        // Act IV
+        'daniLetter+pTable': "It has two places in it and no stars. It stays in the bag.",
+        'journal+pTable': "I open it on the table. Poppy closes it again, very gently. 'Not that one,' she says.",
+        'hazelNote+pTable': "Hazel's note has a place in it, but it's a secret one. I don't think it wants to be on a chart.",
+        'lastLetter+pTable': "Poppy sees whose handwriting it is, and pushes it back to me with one finger.",
+        'cassette+aProjector': "Wrong machine. This one only does light.",
+        'cassette+aTurntable': "It's too small, too square and too late.",
+        'filmReel+aProjector': "I hold it up. Dani shakes his head. Not here, not without the sound.",
+        'soundReel+aProjector': "He's waited years to see it with a full room. I can wait for one train.",
+        'script+aRecords': "I look it up under C. He doesn't file things under C.",
+        'brush+aRecords': "There isn't any dust on them. There isn't any dust in this whole apartment. That must be on purpose.",
+        'glasses+aFridge': "With his glasses on, I can see that one of the magnets is a very small hot dog.",
+        'lemon+aFridge': "It would be the only thing in there that isn't mustard.",
+        'daniLetter+aFridge': "I hold his letter next to the notes. The same very clear hand. The same mustard.",
+        'brush+aSculpture': "It's the only thing in here with dust on it. I think that's on purpose too.",
+        'hairpin+fBooth': "I'm within ten metres of a professional. I put the hairpin away.",
+        'hairpin+fRope': "There's no lock on a velvet rope. That's what makes it so strong.",
+        'lemon+fPopcorn': "Lemon popcorn. It's an experimental festival. Somebody would give it a prize.",
+        'birthdayCard+fRope': "'It's my birthday,' I say. 'It's always somebody's birthday,' says the rope. Well, the doorkeeper.",
+        'guestPass+fCurtain': "The curtain doesn't read. The doorkeeper does.",
+        'guestPass+fPopcorn': "It gets me into the film. It doesn't get me into the popcorn.",
+        'cassette+fPopcorn': "It would fit under there. But I've just seen what happens to things that fit under there.",
+        'badge+fRope': "I show my badge. 'Safety patrol,' I say. The doorkeeper salutes, and doesn't move.",
+        'contacts+yDoor': "It isn't locked. It just needs a shoulder, and some history.",
+        'hairpin+lHall': "I had a go at the study door with a hairpin once, as a boy. I still remember the conversation.",
+        'contacts+tCase': "Wrong shape. This one wants numbers.",
+        'contacts+tDesk': "The desk isn't locked. Nobody ever wanted anything in it.",
+        'badge+yStop': "I pin on the badge and look both ways. Nobody's coming. It's been a while.",
+        'badge+yRoad': "I hold up one hand and stop the traffic. The traffic is a leaf.",
+        'badge+bPath': "Badge on. Both sides clear. I cross the path.",
+        'timetable+yStop': "Wrong bus, wrong country. The same stomach ache on Mondays.",
+        'brush+yLeaves': "One brush, and all of these leaves. I respect the idea.",
+        'oldMap+tPostcards': "I hold the map up next to them. Somebody in this family has been standing on almost every bit of it.",
+        'yearbook+tComputer': "The fish swim past our class photo. They don't recognize me either.",
+        'glasses+tSheets': "With his glasses on it's still somebody else's homework.",
+        'lemon+lMantel': "A lemon, between the candlesticks. It looks as if it's always been there. I take it back before it gets a story.",
+        'journal+lCabinets': "I hold it up to the stone head. It has heard worse.",
+        'yearbook+pScope': "If you go far enough you can see it from the other side. I don't think they meant this side.",
+        'oldMap+pSeaMap': "Mine has more creases. Hers has more fish.",
+        'glasses+pPhoto': "Up close, one of them is trying not to laugh. I can't tell you which.",
+        'brush+pGlobe': "I dust Saturn. It gets a little brighter.",
+        'sandGlobe+pGlobe': "One is the whole sky, and the other is one bad afternoon in the desert.",
+        'lemon+pPoppy': "Poppy takes the lemon, smells it, and gives it back. 'Tea later,' she says.",
         // Act III
         'sheepskin+sBikes': "I hold it over a few other saddles. They're all jealous.",
         'sheepskin+sDoor': "I offer the door a nice warm coat. It isn't that kind of cold.",
@@ -5731,8 +6106,8 @@
         const here = engine.currentRoomId;
         const places = [
             { text: "Dani's apartment.", id: 'dani', open: true },
-            { text: 'The experimental film festival.', id: 'festival', open: flags.passFound },
-            { text: 'Scarsdale, Wynmore Road.', id: 'scarsdale', open: flags.reelGiven },
+            { text: 'The experimental film festival.', id: 'festival', open: true },
+            { text: 'Scarsdale, Wynmore Road.', id: 'scarsdale', open: true },
             { text: "Boston, Poppy's house.", id: 'porch', open: flags.act3Complete }
         ].filter(p => p.open && p.id !== here);
         say('Where to?');
@@ -5745,7 +6120,7 @@
 
     // --- Dani's apartment ---
     function talkToDani() {
-        sayLines([['dani', flags.reelGiven ? "They rang me. People laughed in the right places, and in the quiet one nobody moved. That's all I ever want from a room. Now go to Scarsdale, and then to Aunt Poppy."
+        sayLines([['dani', flags.reelGiven ? "They rang me. People laughed in the right places, and in the quiet one nobody moved. That's all I ever want from a room."
             : flags.passFound ? "You have it. Go on ahead, they're expecting you."
             : "If you're standing here, the curtain opened. I knew you'd get the lights."]], daniMenu);
     }
@@ -5773,7 +6148,10 @@
         talk(opts);
     }
 
+    // There are other notes on it. His own comes last.
     function readFridge() {
+        const seen = turns.fridge || 0;
+        if (!flags.fridgeRead && seen < 2) { turns.fridge = seen + 1; return seen ? "The next one says: 'You HAVE mustard.' There are more under that." : "Notes, all over it. The top one says: 'Buy mustard.'"; }
         flags.fridgeRead = true;
         return "One line, in a very clear hand: 'Your pass is filed under what was always on your grandfather's sleeves. Dani.'";
     }
@@ -5793,7 +6171,7 @@
 
     function searchRecords() {
         if (flags.passFound) return "Four hundred records, and only one of them had my pass in it.";
-        if (!flags.fridgeRead) return 'I pull one out at random. Polka. I put it back.';
+        if (!flags.fridgeRead && !turns.records) { turns.records = 1; return 'I pull one out at random. Polka. I put it back.'; }
         say('Which one would it be filed under?');
         showChoices([
             ...RECORDS.map(({ title, say: miss }) => ({ text: title, pick: () => {
@@ -5868,7 +6246,7 @@
         sayLines([
             [null, 'Picture and sound. All in one piece.'],
             ['doorkeeper', "You're a hero. Quiet, everybody! Roll it!"],
-            ['doorkeeper', "And this is yours, from the director. 'Scarsdale, the yellow house on Wynmore Road. The school things are in the study.' The train leaves from round the corner."]
+            ['doorkeeper', "And this is yours, from the director. There's a key in it, and one line: 'Scarsdale, the study. Turn it twice.'"]
         ]);
         return null;
     }
@@ -5887,11 +6265,18 @@
     function scarsdaleHall() {
         say('Study one way, front door the other.');
         showChoices([
-            { text: 'To the study.', pick: () => enterRoom('study') },
+            { text: 'To the study.', pick: () => enterStudy() },
             { text: 'Out of the front door.', pick: () => enterRoom('scarsdale', { x: 292, y: 292, facing: 1 }) },
             { text: 'Stay here.', pick: () => say('Five more minutes. I always got five more minutes.') }
         ]);
         return null;
+    }
+
+    // The key comes with the film: Dani left it with the doorkeeper.
+    function enterStudy() {
+        if (!flags.reelGiven) return say("Locked. In this family somebody always has the key, and it's always somebody in another city.");
+        if (flags.studyVisited) return enterRoom('study');
+        sayLines([[null, 'I turn it twice. The second turn is the one that counts.']], () => enterRoom('study'));
     }
 
     const leaveStudy = () => enterRoom('livingroom', { x: 50, y: 336, facing: 1 });
@@ -5910,7 +6295,6 @@
 
     function openBoxes() {
         if (flags.schoolBoxFound) return "I have what I need. If I open one more box, I'll be here until spring.";
-        if (!flags.mailRead) return "A leaf, a bus, a bell and a snowman. If I open them all, I'll be here until spring.";
         say('A leaf, a bus, a bell and a snowman. Which box?');
         showChoices([
             { text: 'The leaf.', pick: () => say(BOX_LINES.leaf) },
@@ -5942,14 +6326,14 @@
     const outToPorch = () => enterRoom('porch', { x: 508, y: 250, facing: -1 });
 
     function talkToPoppy() {
-        sayLines([['poppy', flags.chartJoined ? "Jerusalem first. And look up once in a while. It's free, and it's the best thing on." : laidCount() ? 'Go on, what else have you got?' : 'Sit, talk, eat. Any order you like. And then show me those papers.']], poppyMenu);
+        sayLines([['poppy', flags.chartJoined ? "Jerusalem first. And look up once in a while. It's free, and it's the best thing on." : laidCount() === 3 && !flags.laidYearbook ? "Three. And there's a hole in my sky, right over New York." : laidCount() ? 'Go on, what else have you got?' : 'Sit, talk, eat. Any order you like. And then show me those papers.']], poppyMenu);
     }
 
     function poppyMenu() {
         const opts = [];
         if (!flags.chartJoined) opts.push({ text: 'Which papers do you need?', pick: () => sayLines([
-            ['poppy', "Four. One for getting out, one for getting across London, and one from each of your schools."],
-            ['poppy', "Lay them on my chart. Every one of them has a place and a night in it. I'll do the pencil work."]
+            ['poppy', "Four. One for every time somebody in this story had to pack a bag."],
+            ['poppy', "If it has a place and a night in it, I want it on my chart. I'll do the pencil work."]
         ], poppyMenu) });
         opts.push({ text: 'Why stars?', pick: () => sayLines([
             ['poppy', "Because everybody in this story keeps moving. If you want to find your way, you need one thing that doesn't."],
@@ -9548,7 +9932,7 @@
         showPaper(`
             <div class="bday-front">FOR JOHN PROCTOR</div>
             <p data-by="narrator">If the curtain opened, you got the lights right. I never doubted it.</p>
-            <p data-by="narrator">Now come to <strong>New York</strong>. I am closing the experimental film festival with an old film of all of us. I have restored the picture. The sound I don't have, and I think you do. (Look in your old room. You recorded <strong>everything</strong>.)</p>
+            <p data-by="narrator">Now come to <strong>New York</strong>. I am closing the experimental film festival with an old film of all of us. I have restored the picture. The sound I don't have. Somebody in this family used to record <strong>everything</strong>, and it wasn't me.</p>
             <p data-by="narrator">There is a pass for you at my place. I am my father's son, so you will have to look for it.</p>
             <p data-by="narrator">And after that, <strong>Boston</strong>. Aunt Poppy has the charts out on the table already.</p>
             <p class="bday-sign" data-by="narrator">Bring the script. I want to read that last page again.<br>Your uncle, Dani</p>
@@ -10816,6 +11200,6 @@
     }
 })();
 </script>
-<script src="ui.js?v=1250"></script>
+<script src="ui.js?v=1251"></script>
 </body>
 </html>
