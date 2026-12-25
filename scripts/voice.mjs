@@ -25,10 +25,10 @@ const PLACES = { 1: 'Things you carry', 3: "Puzzles: Ma'ayan Baruch", '3a': 'Puz
 const ROOM_NAMES = {};
 const PLAYER = 'player';
 const CAST = { player: 'The player', pemberton: 'Mr. Pemberton', intercom: 'Intercom (Mr. Pemberton)', camel: 'Camel',
-    narrator: 'Narrator', david: 'Grandpa David', hazel: 'Hazel', arthur: 'Arthur', family: 'The Family (birthday card)', brouwer: 'Mevrouw Brouwer', dani: 'Dani',
+    narrator: 'Narrator', david: 'Grandpa David', hazel: 'Hazel', arthur: 'Arthur', idan: 'Idan (his own voice)', brouwer: 'Mevrouw Brouwer', dani: 'Dani',
     doorkeeper: 'Doorkeeper', poppy: 'Poppy', merchant: 'Merchant', reut: 'Reut', themba: 'Themba', dolphin: 'Dolphin' };
 // What a ${...} in a spoken line can be, by its variable name.
-const FILL = { n: [12, 48, 63], year: [1939, 1961, 1963] };
+const FILL = { n: [4, 12, 48, 63], year: [1939, 1961, 1963] };
 
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const at = html.indexOf('>', html.indexOf('<script')) + 1;
@@ -103,7 +103,7 @@ const speakerOf = n => n.kind === K.NullKeyword ? PLAYER : n.kind === K.StringLi
 (function walk(n) {
     if ((n.kind === K.TemplateExpression || n.kind === K.NoSubstitutionTemplateLiteral) && /data-by=/.test(n.getText())) paper(n);
     if (n.kind === K.VariableDeclaration && n.name.getText() === 'BIRTHDAY_CARD')
-        for (const p of n.initializer.properties) for (const t of p.initializer.elements || [p.initializer]) emit(t.text, 'narrator', t, 'Cards and letters');
+        for (const p of n.initializer.properties) for (const t of p.initializer.elements || [p.initializer]) emit(t.text, 'idan', t, 'Cards and letters');
     if (n.kind === K.PropertyAssignment && ['verbs', 'onItem'].includes(keyOf(n)) && n.initializer.properties)
         for (const p of n.initializer.properties) spoken(p.initializer, PLAYER);
     if (n.kind === K.CallExpression && n.expression.getText() === 'say')

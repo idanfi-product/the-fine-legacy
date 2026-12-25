@@ -46,23 +46,23 @@
         { done: f => f.planFound, needs: f => f.shedOpened, near: ['verandaSteps', 'trowel', 'hazelNote'], room: 'liliesleaf', say: ['Hazel wrote about looking for her earrings, and where she was standing.', 'Somebody has mended the middle veranda step, and you have a trowel.', 'Use the Trowel on the Veranda Steps.'] },
         { done: f => f.act1Complete, needs: f => f.planFound, near: ['escapePlan'], room: 'liliesleaf', say: ['You found a plan. Have you read it?', 'It is in your bag.', 'Open the Escape Plan, then continue to London.'] },
         // Act II
-        { done: f => f.undergroundVisited, say: ['The plan leads to London.', 'London is on your map.', 'Open the Old Map and choose London.'] },
-        { done: f => f.homeVisited, say: ["Saba's plan said: the family's house first.", 'The house is just up the stairs from the station.', 'Open the Way Out.'] },
-        { done: f => f.notesTaken, say: ['Somebody left a message where every visitor would see it.', 'Look at the mantelpiece, above the fire.', 'In the family home, pick up the Envelope.'] },
-        { done: f => f.notesRead, say: ["Saba's notes are written strangely. Try looking at them another way round.", 'What turns writing back to front?', 'In the family home, use the Transit Notes on the Mirror.'] },
-        { done: f => f.sixpenceTaken, say: ['The trains need a ticket, and the machine only takes old coins.', "Saba's coat still hangs in the hall. Something heavy is in the pocket.", 'In the family home, open the Old Overcoat.'] },
-        { done: f => f.ticketBought, say: ['You have an old coin. Who still takes old coins?', 'The red ticket machine in the station does.', 'In the Underground, use the Old Sixpence on the Ticket Machine.'] },
-        { done: f => f.trainPhase || f.museumOpen, say: ['You have a ticket. Now you need the way.', 'The transit notes give the line, the direction and the number of stops.', 'Use the Line Map. Choose the red line, east, then Tottenham Court Road.'] },
-        { done: f => f.trainPhase === 'here' || f.museumOpen, say: ['You know the way now. All you need is a train.', 'It stops right at this platform. The board over the map says when.', 'Wait in the Underground. The train comes in a few seconds.'] },
-        { done: f => f.museumOpen, say: ['There is a train at the platform.', 'Its doors are open. If you miss it, another one comes.', 'In the Underground, click the Train.'] },
-        { done: f => f.glassesTaken, say: ['There is something in the Museum that is too small to read.', 'Saba left his reading glasses at the family home, in the hall.', 'In the family home, pick up what is in the Brass Bowl.'] },
-        { done: f => f.shelfRead, say: ["One of the figures in the Museum looks a lot like Saba's.", 'The card beside it is tiny. You have his glasses.', "In the Museum, use Saba's Glasses on the Small Card."] },
-        { done: f => f.vaultOpen, say: ['The staff door is locked, but somebody is behind it.', 'Ring the intercom. It will want a shelf number.', 'Use the Intercom and say: Fine. Shelf 40.'] },
-        { done: f => f.caseOpened, say: ['Mr. Pemberton wants to see what Arthur was disguised as.', 'His red ledger says where a certain travelling case went.', 'In the family home, open the Travel Case.'] },
-        { done: f => f.familyProven, say: ['Mr. Pemberton asked to be shown something.', 'What you found in the travel case was a disguise.', "In the Archives, give the Priest's Collar to Mr. Pemberton."] },
-        { done: f => f.envelopeTaken, say: ['Mr. Pemberton trusts you now. You came for something on a shelf.', 'The card in the Museum gave the number.', 'In the Archives, pick up what is on the Shelves.'] },
-        { done: f => f.stampSteamed, say: ["That's a lot of glue for one stamp.", "Steam loosens glue, and Mr. Pemberton's kettle never stops.", 'In the Archives, use the Stamped Envelope on the Copper Kettle.'] },
-        { done: f => f.passageComplete, say: ['There was a letter in that envelope.', 'It is in your bag now.', "Open Saba's Letter."] },
+        { act: 2, done: f => f.undergroundVisited, needs: f => f.act1Complete, near: ['escapePlan', 'oldMap'], room: 'liliesleaf', say: ['The plan leads to London.', 'London is on your map.', 'Open the Old Map and choose London.'] },
+        { act: 2, done: f => f.homeVisited || f.passageComplete, needs: f => f.undergroundVisited, near: ['wayOut', 'stationSign'], room: 'underground', say: ["Saba's plan said: the family's house first.", 'The house is just up the stairs from the station.', 'Open the Way Out.'] },
+        { act: 2, done: f => f.notesTaken || f.museumOpen, needs: f => f.homeVisited, near: ['mantelEnvelope', 'homeFire', 'lineMap'], room: 'home', say: ['Somebody left a message where every visitor would see it.', 'Look at the mantelpiece, above the fire.', 'In the family home, pick up the Envelope.'] },
+        { act: 2, done: f => f.notesRead || f.museumOpen, needs: f => f.notesTaken, near: ['transitNotes', 'homeMirror', 'lineMap'], room: 'home', say: ["Saba's notes are written strangely. Try looking at them another way round.", 'What turns writing back to front?', 'In the family home, use the Transit Notes on the Mirror.'] },
+        { act: 2, done: f => f.sixpenceTaken || f.museumOpen, needs: f => f.homeVisited, near: ['overcoat', 'bowlerHat', 'ticketMachine', 'lineMap'], room: 'home', say: ["The trains need a ticket, and the machine has prices in shillings.", "Who in this family would still have old money? His coat is hanging in the family home.", "In the family home, open the Old Overcoat until you have been through every pocket."] },
+        { act: 2, done: f => f.ticketBought || f.museumOpen, needs: f => f.sixpenceTaken, near: ['sixpence', 'ticketMachine'], room: 'underground', say: ['You have an old coin. Who still takes old coins?', 'The red ticket machine in the station does.', 'In the Underground, use the Old Sixpence on the Ticket Machine.'] },
+        { act: 2, done: f => f.trainPhase || f.museumOpen, needs: f => f.ticketBought, near: ['ticket', 'lineMap', 'transitNotes'], room: 'underground', say: ['You have a ticket. Now you need the way.', 'The transit notes give the line, the direction and the number of stops.', 'Use the Line Map. Choose the red line, east, then Tottenham Court Road.'] },
+        { act: 2, done: f => f.trainPhase === 'here' || f.museumOpen, needs: f => f.trainPhase, near: ['train', 'platformEdge', 'arrivals', 'lineMap'], room: 'underground', say: ['You know the way now. All you need is a train.', 'It stops right at this platform. The board over the map says when.', 'Wait in the Underground. The train comes in a few seconds.'] },
+        { act: 2, done: f => f.museumOpen, needs: f => f.trainPhase === 'here', near: ['train', 'platformEdge', 'arrivals', 'lineMap'], room: 'underground', say: ['There is a train at the platform.', 'Its doors are open. If you miss it, another one comes.', 'In the Underground, click the Train.'] },
+        { act: 2, done: f => f.glassesTaken || f.shelfRead || f.passageComplete, needs: f => f.museumOpen, near: ['caseCard', 'clayFigure', 'hallBowl', 'intercom', 'staffDoor'], room: 'museum', say: ['There is something in the Museum that is too small to read.', 'Saba left his reading glasses at the family home, in the hall.', 'In the family home, pick up what is in the Brass Bowl.'] },
+        { act: 2, done: f => f.shelfRead || f.passageComplete, needs: f => f.museumOpen && f.glassesTaken, near: ['caseCard', 'clayFigure', 'glasses', 'intercom', 'staffDoor'], room: 'museum', say: ["One of the figures in the Museum looks a lot like Saba's.", 'The card beside it is tiny. You have his glasses.', "In the Museum, use Saba's Glasses on the Small Card."] },
+        { act: 2, done: f => f.vaultOpen || f.passageComplete, needs: f => f.shelfRead, near: ['intercom', 'staffDoor', 'caseCard', 'clayFigure'], room: 'museum', say: ["The staff door is locked, but somebody is behind it.", "Ring the intercom. It wants a name and a shelf, and the card in the glass case has both.", "Use the Intercom. Say Fine, then Shelf 40."] },
+        { act: 2, done: f => f.caseOpened || f.familyProven || f.passageComplete, needs: f => f.homeVisited && (f.vaultOpen || f.shelfRead), near: ['suitcase', 'vPemberton', 'vLedger', 'vShelves'], room: 'vault', say: ['Mr. Pemberton wants to see what Arthur was disguised as.', 'His red ledger says where a certain travelling case went.', 'In the family home, open the Travel Case.'] },
+        { act: 2, done: f => f.familyProven || f.passageComplete, needs: f => f.caseOpened && f.vaultOpen, near: ['collar', 'vPemberton', 'vLedger', 'vShelves'], room: 'vault', say: ['Mr. Pemberton asked to be shown something.', 'What you found in the travel case was a disguise.', "In the Archives, give the Priest's Collar to Mr. Pemberton."] },
+        { act: 2, done: f => f.envelopeTaken || f.passageComplete, needs: f => f.familyProven, near: ['vShelves', 'vPemberton'], room: 'vault', say: ['Mr. Pemberton trusts you now. You came for something on a shelf.', 'The card in the Museum gave the number.', 'In the Archives, pick up what is on the Shelves.'] },
+        { act: 2, done: f => f.stampSteamed || f.passageComplete, needs: f => f.envelopeTaken, near: ['stampedEnvelope', 'vKettle', 'vPemberton', 'buriedBox', 'sandGlobe'], room: 'vault', say: ["That's a lot of glue for one stamp.", "Steam loosens glue, and Mr. Pemberton's kettle never stops.", 'In the Archives, use the Stamped Envelope on the Copper Kettle.'] },
+        { act: 2, done: f => f.passageComplete, needs: f => f.stampSteamed, near: ['lastLetter'], room: 'vault', say: ['There was a letter in that envelope.', 'It is in your bag now.', "Open Saba's Letter."] },
         // Act III
         { done: f => f.streetVisited || f.doorNoteRead, say: ['The second stamp was Dutch.', 'Amsterdam is on your map.', 'Open the Old Map and choose Amsterdam.'] },
         { done: f => f.doorNoteRead, say: ['The left-hand blue door is locked, but somebody left a message on it.', 'Read the note. It says who has the key.', 'In Van Bree Straat, look at the Note on the Door.'] },
@@ -95,6 +95,8 @@
         { done: f => f.porchVisited || f.poppyVisited, say: ['The yearbook has a star chart in it. Who do you know who reads the stars?', 'Your great-aunt Poppy lives in Boston.', 'Open the Old Map and choose Boston.'] },
         { done: f => f.poppyVisited, say: ["You are on Poppy's porch, and it is warmer inside.", 'The door is at the top of the steps.', "On Poppy's porch, open the Front Door."] },
         { done: f => f.laidPlan, say: ['Poppy needs four papers, one for every part of the journey.', 'The first is how it all began, at the farm near Johannesburg.', "In Poppy's house, use the Escape Plan on the Chart Table."] },
+        // Somebody who found the Museum without the notes still needs them for the chart.
+        { done: f => f.notesTaken || f.laidNotes || !f.poppyVisited, say: ['One of the papers for the chart is still in London.', 'Saba left it for whoever came by, on the mantelpiece.', 'Go to London, up to the family home, and pick up the Envelope. Then bring it to Poppy.'] },
         { done: f => f.laidNotes, say: ['The next paper is about getting across, by way of London.', 'Saba wrote it backwards.', "In Poppy's house, use the Transit Notes on the Chart Table."] },
         { done: f => f.laidScript, say: ['The next paper comes from your school in Amsterdam.', 'It has stage directions.', "In Poppy's house, use the Drama Script on the Chart Table."] },
         { done: f => f.laidYearbook, say: ['The last paper comes from the school in Scarsdale.', 'It was in the box with the bus.', "In Poppy's house, use the Heathcote Yearbook on the Chart Table."] },
@@ -589,11 +591,11 @@
 
         const canOpen = () => started && !engine.modalOpen && !engine.intro && !engine.journey && !engine.editMode;
 
-        // In Act I, the open step whose things were touched last; before that, one in this room.
+        // In the acts with several threads, the open step whose things were touched last; before that, one in this room.
         function nextStep() {
             const first = HINTS.find(h => !h.done(flags, engine.inventory));
-            if (!first || !first.near || flags.act1Complete) return first;
-            const open = HINTS.filter(h => h.near && !h.done(flags, engine.inventory) && (!h.needs || h.needs(flags, engine.inventory)));
+            if (!first || !first.near) return first;
+            const open = HINTS.filter(h => h.near && h.act === first.act && !h.done(flags, engine.inventory) && (!h.needs || h.needs(flags, engine.inventory)));
             if (!open.length) return first;
             const last = h => Math.max(0, ...h.near.map(id => (engine.touched || {})[id] || 0));
             const best = open.reduce((a, b) => last(b) > last(a) ? b : a);

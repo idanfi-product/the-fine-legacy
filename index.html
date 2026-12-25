@@ -645,6 +645,8 @@
     const SPEAKERS = {
         // Reads every card, note and letter out loud, whoever wrote it.
         narrator: { name: 'Narrator', voice: { names: ['Samantha', 'Flo (English (US))', 'Google US English'], pitch: 0.95, rate: 0.92 } },
+        // Reads his own birthday card: real recordings of his voice.
+        idan: { name: 'Idan', voice: { names: ['Daniel', 'Reed (English (US))', 'Google UK English Male'], pitch: 0.95, rate: 0.95 } },
         sal: {
             name: 'Sal', x: 456, y: 132, color: '#93c5fd',
             voice: { names: ['Reed (English (US))', 'Eddy (English (US))', 'Daniel', 'Aaron', 'Alex', 'Google US English'], pitch: 0.8, rate: 0.95 }
@@ -1845,6 +1847,43 @@
                     onItem: { ticket: () => boardTrain(), transitNotes: () => boardTrain() }
                 },
                 {
+                    id: 'stripLights', name: "Strip Lights",
+                    x: 160, y: 4, w: 390, h: 18, walkTo: { x: 300, y: 276 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "One of them flickers. It has been about to give up since before I was born."
+                    }
+                },
+                {
+                    id: 'stationPipes', name: "Old Pipes",
+                    x: 80, y: 24, w: 440, h: 14, walkTo: { x: 420, y: 276 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Pipes, painted so many times that they've gone soft at the edges.",
+                        'Push': "I tap one. Somewhere far down the line, somebody taps back."
+                    }
+                },
+                {
+                    id: 'stationTiles', name: "Tiles",
+                    x: 384, y: 104, w: 44, h: 120, walkTo: { x: 406, y: 276 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Cream tiles, thousands of them. One has been put in upside down. I'm not saying which.",
+                        'Push': "In films, one of these opens a secret door. I try nine. A lady moves further down the platform."
+                    }
+                },
+                {
+                    id: 'signalLights', name: "Signal Lights",
+                    x: 12, y: 146, w: 30, h: 18, walkTo: { x: 84, y: 280 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "One red, one yellow. Neither of them means me."
+                    }
+                },
+                {
+                    id: 'stationPuddle', name: "Puddle",
+                    x: 48, y: 302, w: 74, h: 18, walkTo: { x: 140, y: 304 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A puddle, forty metres under the ground. London finds a way."
+                    }
+                },
+                {
                     id: 'platformEdge', name: 'Platform Edge',
                     x: 0, y: 338, w: 640, h: 22, walkTo: { x: 300, y: 326 }, defaultVerb: 'Look at',
                     verbs: { 'Look at': () => waitForTrain(), 'Use': () => waitForTrain(), 'Talk to': () => waitForTrain() }
@@ -1865,7 +1904,7 @@
                     id: 'ticketMachine', name: 'Ticket Machine',
                     x: 432, y: 120, w: 64, h: 138, walkTo: { x: 462, y: 274 }, defaultVerb: 'Use',
                     verbs: {
-                        'Look at': "A red ticket machine. 'OLD COINS ONLY', says a card in the window. It must be the last one in London.",
+                        'Look at': "A red ticket machine. The prices are in shillings. It must be the last one in London.",
                         'Use': () => flags.ticketBought ? 'One ticket is plenty. It has no date on it, so it never runs out.' : "It spits my coin back out.",
                         'Push': 'I give it a friendly shove. It keeps its tickets to itself.',
                         'Pull': 'The tray is empty. I check it twice, like everybody does.'
@@ -1927,6 +1966,57 @@
             fx: {},
             hotspots: [
                 {
+                    id: 'bowlerHat', name: "Bowler Hat",
+                    x: 148, y: 68, w: 36, h: 20, walkTo: { x: 170, y: 284 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A black bowler hat. It makes the coat look like somebody who has forgotten his face.",
+                        'Pick up': "I try it on. It comes down to my chin. I put it back.",
+                        'Open': "There's a slip of paper in the lining! It says 'Hat'."
+                    }
+                },
+                {
+                    id: 'mantelCandle', name: "Candle",
+                    x: 249, y: 118, w: 13, h: 20, walkTo: { x: 266, y: 284 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A candle, burned halfway down. Somebody stopped at the end of a chapter.",
+                        'Pick up': "It's stuck to the mantelpiece by its own wax. We've all been there."
+                    }
+                },
+                {
+                    id: 'mantelBits', name: "Odds and Ends",
+                    x: 264, y: 129, w: 28, h: 9, walkTo: { x: 266, y: 284 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A shell, a thimble and a chess piece. A very small museum, and no queue.",
+                        'Pick up': "Every one of these is somebody's best memory. They stay."
+                    }
+                },
+                {
+                    id: 'letterbox', name: "Letterbox",
+                    x: 582, y: 172, w: 24, h: 14, walkTo: { x: 590, y: 276 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A brass letterbox. Nothing on the mat but the mat.",
+                        'Open': "I look out through the slot. London goes by, from the knees down.",
+                        'Use': "I look out through the slot. London goes by, from the knees down."
+                    }
+                },
+                {
+                    id: 'homePanels', name: "Wall Panels",
+                    x: 502, y: 176, w: 46, h: 42, walkTo: { x: 520, y: 286 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "White wooden panels, all the way round the room.",
+                        'Push': "I knock on one. It's hollow! I knock on the next one. Also hollow. They're all hollow. That's what panels are.",
+                        'Open': "I knock on one. It's hollow! I knock on the next one. Also hollow. They're all hollow. That's what panels are."
+                    }
+                },
+                {
+                    id: 'homeWallpaper', name: "Wallpaper",
+                    x: 396, y: 30, w: 150, h: 120, walkTo: { x: 480, y: 288 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Green wallpaper with little gold diamonds. I count to eleven and lose my place.",
+                        'Pull': "It has held on through two world wars. It isn't going to let go for me."
+                    }
+                },
+                {
                     id: 'mantelEnvelope', name: 'Envelope',
                     x: 296, y: 125, w: 28, h: 13, walkTo: { x: 266, y: 284 }, defaultVerb: 'Pick up',
                     verbs: {
@@ -1972,7 +2062,7 @@
                     id: 'hallBowl', name: 'Brass Bowl',
                     x: 58, y: 180, w: 48, h: 20, walkTo: { x: 138, y: 290 }, defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': () => flags.glassesTaken ? 'Keys to doors that no longer exist.' : 'Old keys, a button, and a pair of reading glasses.',
+                        'Look at': () => flags.glassesTaken ? 'Keys to doors that no longer exist.' : "A brass bowl. It's where pockets get emptied in this house, and nobody ever fills them again.",
                         'Pick up': () => takeGlasses(), 'Open': () => takeGlasses(), 'Use': () => takeGlasses()
                     }
                 },
@@ -1985,7 +2075,7 @@
                     id: 'overcoat', name: 'Old Overcoat',
                     x: 138, y: 68, w: 60, h: 200, walkTo: { x: 170, y: 284 }, defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': () => flags.sixpenceTaken ? "Saba's London coat. Lighter now, by one sixpence." : "An enormous overcoat. 'D. FINE' is sewn inside the collar. One pocket hangs lower than the other.",
+                        'Look at': () => flags.sixpenceTaken ? "Saba's London coat. Lighter now, by one sixpence." : "An enormous overcoat. 'D. FINE' is sewn inside the collar. It has more pockets than I have things.",
                         'Open': () => searchCoat(), 'Pick up': () => searchCoat(), 'Use': () => searchCoat(), 'Pull': () => searchCoat()
                     }
                 },
@@ -2002,7 +2092,7 @@
                     id: 'suitcase', name: 'Travel Case',
                     x: 492, y: 220, w: 50, h: 42, walkTo: { x: 566, y: 290 }, defaultVerb: 'Open',
                     verbs: {
-                        'Look at': () => flags.caseOpened ? "Arthur's case. He travelled light, and in costume." : "A small leather case covered in stickers. The initials say 'A.G.' Arthur's!",
+                        'Look at': () => flags.caseOpened ? "Arthur's case. He travelled light, and in costume." : "A small leather case covered in stickers. Two initials by the handle: 'A.G.'",
                         'Open': () => openCase(), 'Pick up': () => openCase(), 'Use': () => openCase()
                     }
                 },
@@ -2030,10 +2120,41 @@
             fx: {},
             hotspots: [
                 {
+                    id: 'glassRoof', name: "Glass Roof",
+                    x: 160, y: 0, w: 320, h: 60, walkTo: { x: 320, y: 284 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A roof made of sky. In London that's mostly a roof made of cloud."
+                    }
+                },
+                {
+                    id: 'staffSign', name: "Brass Sign",
+                    x: 552, y: 112, w: 50, h: 20, walkTo: { x: 578, y: 280 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "'STAFF'. Not a word about grandsons."
+                    }
+                },
+                {
+                    id: 'caseStand', name: "Display Stand",
+                    x: 412, y: 190, w: 82, h: 76, walkTo: { x: 450, y: 288 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A wooden stand, polished so well that I can see my own shoes.",
+                        'Open': "It looks like a cupboard. I look for the handle. There isn't one. It's a box.",
+                        'Push': "A guard I hadn't noticed coughs. I stop pushing."
+                    }
+                },
+                {
                     id: 'caseCard', name: 'Small Card',
                     x: 464, y: 166, w: 20, h: 20, walkTo: { x: 450, y: 288 }, defaultVerb: 'Look at',
                     verbs: { 'Look at': () => readCard(false), 'Use': () => readCard(false) },
                     onItem: { glasses: () => readCard(true) }
+                },
+                {
+                    id: 'columns', name: "Columns",
+                    x: 386, y: 74, w: 22, h: 176, also: { x: 494, y: 74, w: 40, h: 176 }, walkTo: { x: 366, y: 284 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Stone columns with curls on top. The curls are the hard part. Everybody remembers the column.",
+                        'Push': "I'm fairly sure these are holding the roof up."
+                    }
                 },
                 {
                     id: 'clayFigure', name: 'Clay Figure',
@@ -2099,6 +2220,53 @@
             perspective: { minY: 290, maxY: 354, minScale: 1.5, maxScale: 1.75 },
             fx: { steam: { x: 565, y: 176 } },
             hotspots: [
+                {
+                    id: 'vStepladder', name: "Step Ladder",
+                    x: 218, y: 196, w: 64, h: 92, walkTo: { x: 256, y: 320 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A small step ladder. The top step is dusty. The others aren't.",
+                        'Use': "I climb up. On the top shelf there's a sign: 'IT ISN'T UP HERE EITHER.' I climb down.",
+                        'Pick up': "Where would I put it? The bag has limits. I think."
+                    }
+                },
+                {
+                    id: 'vBoxes', name: "Boxes on Top",
+                    x: 258, y: 24, w: 84, h: 36, walkTo: { x: 256, y: 320 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "One of the boxes says 'FINE' on the side! ...'FINE CHINA. MOSTLY.'",
+                        'Open': "I can't reach. And I've read the word 'mostly'."
+                    }
+                },
+                {
+                    id: 'vBookStack', name: "Stack of Books",
+                    x: 317, y: 184, w: 28, h: 26, walkTo: { x: 330, y: 326 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Six books about how to put a library in order. They're in no particular order."
+                    }
+                },
+                {
+                    id: 'vRedBook', name: "Red Book",
+                    x: 312, y: 264, w: 42, h: 50, walkTo: { x: 330, y: 326 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "'How to Find Things, Volume Two.' I ask about Volume One with my eyebrows. Nobody knows.",
+                        'Pick up': "I open it in the middle. 'As explained in Volume One...' I put it back."
+                    }
+                },
+                {
+                    id: 'vLoosePage', name: "Loose Page",
+                    x: 356, y: 310, w: 40, h: 26, walkTo: { x: 350, y: 332 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A page on the floor, in tiny, careful handwriting. A secret list! 'Wool. Biscuits. More wool.'",
+                        'Pick up': "I pick it up, and put it back exactly where it was lost."
+                    }
+                },
+                {
+                    id: 'vPipes', name: "Pipes",
+                    x: 490, y: 0, w: 110, h: 60, walkTo: { x: 487, y: 350 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Brass pipes. Something is going round in there, and it's in no hurry."
+                    }
+                },
                 {
                     id: 'vLedger', name: 'Red Ledger',
                     x: 458, y: 180, w: 80, h: 36, walkTo: { x: 420, y: 328 }, defaultVerb: 'Look at',
@@ -2201,6 +2369,37 @@
             perspective: { minY: 292, maxY: 348, minScale: 0.95, maxScale: 1.15 },
             fx: {},
             hotspots: [
+                {
+                    id: 'camelSaddle', name: "Saddle",
+                    x: 452, y: 176, w: 62, h: 58, walkTo: { x: 592, y: 304 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A red saddle with diamonds all over it. Somebody spent a winter on that.",
+                        'Open': "There's a pocket! There's sand in it. There's sand in everything.",
+                        'Pull': "The camel turns its head, slowly, like a door in a horror film. I let go."
+                    }
+                },
+                {
+                    id: 'smallStones', name: "Small Stones",
+                    x: 118, y: 332, w: 34, h: 18, walkTo: { x: 180, y: 322 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Two small stones. Four thousand years of building, and nobody needed these.",
+                        'Pick up': "I weigh one in my hand. It's a habit in this family. I put it back."
+                    }
+                },
+                {
+                    id: 'smallPyramid', name: "Smaller Pyramid",
+                    x: 4, y: 118, w: 40, h: 108, also: { x: 44, y: 118, w: 100, h: 38 }, walkTo: { x: 120, y: 300 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "The smaller one. Still bigger than anything I've ever finished."
+                    }
+                },
+                {
+                    id: 'egyptSky', name: "Sky",
+                    x: 0, y: 0, w: 500, h: 56, walkTo: { x: 384, y: 300 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Not one cloud. I take back everything I said about London."
+                    }
+                },
                 {
                     id: 'buriedBox', name: 'Half-Buried Box',
                     x: 278, y: 284, w: 62, h: 36, walkTo: { x: 366, y: 322 }, defaultVerb: 'Open',
@@ -4300,6 +4499,13 @@
 
     // The family joke: a little boy in the school shuttle who always said "I have to go to Egypt".
     // It runs from the poster in the Underground, to this plaque, to the stamp on the envelope.
+    // The coat gives up its pockets one at a time; the last one has the coin.
+    const COAT_LINES = {
+        0: 'The left pocket: a peppermint. It might be older than me.',
+        1: 'The right pocket: lint, and a pencil stub. He never went anywhere without a pencil.',
+        2: ''
+    };
+
     const PHARAOH_LINES = {
         0: "Will you look at that. I recognize the name of that young archaeologist. I guess that kid finally did go to Egypt.",
         1: "Three thousand years old, and still not a scratch on the eyelids. Saba would've stood here all day."
@@ -4323,6 +4529,44 @@
 
     // Good ideas that don't work: item + thing, and item + item
     const TRY_LINES = {
+        // Act II
+        'transitNotes+mantelCandle': "I hold it over the candle. It isn't that kind of secret. It's just rude to me from left to right.",
+        'transitNotes+mantelClock': "The clock doesn't know what time it is. I won't ask it to read.",
+        'glasses+transitNotes': "Now it's very big, and I still can't read it.",
+        'lemon+transitNotes': "The words are already there. They're just not talking to me.",
+        'glasses+portrait': "Up close, the little one is holding something behind his back. The painter knew.",
+        'glasses+lineMap': "Bigger spaghetti.",
+        'birthdayCard+homeMirror': "04. If only.",
+        'escapePlan+homeMirror': "Backwards, it's a plan for breaking in.",
+        'hairpin+suitcase': "It isn't locked. The hairpin is a little disappointed.",
+        'ironBar+suitcase': "It has two perfectly good clasps.",
+        'ironBar+homePanels': "The family let me in with a key under the mat. I'm not going to thank them with a crowbar.",
+        'ironBar+ticketMachine': "There's a camera, a guard and my mother's voice in my head.",
+        'hairpin+ticketMachine': "I give the coin slot a wiggle. It gives me the hairpin back, slightly shorter.",
+        'trowel+ticketMachine': "Not a coin.",
+        'lemon+ticketMachine': "It doesn't take fruit.",
+        'sixpence+hallBowl': "I drop it in and it makes a lovely sound. Then I take it out again. I have plans for it.",
+        'sixpence+tunnel': "I could throw it in and make a wish. I'd only wish I had it back.",
+        'sixpence+platformEdge': "If I drop it down there, it belongs to the mouse.",
+        'sixpence+clayFigure': "I hold it up to the glass. The figure would need to put its arms down first.",
+        'glasses+pharaoh': "There's a tiny chip on the left ear. I promise not to tell anyone.",
+        'collar+homeMirror': "I hold it up to my neck. Bless me. No, it's not for me.",
+        'collar+staffDoor': "I hold up the collar and look holy. The door is not a believer.",
+        'collar+intercom': "It can't see me. That's the trouble with voices.",
+        'ticket+staffDoor': "It says 'STAFF', not 'STATION'.",
+        'hairpin+staffDoor': "I get as far as the keyhole. Something in there says 'Ahem.'",
+        'ironBar+staffDoor': "In a museum? With a crowbar? I'd be on the news before the door was open.",
+        'ironBar+clayFigure': "I'd rather visit it than be visited in prison.",
+        'hoistKey+staffDoor': "Too big. I'm starting to think this key only ever had one friend.",
+        'glasses+vShelves': "Now I can read every label. 'Misc.' 'Misc.' 'Other misc.'",
+        'stampedEnvelope+vRadiator': "It gets warm. I turn it over. Now it's warm on both sides, and just as shut.",
+        'stampedEnvelope+vLamp': "I hold it up to the light. There's a letter in there. The stamp is darker than it should be.",
+        'transitNotes+vKettle': "All that happens is that Saba's handwriting gets damp.",
+        'escapePlan+vKettle': "This has survived the police. It isn't going to be beaten by tea.",
+        'hairpin+buriedBox': "It isn't locked, it's just buried. Those are different problems.",
+        'trowel+buriedBox': "Finally! A trowel, and sand. I dig for a minute. The desert puts it all back.",
+        'glasses+sphinx': "Even with his glasses, the nose is missing.",
+        // Act I
         'hoistKey+studioDoorSpot': 'Wrong key for this door. Also, this door is open.',
         'hoistKey+lockedCabinet': 'The key is bigger than the lock. It is bigger than some doors.',
         'flatKey+lockedCabinet': 'It goes in halfway and gets shy.',
@@ -4790,9 +5034,11 @@
 
     function searchCoat() {
         if (flags.sixpenceTaken) return 'Lint, a peppermint and a pencil stub. The pencil stays with the coat.';
+        const pocket = nextOf('coat', COAT_LINES);
+        if (pocket) return pocket;
         flags.sixpenceTaken = true;
         addItem('sixpence');
-        return "I go through the pockets. A peppermint, a pencil stub... and an old sixpence.";
+        return "The little one on the inside. Something round... an old sixpence.";
     }
 
     function openCase() {
@@ -4840,8 +5086,8 @@
             return null;
         }
         if (!flags.ticketBought) return "I haven't got a ticket.";
-        if (!flags.notesRead) return "A plate of spaghetti, with names on it. I could ride around under London all day.";
-        say('The red line. It goes two ways.');
+        // Nobody has to have read the notes: somebody who knows London, or likes riding trains, gets there too.
+        say(flags.notesRead ? 'The red line. It goes two ways.' : 'A plate of spaghetti, with names on it. This platform only has the red line. It goes two ways.');
         const stops = (dir) => {
             say('How many stops?');
             showChoices(STOPS[dir].map((name, i) => ({ text: `${i + 1}: ${name}`, pick: () => {
@@ -4853,7 +5099,9 @@
         showChoices([
             { text: 'Red line, east.', pick: () => stops('east') },
             { text: 'Red line, west.', pick: () => stops('west') },
-            { text: 'Let me check the notes.', pick: () => showTransitNotes() }
+            engine.inventory.includes('transitNotes')
+                ? { text: 'Let me check the notes.', pick: () => showTransitNotes() }
+                : { text: 'Stay here.', pick: () => say('No hurry. There is always another train.') }
         ]);
         return null;
     }
@@ -4867,14 +5115,19 @@
 
     function ringIntercom() {
         if (flags.vaultOpen) { sayLines([['intercom', "It's open. It said not to ring twice."]]); return null; }
-        sayLines([['intercom', 'Restricted Archives. Name, and shelf number, please.']], () => showChoices([
-            ...[12, 40, 48, 63].map(n => ({ text: `Fine. Shelf ${n}.`, pick: () => {
+        const later = { text: "I'll come back.", pick: () => sayLines([['intercom', "They always say that."]]) };
+        const shelf = () => sayLines([['intercom', 'And the shelf?']], () => showChoices([
+            ...[4, 12, 40, 48, 63].map(n => ({ text: `Shelf ${n}.`, pick: () => {
                 if (n !== 40) { sayLines([['intercom', `Shelf ${n} is umbrellas. Good afternoon.`]]); return; }
                 if (!flags.shelfRead) { sayLines([['intercom', 'And who told you that?'], [null, 'Er... I guessed.'], ['intercom', 'We do not guess here. Find it in writing. Good afternoon.']]); return; }
                 flags.vaultOpen = true;
                 sayLines([['intercom', 'Shelf 40. Goodness. ...I had better put the kettle on.'], [null, 'Bzzzt. The staff door clicks open.']]);
-            } })),
-            { text: "I'll come back.", pick: () => sayLines([['intercom', "They always say that."]]) }
+            } })), later]));
+        sayLines([['intercom', 'Restricted Archives. Whose papers, please?']], () => showChoices([
+            { text: 'Fine.', pick: shelf },
+            { text: 'Goldreich.', pick: () => sayLines([['intercom', 'Goldreich. No papers. One travelling case, and it went home years ago. Good afternoon.']]) },
+            { text: "The Pharaoh's.", pick: () => sayLines([['intercom', 'He has not written to us in some time. Good afternoon.']]) },
+            later
         ]));
         return null;
     }
@@ -4886,7 +5139,7 @@
 
     // --- The Restricted Archives ---
     function talkToKeeper() {
-        sayLines([['pemberton', flags.envelopeTaken ? 'Do let me know what he wrote. No, don\'t. ...Do.' : flags.familyProven ? 'Shelf 40, at eye level. Go on.' : 'Pemberton. Keeper of whatever nobody else will keep. And you say you are a Fine?']], keeperMenu);
+        sayLines([['pemberton', flags.envelopeTaken ? 'Do let me know what he wrote. No, don\'t. ...Do.' : flags.familyProven ? 'You know the number. Go on.' : 'Pemberton. Keeper of whatever nobody else will keep. And you say you are a Fine?']], keeperMenu);
     }
 
     function keeperMenu() {
@@ -4916,7 +5169,7 @@
         flags.familyProven = true;
         sayLines([
             ['pemberton', 'A priest! And by all accounts a very bad one. He kept trying to pay for things.'],
-            ['pemberton', "Then you are who you say. Shelf 40, at eye level. It has been waiting for you rather a long time."]
+            ['pemberton', "Then you are who you say. You know the number. It has been waiting for you rather a long time."]
         ]);
     }
 
@@ -8742,14 +8995,14 @@
     overlay.addEventListener('click', (e) => { if (e.target === overlay) dismissModal(); });
 
     function showBirthdayCard() {
-        const paras = BIRTHDAY_CARD.paragraphs.map(p => `<p data-by="narrator">${escapeHtml(p)}</p>`).join('');
+        const paras = BIRTHDAY_CARD.paragraphs.map(p => `<p data-by="idan">${escapeHtml(p)}</p>`).join('');
         const sign = escapeHtml(BIRTHDAY_CARD.signature).replace(/\n/g, '<br>');
         showModal(`
             <div class="bday-card">
                 <div class="bday-40">40</div>
-                <div class="bday-front" data-by="narrator">${escapeHtml(BIRTHDAY_CARD.front)}</div>
+                <div class="bday-front" data-by="idan">${escapeHtml(BIRTHDAY_CARD.front)}</div>
                 ${paras}
-                <p class="bday-sign" data-by="narrator">${sign}</p>
+                <p class="bday-sign" data-by="idan">${sign}</p>
             </div>
             <div class="modal-btns"><button class="ed-btn primary" data-close>Close card</button></div>
         `);
@@ -8954,7 +9207,8 @@
             <div class="bday-front">TO THE MUSEUM</div>
             <p data-by="narrator">From Marble Arch take the <strong>red line</strong>, towards the <strong>sunrise</strong>.</p>
             <p data-by="narrator">Count <strong>three</strong>, then come up for air. Follow the bookshops.</p>
-            <p data-by="narrator">The machine at the station only likes old money. And you will want my glasses. I always do.</p>
+            <p data-by="narrator">The machine at the station is like me: it never got used to new money.</p>
+            <p data-by="narrator">If they have written it small again, don't blame the Museum. I leave my eyes in the hall, with the keys.</p>
             <p class="bday-sign">D.</p></div>
         `, 'Fold the notes', flags.notesRead ? null : () => say('Not one word of it makes sense. The letters all lean the wrong way.'));
     }
@@ -10275,6 +10529,6 @@
     }
 })();
 </script>
-<script src="ui.js?v=1247"></script>
+<script src="ui.js?v=1248"></script>
 </body>
 </html>
