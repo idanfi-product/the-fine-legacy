@@ -344,7 +344,16 @@
             label: 'Envelope',
             name: 'Stamped Envelope',
             icon: 'envelope',
-            verbs: { 'Look at': 'One stamp: a pyramid, and EGYPT. It is strangely thick, and stuck right over the flap.', 'Open': "It's sealed tight under that stamp. I'm not going to tear it.", 'Pull': "The stamp won't peel." }
+            verbs: {
+                'Look at': () => {
+                    if (flags.egyptVisited) return 'One stamp: a pyramid, and EGYPT. It is strangely thick, and stuck right over the flap.';
+                    sayLines([
+                        [null, 'One stamp: a pyramid, and EGYPT. It is strangely thick, and stuck right over the flap.'],
+                        [null, 'I guess I really DO have to go to Egypt.']
+                    ]);
+                    return null;
+                },
+                'Open': "It's sealed tight under that stamp. I'm not going to tear it.", 'Pull': "The stamp won't peel." }
         },
         lastLetter: {
             label: 'Letter',
@@ -1622,8 +1631,8 @@
                     x: 122, y: 92, w: 96, h: 82, walkTo: { x: 170, y: 276 }, defaultVerb: 'Look at',
                     verbs: {
                         'Look at': () => flags.egyptVisited
-                            ? "'EGYPT AWAIT'. It can keep waiting. I've been."
-                            : "'EGYPT AWAIT'. Someone has pencilled in the corner: 'It can wait. D.' ...Grandpa?",
+                            ? "It's an exhibition about Egypt. I've been to Egypt."
+                            : "It's an exhibition about Egypt. I have to go to Egypt.",
                         'Pick up': "It's been stuck there so long, the wall would come with it."
                     }
                 },
@@ -1810,7 +1819,7 @@
                     id: 'pharaoh', name: 'Pharaoh',
                     x: 110, y: 98, w: 98, h: 170, walkTo: { x: 160, y: 286 }, defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': "Three thousand years old, and still not a scratch on the eyelids. Grandpa would've stood here all day.",
+                        'Look at': () => nextOf('pharaoh', PHARAOH_LINES),
                         'Talk to': "'Long way from home?' He has the look of somebody who'd like to discuss it with a manager.",
                         'Pick up': 'I think that has been tried before.'
                     }
@@ -3871,6 +3880,13 @@
         ]);
         return null;
     }
+
+    // The family joke: a little boy in the school shuttle who always said "I have to go to Egypt".
+    // It runs from the poster in the Underground, to this plaque, to the stamp on the envelope.
+    const PHARAOH_LINES = {
+        0: "Will you look at that. I recognize the name of that young archaeologist. I guess that kid finally did go to Egypt.",
+        1: "Three thousand years old, and still not a scratch on the eyelids. Grandpa would've stood here all day."
+    };
 
     const CABINET_LINES = {
         0: 'Locked. A very small lock, for such a wide cabinet.',
@@ -8558,7 +8574,7 @@
     const TRAIN_HOME = -10;    // where the carriage stands when it has stopped
     const CARRIAGE = { w: 660.5, h: 266, y: 142 };
     const TRAIN_DOOR = 321;     // the middle of the doorway, on the canvas
-    for (const name of ['tube-carriage', 'tube-door-left', 'tube-door-right', 'tube-inside.webp']) art(...name.split('.'));
+    for (const name of ['tube-carriage-2', 'tube-door-left-2', 'tube-door-right-2', 'tube-back', 'tube-back-door', 'tube-end', 'tube-inside.webp']) art(...name.split('.'));
     const MISSED_LINES = {
         0: "The doors close, and off it goes. I've just missed a train by watching it. There'll be another.",
         1: "And there goes that one. London has more trains than I have decisions.",
@@ -8669,17 +8685,42 @@
         src.connect(f).connect(out); src.start(now);
     }
 
-    // The train stands on the near track, so we look through it at the platform:
-    // its glass and its doorway are holes in the picture. Two carriages long.
+    // The train stands on the near track, so we look through it at the platform: in through
+    // the near windows, across the carriage, and out through the far ones. Two carriages, two
+    // ends. The pictures come from scripts/make-train.py.
+    const CARRIAGES = [0, -CARRIAGE.w];
+
+    // The far side of the inside. It slides a little against the near side, as further things do.
+    function drawCarriageBack(x, open, shake) {
+        const back = art('tube-back'), leaf = art('tube-back-door'), y = CARRIAGE.y + shake;
+        if (!back || !art('tube-carriage-2')) return;
+        for (const c of CARRIAGES) {
+            const left = x + c, far = left + Math.max(-9, Math.min(9, (320 - left - CARRIAGE.w / 2) * 0.03)), gap = c ? 0 : open;
+            ctx.save(); ctx.beginPath(); ctx.rect(left, y + 30, CARRIAGE.w, 190); ctx.clip();
+            ctx.save(); ctx.beginPath(); ctx.rect(far + 278.5, y + 39, 104.5, 151); ctx.clip();
+            if (leaf) for (const i of [0, 1]) ctx.drawImage(leaf, far + 278.5 + i * 52 + (i ? 50 : -50) * gap, y + 39, 52.5, 150);
+            ctx.restore();
+            ctx.drawImage(back, far, y, CARRIAGE.w, CARRIAGE.h);
+            ctx.restore();
+        }
+    }
+
+    // The near side. Only the front carriage opens its doors: the other one stops in the tunnel.
     function drawCarriage(x, open, shake) {
-        const car = art('tube-carriage'), doors = [art('tube-door-left'), art('tube-door-right')];
+        const car = art('tube-carriage-2'), doors = [art('tube-door-left-2'), art('tube-door-right-2')], end = art('tube-end');
         if (!car) return;
         const y = CARRIAGE.y + shake;
-        px(x - CARRIAGE.w + 20, y + 44, CARRIAGE.w * 2 - 40, 100, 'rgba(20, 14, 10, 0.22)');
-        doors.forEach((d, i) => { if (d) ctx.drawImage(d, x + 265.5 + i * 65 + (i ? 59 : -59) * open, y + 36, 65, 173.5); });
-        ctx.drawImage(car, x, y, CARRIAGE.w, CARRIAGE.h);
-        ctx.drawImage(car, x - CARRIAGE.w, y, CARRIAGE.w, CARRIAGE.h);
-        for (const w of [[22, 92], [134, 92], [416, 68], [494, 62], [567, 62]]) for (const c of [0, -CARRIAGE.w]) glow(x + c + w[0] + w[1] / 2, y + 60, 46, '255, 226, 160', 0.2);
+        for (const c of CARRIAGES) {
+            doors.forEach((d, i) => { if (d) ctx.drawImage(d, x + c + 265.5 + i * 65 + (i ? 59 : -59) * (c ? 0 : open), y + 36, 65, 173.5); });
+            ctx.drawImage(car, x + c, y, CARRIAGE.w, CARRIAGE.h);
+            for (const w of [[22, 92], [134, 92], [416, 68], [494, 62], [567, 62]]) glow(x + c + w[0] + w[1] / 2, y + 60, 46, '255, 226, 160', 0.12);
+        }
+        if (!end) return;
+        ctx.drawImage(end, x + CARRIAGE.w - 12, y, 46, CARRIAGE.h);
+        glow(x + CARRIAGE.w + 25, y + 180, 60, '255, 240, 190', 0.55);
+        ctx.save(); ctx.translate(x - CARRIAGE.w + 12, y); ctx.scale(-1, 1); ctx.drawImage(end, 0, 0, 46, CARRIAGE.h); ctx.restore();
+        for (const ly of [171.5, 192.5]) blob(x - CARRIAGE.w - 25, y + ly, 4, 5, '#c81e1e');
+        glow(x - CARRIAGE.w - 25, y + 180, 34, '255, 60, 40', 0.4);
     }
 
     function drawPassenger(x, y, walking, facing, time, h = 152) {
@@ -8722,24 +8763,29 @@
             if (q > 0) { ctx.save(); ctx.translate(60 + q * 600, 300 - Math.abs(Math.sin(q * 11)) * 60); ctx.rotate(q * 9); px(-8, -6, 16, 12, '#efe9d8'); px(-6, -3, 11, 1.5, '#8a8272'); px(-6, 1, 9, 1.5, '#8a8272'); ctx.restore(); }
             return;
         }
-        if (t.phase === 'arriving') { const k = 1 - Math.min(1, t.t / 2.4); drawCarriage(TRAIN_HOME - 700 * k * k, 0, shakeOf(time, 0.7 * k)); }
-        else if (t.phase === 'here') drawCarriage(TRAIN_HOME, smooth(t.t / 0.7), 0);
-        else if (t.phase === 'closing') drawCarriage(TRAIN_HOME, 1 - smooth(t.t / 0.7), 0);
-        else if (t.phase === 'leaving') { const k = Math.min(1, t.t / 2.4); drawCarriage(TRAIN_HOME + 1320 * k * k, 0, shakeOf(time, 0.7 * k)); }
+        const k = Math.min(1, t.t / 2.4), late = 1 - k;
+        const [x, open, shake] = t.phase === 'arriving' ? [TRAIN_HOME - 760 * late * late, 0, shakeOf(time, 0.7 * late)]
+            : t.phase === 'leaving' ? [TRAIN_HOME + 1420 * k * k, 0, shakeOf(time, 0.7 * k)]
+            : [TRAIN_HOME, t.phase === 'here' ? smooth(t.t / 0.7) : 1 - smooth(t.t / 0.7), 0];
+        drawCarriageBack(x, open, shake);
+        drawCarriage(x, open, shake);
     }
 
     // He steps through the door, finds a place by the window, and off they go.
     function drawBoarding(j, time) {
         const t = j.time, stand = j.door + 122;
-        const moving = Math.max(0, Math.min(1, (t - 2.9) / 2.5)), x = 1320 * moving * moving;
+        const moving = Math.max(0, Math.min(1, (t - 2.9) / 2.5)), x = 1420 * moving * moving;
+        const open = 1 - smooth((t - 2) / 0.7), shake = shakeOf(time, 0.7 * moving), aboard = t > 0.45;
         const to = Math.min(1, t / 0.4), walk = Math.max(0, Math.min(1, (t - 0.8) / 1.1));
         const hx = j.from.x + (j.door - j.from.x) * to + (stand - j.door) * walk;
         const hy = j.from.y + (346 - j.from.y) * smooth(t / 0.8);
         const facing = t < 0.4 && Math.abs(j.door - j.from.x) > 4 ? Math.sign(j.door - j.from.x) : 1;
+        if (aboard) drawCarriageBack(TRAIN_HOME + x, open, shake); // until then he is still out on the platform
         const up = Math.floor((t - 0.4) * 7), steps = art('hero-actions');
         if (up >= 0 && up < 3 && steps) { const k = 152 / 300; ctx.drawImage(steps, up * 340, 5 * 350, 340, 350, hx - 170 * k, hy - 339.5 * k, 340 * k, 350 * k); }
         else drawPassenger(hx + x, hy, t < 1.9, facing, time);
-        drawCarriage(TRAIN_HOME + x, 1 - smooth((t - 2) / 0.7), shakeOf(time, 0.7 * moving));
+        if (!aboard) drawCarriageBack(TRAIN_HOME + x, open, shake);
+        drawCarriage(TRAIN_HOME + x, open, shake);
         px(0, 0, 640, 360, `rgba(0, 0, 0, ${smooth((t - 4.9) / 0.5)})`);
     }
 
