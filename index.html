@@ -9435,7 +9435,7 @@
                 this.gain = this.source = null;
             }
             if (!name) return;
-            const tune = this.tunes[name] = this.tunes[name] || fetch(`assets/music/${name}.mp3`)
+            const tune = this.tunes[name] = this.tunes[name] || fetch(`assets/music/${name}.mp3?v=2`)
                 .then(r => r.ok ? r.arrayBuffer() : null).then(data => data && ac.decodeAudioData(data)).catch(() => null);
             const music = await tune;
             if (!music || this.name !== name || this.gain) return; // he has moved on
