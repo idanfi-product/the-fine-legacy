@@ -19,10 +19,12 @@ const GAME = path.join(ROOT, 'assets', 'voice');
 const RATE = 24000;
 const FEEL = { 'The player': 0.45, 'Narrator': 0.4, 'Mr. Pemberton': 0.45, 'Intercom (Mr. Pemberton)': 0.45 };
 const HEAT = { 'The player': 0.55 }; // lower keeps a voice steadier from line to line
+const GAP = 0.42; // added between sentences; with the quiet kept around each take it is about 0.55 seconds
 const SAMPLE = "Oh, I remember this place! Wait... did you hear that? No, it's nothing. You know, people used to tell me the strangest stories in here, and I believed every single one of them. Well, almost every one!";
 
 // One sentence at a time; a lone word joins its neighbour, because the model stumbles over it.
 export function sentences(text) {
+    text = text.replace(/(^|[\s(])'([^']*[.!?][^']*)'(?=\s|$)/g, '$1$2'); // a quotation of several sentences would be cut inside its marks
     const parts = text.match(/[^.!?]+(?:[.!?]+["')]*|$)\s*/g)?.map(p => p.trim()).filter(p => /[a-z0-9]/i.test(p)) || [text];
     const out = [];
     for (const p of parts) {
@@ -88,14 +90,40 @@ function tight(a) {
     while (j > i && Math.abs(a[j]) < 0.01) j--;
     return a.subarray(Math.max(0, i - 1200), Math.min(a.length, j + 2400));
 }
+// How a take ends: semitones between its last voiced moment and the lowest point just before, and the ending against the middle of the sentence.
+function ending(a, rate = RATE) {
+    const k = 3, sr = rate / k, x = new Float32Array(Math.floor(a.length / k));
+    for (let i = 0; i < x.length; i++) x[i] = (a[i * k] + a[i * k + 1] + a[i * k + 2]) / 3;
+    const w = Math.round(sr * 0.045), hop = sr / 100, lo = Math.floor(sr / 330), hi = Math.ceil(sr / 58), f = [];
+    let loud = 0;
+    for (let i = 0; i + w + hi < x.length; i += hop) {
+        let e = 0; for (let j = 0; j < w; j++) e += x[i + j] ** 2;
+        loud = Math.max(loud, e);
+        const r = new Float32Array(hi + 2); let top = 0;
+        for (let l = lo - 1; l <= hi + 1; l++) { let s = 0, e2 = 0; for (let j = 0; j < w; j++) { s += x[i + j] * x[i + j + l]; e2 += x[i + j + l] ** 2; } r[l] = s / (Math.sqrt(e * e2) + 1e-9); if (l >= lo && l <= hi) top = Math.max(top, r[l]); }
+        let lag = 0; for (let l = lo; l <= hi && !lag; l++) if (r[l] > 0.9 * top && r[l] >= r[l - 1] && r[l] >= r[l + 1]) lag = l; // the shortest good match, so not an octave low
+        f.push({ e, hz: top > 0.6 && lag ? sr / lag : 0 });
+    }
+    // voiced stretches of at least 40 ms; a short high breath at the very end is not voice
+    const runs = [];
+    f.forEach((p, i) => { if (!p.hz || p.e < loud * 0.004) return; const r = runs[runs.length - 1], b = r && r[r.length - 1]; if (b && b.i === i - 1 && Math.abs(Math.log2(p.hz / b.hz)) < 0.25) r.push({ i, hz: p.hz }); else runs.push([{ i, hz: p.hz }]); });
+    const good = runs.filter(r => r.length >= 4), mid = v => [...v].sort((p, q) => p - q)[v.length >> 1];
+    const all = mid(good.flat().map(p => p.hz)) || 0; if (!all) return null;
+    const v = good.filter(r => { const h = mid(r.map(p => p.hz)); return h < all * 1.9 && h > all * 0.55; }).flat(); if (v.length < 8) return null;
+    const tail = v.filter(p => p.i >= v[v.length - 1].i - 55).map(p => p.hz), end = mid(tail.slice(-5)); let low = Infinity;
+    for (let i = 2; i + 2 < tail.length; i++) low = Math.min(low, mid(tail.slice(i - 2, i + 3)));
+    const st = (p, q) => 12 * Math.log2(p / q);
+    return { rise: Math.max(0, st(end, Math.min(low, end))), above: st(end, mid(v.map(p => p.hz))) };
+}
+const asks = (e, t) => e && !/\?["')]*$/.test(t) && ((e.rise >= 3 && e.above >= -2) || e.rise >= 4.5 || e.above >= 1); // a statement that ends like a question
 const doubtful = [];
 async function perform(text, who) {
     const feel = (FEEL[who] ?? 0.5) + (/!/.test(text) ? 0.1 : 0), n = words(text);
     let best = null;
-    for (let take = 0; take < 3; take++) {
-        const wave = await model.generate({ ...await processor(text), ...await speaker(CAST[who].voice), exaggeration: feel, do_sample: true, temperature: (HEAT[who] ?? 0.7) - take * 0.1, max_new_tokens: Math.min(900, 80 + n * 22) });
+    for (let take = 0; take < 5; take++) {
+        const wave = await model.generate({ ...await processor(text), ...await speaker(CAST[who].voice), exaggeration: feel, do_sample: true, temperature: Math.max(0.3, (HEAT[who] ?? 0.7) - take * 0.05), max_new_tokens: Math.min(900, 80 + n * 22) });
         const a = tight(Float32Array.from(wave.data)), pace = n / (a.length / RATE);
-        const off = pace < 1.1 ? 1.1 / pace : pace > 5.5 ? pace / 5.5 : 1; // babbling or swallowed words
+        const wrong = asks(ending(a), text), off = (pace < 1.1 ? 1.1 / pace : pace > 5.5 ? pace / 5.5 : 1) * (wrong ? 1.4 : 1); // babbling, swallowed words, or a question where there is none
         if (!best || off < best.off) best = { a, off };
         if (off === 1) break;
     }
@@ -116,7 +144,7 @@ function partAt(a, seconds) {
     return [a.subarray(0, at), silence(seconds), a.subarray(at)];
 }
 async function performLine(l) {
-    const gap = silence(0.16), bits = [], marked = (PAUSES[l.text] || l.text).split(/\s*\[pause(?: ([\d.]+)s)?\]\s*/);
+    const gap = silence(GAP), bits = [], marked = (PAUSES[l.text] || l.text).split(/\s*\[pause(?: ([\d.]+)s)?\]\s*/);
     let lone = null;
     for (let i = 0; i < marked.length; i += 2) {
         const list = sentences(spokenText(marked[i])), rest = marked[i + 1] === undefined ? 0.8 : Number(marked[i + 1]), last = i + 2 >= marked.length;
