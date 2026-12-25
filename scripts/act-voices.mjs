@@ -102,11 +102,38 @@ async function perform(text, who) {
     if (best.off > 1.3 && n > 2) doubtful.push(`${who}: ${text}`);
     return best.a;
 }
+// Pauses asked for in voice/pauses.json: [pause] is 0.8 seconds, [pause 2s] is two.
+const PAUSES = JSON.parse(fs.readFileSync(path.join(ROOT, 'voice', 'pauses.json'), 'utf8'));
+const silence = s => new Float32Array(Math.round(RATE * s));
+// A lone word is spoken together with what follows it, and then parted at the longest quiet spot.
+function partAt(a, seconds) {
+    const step = 240, quiet = [];
+    for (let i = 0; i + step <= a.length * 0.7; i += step) { let m = 0; for (let k = i; k < i + step; k++) m = Math.max(m, Math.abs(a[k])); quiet.push(m < 0.02); }
+    let best = [0, 0], from = -1;
+    quiet.forEach((q, i) => { if (!q) { from = -1; return; } if (from < 0) from = i; if (from > 8 && i - from > best[1]) best = [from, i - from]; });
+    console.log(`parted after ${(best[0] * step / RATE).toFixed(2)} s, where it was quiet for ${(best[1] * step / RATE).toFixed(2)} s`);
+    const at = (best[0] + (best[1] >> 1)) * step;
+    return [a.subarray(0, at), silence(seconds), a.subarray(at)];
+}
+async function performLine(l) {
+    const gap = silence(0.16), bits = [], marked = (PAUSES[l.text] || l.text).split(/\s*\[pause(?: ([\d.]+)s)?\]\s*/);
+    let lone = null;
+    for (let i = 0; i < marked.length; i += 2) {
+        const list = sentences(spokenText(marked[i])), rest = marked[i + 1] === undefined ? 0.8 : Number(marked[i + 1]), last = i + 2 >= marked.length;
+        if (!last && words(marked[i]) < 2) { lone = { word: list[0], rest }; continue; }
+        for (const [k, s] of list.entries()) {
+            if (k) bits.push(gap);
+            if (lone && !k) { bits.push(...partAt(await perform(`${lone.word} ${s}`, l.who), lone.rest)); lone = null; }
+            else bits.push(await perform(s, l.who));
+        }
+        if (!last) bits.push(silence(rest));
+    }
+    return bits;
+}
 const started = Date.now(); let made = 0;
 for (const l of todo) {
     if (freeGB() < 1.5) { console.log('stopping: less than 1.5 GB free on the disk'); break; }
-    const gap = new Float32Array(RATE * 0.16), bits = [];
-    for (const s of sentences(spokenText(l.text))) { if (bits.length) bits.push(gap); bits.push(await perform(s, l.who)); }
+    const bits = await performLine(l);
     const pcm = Buffer.concat(bits.map(b => Buffer.from(b.buffer, b.byteOffset, b.byteLength)));
     const tmp = path.join(OUT, l.id + '.part.mp3');
     execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'f32le', '-ar', String(RATE), '-ac', '1', '-i', '-', '-af', [CAST[l.who].filter, 'loudnorm=I=-18:TP=-2'].filter(Boolean).join(','), '-ar', String(RATE), '-b:a', '64k', tmp], { input: pcm });

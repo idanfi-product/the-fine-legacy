@@ -125,14 +125,14 @@
 
     // Shown when the player opens the 40th Birthday Card.
     const BIRTHDAY_CARD = {
-        front: 'Happy 40th Birthday!',
+        front: 'Dear brother: Happy 40th Birthday!',
         paragraphs: [
-            'Forty years! Where did they all go?',
-            'Saba David always said that a stone only shows you what is inside it when you are patient enough to really look. He was patient with stone, and he was patient with all of us.',
-            'Before he passed, he asked us to give you this card on your fortieth, and to send you back to Ma\'ayan Baruch. He said he left something there for you, something he started carrying from Johannesburg in 1948.',
-            'And you know what he always told us: "Look everybody in the eye. It is only polite, and you would be surprised what some of them are keeping."'
+            "Wow, 40! That's a BIG one. I hope you still have a sense of adventure, because let's just say: your tantalizing experience begins NOW!",
+            'Saba David always said that a stone only shows you what is inside it when you are patient enough to really look. He was patient with stone, and he was patient with all of us. I think about our long talks every day.',
+            "Before he passed, he asked me to send you back to Ma'ayan Baruch on the day of your 40th. He said he left something there for you, something he carried all the way from Johannesburg in 1948. You are the one who documented his statues. All of them except one...",
+            'And remember what he told us: "Everyone wears a mask. So look them in the eye, that\'s the way to find what they are keeping."'
         ],
-        signature: 'With all our love,\nThe Family'
+        signature: 'With all my love,\nIdan'
     };
 
     // =========================================================================
@@ -283,7 +283,7 @@
             name: '40th Birthday Card',
             icon: 'card',
             verbs: {
-                'Look at': "A cream card with a big gold '40' on the front. There's writing inside.",
+                'Look at': "A cream card with a big gold '40' on the front. Idan gave it to me before I left. There's writing inside.",
                 'Open': () => { showBirthdayCard(); },
                 'Close': "It's closed. For now."
             }
@@ -953,15 +953,21 @@
                     walkTo: { x: 126, y: 305 }, hand: { x: 64, y: 154 }, lean: true, // behind the figure riding the ox
                     defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': () => flags.keyTaken
-                            ? 'Pale porous limestone with deep, hollow eyes. Nothing glints in there any more.'
-                            : 'Pale porous limestone with deep, hollow eyes. They never quite matched.',
+                        'Look at': () => {
+                            if (flags.keyTaken) return 'Pale porous limestone with deep, hollow eyes. Nothing glints in there any more.';
+                            engine.maskLookedAt = performance.now();
+                            return 'Pale porous limestone with deep, hollow eyes. What did Saba mean?';
+                        },
                         'Pick up': () => takeKeyFromMask(),
                         'Use': () => takeKeyFromMask(),
                         'Open': () => takeKeyFromMask(),
                         'Push': 'It weighs more than a car.',
                         'Pull': 'It weighs more than a car.',
-                        'Talk to': () => flags.keyTaken ? 'The mask has nothing more to say.' : 'I look it in the eye. It looks back.'
+                        'Talk to': () => {
+                            if (flags.keyTaken) return 'The mask has nothing more to say.';
+                            engine.maskLookedAt = performance.now();
+                            return 'I look it in the eye. What is it keeping?';
+                        }
                     }
                 },
                 {
@@ -1046,7 +1052,9 @@
                     id: 'potBrush', name: "Pot of Tools",
                     x: 0, y: 284, w: 42, h: 74, walkTo: { x: 90, y: 296 }, hand: { x: 34, y: 306 }, lean: true, defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': () => flags.brushTaken ? 'Chisels, files and rasps, all standing head down. One gap.' : 'Chisels, files, rasps and a flat brush, all standing head down.',
+                        'Look at': () => flags.brushTaken
+                            ? 'Chisels, files and rasps. Hand made by Abraham Portugali. He started Saba on a path. I want to pick up where he left off.'
+                            : 'Chisels, files, rasps and a flat brush. Hand made by Abraham Portugali. He started Saba on a path. I want to pick up where he left off.',
                         'Pick up': () => takeBrush(),
                         'Use': () => takeBrush(),
                         'Open': "It is a pot. It was born open.",
@@ -1067,7 +1075,7 @@
                     id: 'floorTools', name: "Tools on the Floor",
                     x: 125, y: 327, w: 74, h: 31, walkTo: { x: 206, y: 350 }, hand: { x: 170, y: 344 }, act: 'pick', defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': "Handles, points and one old hammer. He always said the floor was the biggest shelf in the house.",
+                        'Look at': 'Handles, points and one old hammer. Saba kept his tools tidy, no one has tidied up for years.',
                         'Pick up': "I pick up the hammer. The head stays where it is. I put the rest of it back.",
                         'Use': "I would have to know what half of them are for.",
                         'Push': "I tidy them a little with my foot. Somewhere, he is frowning."
@@ -1753,11 +1761,13 @@
                     x: 258, y: 60, w: 358, h: 146, walkTo: { x: 350, y: 224 }, defaultVerb: 'Look at',
                     verbs: {
                         'Look at': () => { sayLines([
-                            [null, 'Hazel and Arthur lived here in the early 1960s. To the neighbours: a young family with a painter for a father. Behind the curtains: the leaders of the struggle against apartheid.'],
+                            [null, 'Hazel and Arthur lived here in the early 1960s. To their neighbours, they must have been a young family with a painter for a father.'],
+                            [null, 'Behind the curtains, they were the leaders of the struggle against apartheid! What heroes!'],
                             [null, 'When the police came, Hazel was the only one who asked to see their warrant. Then she took Arthur his supper, and told them it was his right to eat.'],
-                            [null, 'They locked her up for three months, away from her boys. Miriam, Saba\'s sister, looked after them. Hazel hardly ever spoke about it. So I will.']
+                            [null, 'Saba said, "Hazel is the true hero of that story." She passed not long ago, taking much of it with her.'],
+                            [null, 'They locked her up for three months, away from her boys. Miriam, Saba\'s sister, looked after them. Hazel hardly ever spoke about it, Saba always did. So I will.']
                         ]); },
-                        'Open': "The house is a museum now. I'd rather not go in with sculptor's dust on my shoes."
+                        'Open': "The house is a museum now. Amazing to think our family home is now a museum! I'd rather not go in with sculptor's dust on my shoes."
                     }
                 },
                 {
@@ -4380,7 +4390,7 @@
         'hairpin+hoistKey': 'I clean the teeth of the key with the hairpin. Years of courtyard fall out.',
         'brush+ironstone': 'I brush it clean. Rust red, all the way in.',
         'ironstone+journal': 'I put the stone on the journal so the pages stay open. It is already good at its job.',
-        'birthdayCard+journal': 'His handwriting, and theirs. The same letter F, all these years later.',
+        'birthdayCard+journal': "Saba's handwriting, and Idan's. The same letter F, all these years later.",
         'brush+satchel': 'I brush the satchel. It turns out to be brown.',
         'hairpin+lemon': 'Now I have a lemon with an earring.',
         'brush+lemon': 'I polish the lemon. It has never looked so employable.',
@@ -7498,9 +7508,10 @@
         }
         if (LATER_FX[room.id]) LATER_FX[room.id](time);
         if (room.id === 'studio' && !flags.keyTaken && fx.maskGlint) {
-            // Something in the eye catches the light for a moment, every few seconds; gone once he has the key
+            // Look it in the eye, and something in there catches the light, three times; gone once he has the key
             const k = fx.maskGlint;
-            const beat = time % 4.5, a = beat < 0.9 ? Math.sin(beat / 0.9 * Math.PI) * 0.9 : 0;
+            const since = (performance.now() - (engine.maskLookedAt ?? -1e9)) / 1000 - 0.5;
+            const beat = since % 2.1, a = since > 0 && since < 6.3 && beat < 0.9 ? Math.sin(beat / 0.9 * Math.PI) * 0.9 : 0;
             if (a > 0.1) {
                 // A bright point with rays that thin out
                 const x = k.x + 1, y = k.y, reach = Math.round(a * 8) / 2;
@@ -8921,7 +8932,7 @@
             <p data-by="narrator"><em>David, old friend,</em></p>
             <p data-by="narrator">We've moved to a farm called Liliesleaf, out in Rivonia. Hazel has a veranda, I have a shed, and we have rather a lot of guests. I can't write down who.</p>
             <p data-by="narrator">If things go wrong I'll need a way out, and you are the one I'd trust with it. We have crossed the world together once already. I have put our plan somewhere at the house. Hazel will tell you what I am like.</p>
-            <p data-by="narrator">There is a lock on the shed now, and I can never remember numbers. So it is the year you and I flew off with one stone and no socks. I find I think about that a good deal.</p>
+            <p data-by="narrator">There is a lock on the shed now, and I can never remember numbers, but I remember years, and I'll never forget the year we flew off with one stone and no socks. I find I think about that a good deal.</p>
             <p class="bday-sign" data-by="narrator">Arthur</p>
         `, 'Fold the letter');
     }
@@ -9783,20 +9794,23 @@
         { door: false },
         { wait: 0.9 },
         { say: 'Hello?? ...What did I expect? No one has been here since 2018.' },
-        { say: 'It still feels strange that the studio is so quiet. And dark.' },
+        { say: 'It still feels strange that the studio is so quiet. And dark...' },
         { walk: [[524, 320]], face: 1 },
-        { say: "Saba's riders. When I was little I was sure they moved whenever I looked away." },
+        { say: "Saba's horses. When I was little, I was sure they moved whenever I looked away." },
         { walk: [[478, 330]], face: -1 },
         { say: 'This fellow has been holding up nothing at all for as long as I can remember.' },
         { walk: [[372, 349], [298, 349]], face: -1 },
-        { say: "And you. You're the one who stares." },
+        { say: "And you... You're the one who stares." },
         { wait: 0.7 },
         { say: "...I'd feel better with the light on." },
         { walk: [[LAMP_SPOT.x, LAMP_SPOT.y]], face: 1 },
-        { say: "It's on a string. It was always on a string." },
+        { say: "It's on a string. Let's see if it still works." },
         { light: true },
         { wait: 1.6 },
-        { say: 'There. Happy fortieth birthday to me.' }
+        { say: 'There. Happy fortieth birthday to me!' },
+        { wait: 0.6 },
+        { say: "Idan was right to suggest that I come here. I always felt at home in Saba's studio." },
+        { say: 'He passed the day before my 31st birthday. That was 9 years ago. I still miss him every day.' }
     ];
 
     function startIntro() {
@@ -9884,7 +9898,7 @@
     function beginGame() {
         ui.begun();
         engine.banner = { text: 'ACT I: THE ROOTS', timer: 3.5 };
-        say('Now. That birthday card.');
+        say('Now. That birthday card. Time to read it.');
         updateSentenceBar();
     }
 
@@ -10259,6 +10273,6 @@
     }
 })();
 </script>
-<script src="ui.js?v=1246"></script>
+<script src="ui.js?v=1247"></script>
 </body>
 </html>
