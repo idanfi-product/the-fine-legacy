@@ -6331,13 +6331,9 @@
         const busy = hoistPose().moving, sway = Math.sin(time * 0.9) * 0.4, x = 314 + sway;
         ctx.strokeStyle = '#15110f'; ctx.lineWidth = 1.6;
         ctx.beginPath(); ctx.moveTo(313, 124); ctx.quadraticCurveTo(311, 165, x, 205); ctx.stroke();
-        px(x - 2.5, 202, 5, 5, '#26201c');
-        px(x - 7, 206, 14, 27, '#17120d'); px(x - 6, 207, 12, 25, '#d9a514'); px(x - 6, 207, 3, 25, '#f2c838'); px(x + 4, 207, 2, 25, '#a87a0c');
+        prop('hoist-control', 306.5 + sway, 199.0, 15.0, 35.0);
         const lit = flags.hoistUnlocked ? '#22c55e' : Math.floor(time * 2) % 2 ? '#7f1d1d' : '#ef4444';
-        px(x - 2.5, 209, 5, 4, '#17120d'); px(x - 1.5, 210, 3, 2, lit); glow(x, 211, 7, flags.hoistUnlocked ? '34, 197, 94' : '239, 68, 68', 0.35);
-        blob(x, 217.5, 2.8, 2.8, '#17120d'); blob(x, 217.5, 1.9, 1.9, busy ? '#f5f5f4' : '#3f3f46');
-        blob(x, 223.5, 2.8, 2.8, '#17120d'); blob(x, 223.5, 1.9, 1.9, '#3f3f46');
-        px(x - 1.5, 228, 3, 3, '#17120d');
+        px(x - 1.5, 210, 3, 2, lit); glow(x, 211, 7, flags.hoistUnlocked ? '34, 197, 94' : '239, 68, 68', 0.35);
         if (flags.hoistUnlocked) { px(x - 0.6, 228.5, 1.2, 7, '#8a8f98'); blob(x, 237, 2.3, 2.3, '#8a8f98'); blob(x, 237, 1, 1, '#17120d'); }
     }
 
@@ -6413,6 +6409,13 @@
         if (!artFiles[name]) { artFiles[name] = new Image(); artFiles[name].src = `assets/${name}.${ext}`; }
         return artFiles[name].naturalWidth ? artFiles[name] : undefined;
     }
+
+    // Painted props (assets/prop-*.png), loaded at the start so that none of them pops in late.
+    function prop(name, ...place) {
+        const img = art('prop-' + name);
+        if (img) ctx.drawImage(img, ...place);
+    }
+    for (const name of 'arrivals-board beach-rules bus-stop clay-horse desk-bare desk-gear desk-lamp desk-lens dial dial-needle dolphin-fin envelope exit-sign film-tin hatch hoist-control lemon nail newspaper photo-frame pigeon popcorn-box sheet-notes sheet-plan sheet-script sheet-yearbook station-wall sticker sticky-note street-note tape-player tape-player-open timetable whistle'.split(' ')) art('prop-' + name);
 
     // OBJECT ANIMATION. Everything here only looks at flags, never sets them, so no puzzle or save
     // can depend on it. Someone who arrives later, or loads a save, sees only the end.
@@ -6531,20 +6534,6 @@
         // Bicycles: he can walk along the wall behind them
         street: [[330, [[0, 284], [60, 282], [100, 287], [146, 288], [152, 299], [166, 303], [176, 318], [174, 334], [158, 346], [0, 352]]]]
     };
-    // On Poppy's mantelpiece: the photograph, and the clay horse
-    function drawMantel() { // two brothers, too small to see more than that
-        px(92, 102, 22, 21, '#6b4423'); px(94, 104, 18, 17, '#e9dfc6'); px(95, 105, 16, 15, '#b9ab8c');
-        blob(100, 110, 2, 2.3, '#5e5140'); px(97, 113, 6, 7, '#5e5140'); blob(107, 109, 2, 2.3, '#5e5140'); px(104, 112, 6, 8, '#5e5140');
-        const clay = '#b5673c', shade = '#8a4a28';
-        px(121.4, 117, 2, 6, shade); px(127.2, 117, 2, 6, shade); px(119.8, 117, 2.2, 6, clay); px(125.6, 117, 2.2, 6, clay);
-        blob(124.2, 116.4, 5.2, 2.9, clay);
-        ctx.fillStyle = clay; ctx.beginPath(); ctx.moveTo(119.4, 117); ctx.lineTo(117.6, 111); ctx.lineTo(120.6, 109.6); ctx.lineTo(124.6, 114.2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(117.4, 111.8, 2.9, 1.5, -0.6, 0, Math.PI * 2); ctx.fill();
-        px(119, 108, 1.1, 2.4, clay);
-        ctx.fillStyle = shade; ctx.beginPath(); ctx.moveTo(120.6, 109.4); ctx.lineTo(125, 114); ctx.lineTo(122.8, 114); ctx.fill();
-        ctx.beginPath(); ctx.moveTo(128.6, 114.6); ctx.lineTo(131, 116.6); ctx.lineTo(130, 121); ctx.lineTo(128.6, 117.6); ctx.fill();
-    }
-
     // Her porch: the columns, handrails and railing are nearer than somebody standing behind them.
     const PORCH_FRONT = [
         ['poppy-porch-railing', 154, 188, 214, 72, 260], ['poppy-porch-column-l', 363, 64, 33, 196, 260], ['poppy-porch-column-r', 581, 64, 36, 196, 260],
@@ -6584,17 +6573,13 @@
         ctx.drawImage(riderPiece, 0, 0, 640, 360);
     }
 
-    function drawBusStop() {
-        px(17, 262, 3, 78, '#cbd5e1'); px(7, 246, 24, 20, '#0f172a'); px(8, 247, 22, 18, '#facc15'); px(12, 251, 14, 8, '#0f172a'); px(14, 252.5, 4, 3, '#facc15'); px(20, 252.5, 4, 3, '#facc15'); blob(15, 260, 1.8, 1.8, '#0f172a'); blob(23, 260, 1.8, 1.8, '#0f172a');
-    }
-
     function drawSaddle() {
         if (!flags.saddleTaken && art('sheepskin')) ctx.drawImage(art('sheepskin'), 107, 283, 46, 21);
     }
 
     function drawPiecesInFront() {
         if (engine.currentRoomId === 'scarsdale' && engine.player.y < 333) drawKerb(true);
-        if (engine.currentRoomId === 'eilat' && engine.player.y < 340) drawBusStop();
+        if (engine.currentRoomId === 'eilat' && engine.player.y < 340) prop('bus-stop', 6.5, 246.0, 24.0, 95.0);
         if (engine.currentRoomId === 'porch') drawPorchInFront();
         if (engine.currentRoomId === 'school' && art('theatre-seats')) ctx.drawImage(art('theatre-seats'), 0, 315, 640, 45);
         if (engine.currentRoomId === 'studio' && engine.player.y < 336) drawRiderInFront();
@@ -6659,9 +6644,7 @@
         street(time) {
             drawSaddle();
             if (!flags.doorOpened) {
-                ctx.save(); ctx.translate(274.2, 223); ctx.rotate(-0.06); ctx.scale(0.55, 0.62);
-                px(-6, -9, 12, 17, '#f5ecd4'); px(-4, -5, 8, 1, '#57493a'); px(-4, -2, 7, 1, '#57493a'); px(-4, 1, 8, 1, '#57493a'); px(-1, -10, 2, 3, '#b91c1c');
-                ctx.restore();
+                prop('street-note', 270.0, 217.5, 8.0, 11.5);
             }
             // The shuttle stop: an enamel plate on the little iron post
             if (art('street-stop')) ctx.drawImage(art('street-stop'), 187, 212, 46, 90);
@@ -6686,21 +6669,15 @@
         },
         noamroom(time) {
             // A yellow note stuck to the monitor
-            ctx.save(); ctx.translate(128, 178); ctx.rotate(0.07); px(-13, -9, 26, 19, 'rgba(0, 0, 0, 0.3)'); px(-14, -10, 26, 19, '#f7e27a'); px(-14, -10, 26, 3, '#e3c94f');
-            ctx.fillStyle = '#3a2c0c'; ctx.font = 'bold 6px "Courier New", monospace'; ctx.textAlign = 'center'; ctx.fillText('MY', -1, -1); ctx.fillText('DIARY!!', -1, 5); ctx.restore();
+            prop('sticky-note', 113, 166.5, 29.5, 23.0);
             // The timetable hangs on a nail over the bed
-            px(197, 140, 2, 2, '#d6d3d1');
+            prop('nail', 196.5, 139.5, 3.0, 3.0);
             if (!flags.timetableTaken) {
-                px(187, 142, 23, 26, 'rgba(0, 0, 0, 0.35)'); px(186, 141, 23, 26, '#e8dcb8'); px(186, 141, 23, 5, '#b45309'); px(197, 141, 2, 2, '#57493a');
-                for (let i = 0; i < 6; i++) { px(188, 148 + i * 3, 6, 1.2, '#57493a'); px(196, 148 + i * 3, 11, 1.2, i === 3 ? '#b91c1c' : '#8a7a5c'); }
+                prop('timetable', 185.0, 140.0, 26.0, 25.0);
             }
-            if (flags.scriptTaken) { ctx.fillStyle = '#4a2716'; ctx.beginPath(); ctx.moveTo(62, 272); ctx.lineTo(114, 276); ctx.lineTo(92, 306); ctx.lineTo(34, 300); ctx.fill(); }
+            if (flags.scriptTaken) { prop('desk-bare', 32.0, 272.5, 80.5, 38.0); }
             // The tape in the player, and the empty player with its lid up
-            ctx.save(); ctx.translate(597, 226); ctx.rotate(0.3);
-            px(-11, -7, 22, 14, '#1c1a20'); px(-11, -7, 22, 1.2, '#5b5866');
-            if (flags.cassetteTaken) { px(-8, -4, 16, 9, '#050506'); px(-9, -13, 18, 6, 'rgba(148, 163, 184, 0.75)'); px(-9, -13, 18, 1, '#cbd5e1'); }
-            else { px(-8, -4.5, 16, 10, '#efe4c4'); px(-8, -4.5, 16, 2.5, '#c2410c'); px(-6, -0.5, 12, 4, '#3f3a34'); blob(-3.2, 1.5, 1.5, 1.5, '#efe4c4'); blob(3.2, 1.5, 1.5, 1.5, '#efe4c4'); }
-            ctx.restore();
+            if (flags.cassetteTaken) { prop('tape-player-open', 580.0, 206.5, 37.0, 36.0); } else { prop('tape-player', 580.0, 206.5, 37.0, 36.0); }
             glow(536, 136, 90, '255, 190, 100', 0.10 + 0.02 * Math.sin(time * 1.7));
             glow(94, 200, 70, '150, 235, 255', 0.13 + 0.05 * Math.sin(time * 11) * Math.sin(time * 3.1));
             if (time % 1 < 0.5) px(82, 186, 5, 2, '#0e7490');
@@ -6723,14 +6700,12 @@
             if (art('poster-crucible')) ctx.drawImage(art('poster-crucible'), 39.5, 95.5, 29.5, 43);
             // The way out: a lit sign over the door
             glow(15, 66, 26, '90, 255, 150', 0.3);
-            px(2, 60, 26, 12, '#0d3b22'); px(3, 61, 24, 10, '#1f9d55');
-            ctx.fillStyle = '#eafff1'; ctx.font = 'bold 8px Verdana, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-            ctx.fillText('EXIT', 15, 66.5); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+            prop('exit-sign', 1, 57.5, 28.0, 14.0); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
             const slide = engine.curtain = Math.max(0, Math.min(1, (engine.curtain || 0) + (flags.curtainOpen ? 0.012 : -1)));
             const lit = flags.curtainOpen ? 4 : flags.stageLight;
             const stage = art('theatre-curtain', 'webp');
             if (slide > 0 && stage) ctx.drawImage(stage, 464 * Math.min(4, Math.floor(slide * 4.999)), 0, 464, 326, 204, 62, 232, 163);
-            if (slide >= 1 && !flags.daniLetterTaken) { px(309, 212, 24, 15, '#6b4b2a'); px(309, 211, 24, 15, '#fbf3dc'); ctx.strokeStyle = '#b08d57'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(309, 211); ctx.lineTo(321, 219); ctx.lineTo(333, 211); ctx.stroke(); px(320, 217, 3, 3, '#b91c1c'); }
+            if (slide >= 1 && !flags.daniLetterTaken) { prop('envelope', 309.0, 211.0, 24.0, 16.0); }
             if (lit >= 0) { ctx.save(); ctx.globalCompositeOperation = 'soft-light'; glow(320, 160, 170, LIGHT_COLOURS[lit], 0.95); ctx.restore(); glow(320, 170, 130, LIGHT_COLOURS[lit], 0.2); }
             for (let i = 0; i < 12; i++) { const p = (time * 0.05 + i * 0.29) % 1; px(70 + (i * 97) % 500 + Math.sin(p * 8 + i) * 6, 60 + p * 190, 1, 1, `rgba(255, 240, 200, ${0.6 * Math.sin(p * Math.PI)})`); }
         },
@@ -6743,8 +6718,8 @@
         },
         festival(time) {
             shakeArt(sinceIt('popcorn', flags.reelTaken, time), 1.2, 418, 108, 96, 152);
-            if (!flags.reelTaken) { blob(474, 197, 15, 3.5, '#4b5563'); px(459, 192, 30, 5, '#6b7280'); blob(474, 192, 15, 3.5, '#a3abb8'); blob(474, 192, 4, 1.2, '#4b5563'); }
-            else { px(460, 195, 20, 3, '#b91c1c'); px(460, 197, 20, 1, '#7f1d1d'); }
+            if (!flags.reelTaken) { prop('film-tin', 458.5, 187.0, 31.0, 14.0); }
+            else { prop('popcorn-box', 459.0, 193.0, 24.0, 7.0); }
             for (let i = 0; i < 12; i++) { const p = (time * 1.1 + i * 0.29) % 1; px(432 + (i * 11) % 28, 186 - Math.sin(p * Math.PI) * (12 + (i * 7) % 14), 2.6, 2.6, i % 3 ? '#fef3c7' : '#fde68a'); }
             [[13, 122], [226, 122], [410, 122], [525, 122]].forEach(([x, y], i) => glow(x, y, 34, '255, 190, 100', 0.3 + 0.1 * Math.sin(time * 5 + i * 2) * Math.sin(time * 2.3 + i)));
             if (!flags.reelGiven) for (const [x, c, s] of [[122, '255, 225, 160', 0.5], [506, '255, 200, 200', 0.37]]) {
@@ -6807,7 +6782,7 @@
             g.addColorStop(0, 'rgba(30, 41, 59, 0)'); g.addColorStop(0.5, 'rgba(30, 41, 59, 0.17)'); g.addColorStop(1, 'rgba(30, 41, 59, 0)');
             ctx.fillStyle = g; ctx.fillRect(0, 0, 640, 360);
             const hop = time % 9, x = 112 + (hop < 6 ? Math.floor(hop) * 7 : (9 - hop) * 14), y = PIGEON_Y, d = hop < 6 ? 1 : -1, peck = Math.sin(time * 5) > 0.6 && hop < 6 ? 2 : 0;
-            blob(x, y - 4, 5, 3.2, '#7c8797'); px(x - d * 9 + (d < 0 ? 0 : 0), y - 5, 5, 2, '#5b6473'); blob(x + d * 4, y - 8 + peck, 2.2, 2.2, '#5b7f78'); px(x + d * 6 - 0.5, y - 8 + peck, 2, 1, '#e0a24a'); px(x - 1, y - 1.5, 1, 2, '#b4533c'); px(x + 1.5, y - 1.5, 1, 2, '#b4533c');
+            const pg = peck ? 1 : hop < 6 ? (hop % 1 < 0.35 ? 2 + Math.floor(hop) % 2 : 0) : 2 + Math.floor(time * 6) % 2; if (art('prop-pigeon')) { ctx.save(); ctx.translate(x, y); ctx.scale(d, 1); ctx.drawImage(art('prop-pigeon'), pg * 104, 0, 104, 72, -13, -17.5, 26, 18); ctx.restore(); }
         },
         porch(time) {
             // Leaves come down, and a few run along the paving
@@ -6823,11 +6798,14 @@
             }
         },
         poppy(time) {
-            drawMantel();
+            prop('photo-frame', 91.0, 101.5, 24.0, 22.0); prop('clay-horse', 115.0, 106.0, 17.5, 17.5);
             glow(89, 215, 95, '255, 150, 60', 0.2 + 0.05 * Math.sin(time * 9) + 0.04 * Math.sin(time * 15));
             for (let i = 0; i < 6; i++) { const q = (time * 0.7 + i * 0.17) % 1; px(72 + (i * 23) % 34 + Math.sin(q * 6 + i) * 3, 224 - q * 44, 1.5, 1.5, `rgba(255, 190, 90, ${1 - q})`); }
-            const sheets = [['laidPlan', 239, '#e2cd97'], ['laidNotes', 261, '#fff8e6'], ['laidScript', 283, '#f1e4c4'], ['laidYearbook', 304, '#cfd9ae']];
-            for (const [flag, x, c] of sheets) if (flags[flag]) { px(x + 1, 185, 18, 12, 'rgba(60, 30, 10, 0.45)'); px(x, 183, 18, 12, c); px(x + 3, 186, 12, 1, '#6b5a45'); px(x + 3, 189, 9, 1, '#6b5a45'); px(x + 3, 192, 11, 1, '#6b5a45'); }
+            if (flags.laidPlan) { prop('sheet-plan', 234.5, 182.0, 25.0, 16.0); }
+            if (flags.laidNotes) { prop('sheet-notes', 259.0, 182.5, 21.5, 16.0); }
+            if (flags.laidScript) { prop('sheet-script', 282.5, 181.5, 22.0, 16.0); }
+            if (flags.laidYearbook) { prop('sheet-yearbook', 303.0, 182.5, 25.0, 16.0); }
+            
             if (flags.chartJoined) {
                 // The figure with its arms up, drawn on the big star chart
                 const P = [[296, 164], [308, 134], [328, 134], [340, 164], [312, 104], [326, 104], [296, 74], [342, 74], [319, 56]].map(([x, y]) => [279 + (x - 319) * 1.1, 43 + (y - 56) * 0.74]);
@@ -6857,10 +6835,10 @@
             }
             for (let i = 0; i < 3; i++) {
                 const x = 411 + i * 24, done = flags.dialsSolved || (flags.dialsSet || 0) > i;
-                if (done) { blob(x, 158, 8, 8, '#fef3c7'); ctx.save(); ctx.translate(x, 158); ctx.rotate(0.8 + i); px(-0.8, -6.5, 1.6, 7, '#7f1d1d'); ctx.restore(); }
+                if (done) { const cx = [411.2, 435, 458.6][i]; prop('dial', cx - 9.20, 150.0, 18.0, 18.0); if (art('prop-dial-needle')) { ctx.save(); ctx.translate(cx, 158.9); ctx.rotate(0.8 + i); ctx.drawImage(art('prop-dial-needle'), -1.75, -7.5, 3.5, 9.5); ctx.restore(); } }
                 blob(x, 171.5, 1.8, 1.8, flags.dialsSolved ? '#22c55e' : '#7f1d1d'); if (flags.dialsSolved) glow(x, 171.5, 7, '34, 197, 94', 0.5);
             }
-            if (flags.dialsSolved) { px(418, 206, 38, 26, '#5b3a12'); px(420, 208, 34, 22, '#120c05'); px(412, 206, 6, 27, '#a8741f'); }
+            if (flags.dialsSolved) { prop('hatch', 413.5, 201.0, 43.0, 33.0); }
             for (const [n, c] of [[0, '#ffffff'], [1, '#fbbf24']]) {
                 const x = 96 + n * 480 + Math.sin(time * 0.6 + n * 2) * 34, y = 252 + Math.sin(time * 1.3 + n) * 16, w = 1.2 + 3 * Math.abs(Math.sin(time * 11 + n));
                 px(x - w, y - 2, w, 4, c); px(x + 0.8, y - 2, w, 4, c); px(x, y - 2, 0.9, 5, '#3b2a1c');
@@ -6874,11 +6852,9 @@
             for (let i = 0; i < 34; i++) { const a = Math.sin(time * 1.5 + i * 1.9); if (a > 0) px(300 + (i * 61) % 240, 188 + (i * 23) % 26, 5 + (i % 4) * 2, 1, `rgba(190, 200, 255, ${a * 0.5})`); }
             for (let i = 0; i < 16; i++) { const a = Math.sin(time * 2 + i * 2.3); if (a > 0) px(582 + (i * 7) % 20, 185 + i * 2.6, 9, 1.2, `rgba(255, 226, 150, ${a * 0.8})`); }
             glow(104, 136, 60, '255, 200, 100', 0.2 + 0.04 * Math.sin(time * 5));
-            if (!flags.whistleTaken) { px(172, 178, 1, 10, '#e5e7eb'); px(166, 188, 13, 6, '#e0ad25'); blob(168, 193, 4.5, 4.5, '#e0ad25'); blob(168, 193, 2, 2, '#6b4e0d'); }
+            if (!flags.whistleTaken) { prop('whistle', 167.0, 174.0, 8.5, 28.0); }
             // The beach rules, and the bus stop
-            ctx.fillStyle = '#5b3a1e'; ctx.beginPath(); ctx.moveTo(191, 234); ctx.lineTo(215, 234); ctx.lineTo(219, 282); ctx.lineTo(187, 282); ctx.fill();
-            px(190, 238, 26, 32, '#f3e6c4'); px(193, 241, 20, 4, '#1d4ed8'); for (let i = 0; i < 4; i++) px(193, 249 + i * 5, 14 + (i % 2) * 5, 1.5, '#6b5a45');
-            drawBusStop();
+            prop('beach-rules', 182.5, 236.0, 43.0, 47.0); prop('bus-stop', 6.5, 246.0, 24.0, 95.0);
             // He jumps every time flags.dolphinJump goes up
             const jumps = flags.dolphinJump || 0, d = engine.dolphin || (engine.dolphin = { seen: jumps, at: -9 });
             if (jumps !== d.seen) { d.seen = jumps; d.at = time; }
@@ -6888,7 +6864,7 @@
                 if (fish) { ctx.save(); ctx.beginPath(); ctx.rect(280, 0, 360, 212); ctx.clip(); ctx.drawImage(fish, 144 * Math.min(3, Math.floor(q * 4)), 0, 144, 128, x - 36, y - 32, 72, 64); ctx.restore(); }
             }
             if (q >= 0 && q < 1.3) for (const [sx, s] of [[332, q], [458, q - 0.95]]) if (s > 0 && s < 0.35) for (let i = 0; i < 9; i++) px(sx + (i - 4) * s * 34, 210 - Math.sin(s / 0.35 * Math.PI) * (6 + (i * 5) % 14), 2, 3, '#dbeafe');
-            if (!flags.lensFound && q > 1.3 && time % 6 < 2.6) { const x = 320 + (time % 6) * 44; ctx.fillStyle = '#4a607c'; ctx.beginPath(); ctx.moveTo(x, 210); ctx.quadraticCurveTo(x + 7, 194, x + 15, 195); ctx.quadraticCurveTo(x + 12, 204, x + 17, 210); ctx.fill(); px(x - 5, 210, 27, 1.2, '#c7d2fe'); if (time % 0.6 < 0.4) px(x + 23, 206, 3, 3, '#ffffff'); }
+            if (!flags.lensFound && q > 1.3 && time % 6 < 2.6) { const x = 320 + (time % 6) * 44; prop('dolphin-fin', x - 14, 197.5, 46.0, 17.5);  }
             if (flags.domeOpen) glow(254, 106, 26, '255, 214, 130', 0.75);
         },
         observatory(time) {
@@ -6897,7 +6873,7 @@
             if (fall < 1) for (let i = 0; i < 9; i++) px(286 + fall * 70 - i * 4, 14 + fall * 34 - i * 2, 3, 1.6, `rgba(255, 255, 255, ${(1 - i / 9) * Math.sin(fall * Math.PI)})`);
             for (let i = 0; i < 18; i++) { const q = (time * 0.05 + i * 0.19) % 1; px(70 + (i * 37) % 120 + Math.sin(q * 7 + i) * 9, 240 - q * 110, 1.8, 1.8, `rgba(255, 224, 160, ${0.75 * Math.sin(q * Math.PI)})`); }
             const lamps = [flags.partFitted, flags.lensFitted, flags.deskCalibrated];
-            [[126, 200], [150, 200], [172, 198]].forEach(([x, y], i) => { const on = lamps[i]; ctx.fillStyle = on ? (i === 1 ? '#bae6fd' : '#fde68a') : '#120c05'; ctx.beginPath(); ctx.ellipse(x, y, 6.5, 4.2, 0.25, 0, Math.PI * 2); ctx.fill(); if (on) glow(x, y, 13, i === 1 ? '160, 220, 255' : '255, 220, 120', 0.6); });
+            lamps.forEach((on, i) => { if (!on) return; const [n, x, y, w, h] = [["desk-gear", 118.0, 193.0, 17.0, 13.0], ["desk-lens", 141.0, 192.0, 16.0, 13.0], ["desk-lamp", 164.5, 192.0, 15.0, 12.5]][i]; if (art('prop-' + n)) ctx.drawImage(art('prop-' + n), x, y, w, h); glow(x + w / 2, y + h / 2, 13, i === 1 ? '160, 220, 255' : '255, 220, 120', 0.35); });
             glow(118, 172, 34, '255, 210, 120', 0.18 + 0.03 * Math.sin(time * 2.3));
             // The big telescope opens its eye
             const woke = sinceIt('telescope', flags.deskCalibrated, time);
@@ -6921,7 +6897,7 @@
     };
 
     function drawStoneStar(x, y, r) {
-        const star = art('stone-star');
+        const star = art('prop-stone-star');
         if (star) ctx.drawImage(star, x - r, y - r, r * 2, r * 2);
     }
 
@@ -8816,14 +8792,13 @@
     // The board over the platform, and the sticker on the line map: on the wall, so behind him
     function drawArrivals(time) {
         const here = flags.trainPhase === 'here';
-        px(256, 34, 2, 12, '#1b1714'); px(372, 34, 2, 12, '#1b1714');
-        px(240, 44, 150, 30, '#15110f'); px(242, 46, 146, 26, '#0b0d0a');
+        prop('arrivals-board', 233.5, 29.5, 163.0, 49.0);
         ctx.save(); ctx.fillStyle = '#ffb62e'; ctx.font = 'bold 11px "Courier New", monospace';
         const row = (left, right, y) => { ctx.textAlign = 'left'; ctx.fillText(left, 247, y); ctx.textAlign = 'right'; ctx.fillText(right, 383, y); };
         if (here) { row('MUSEUM', 'NOW', 57); if (ui.calm() || time % 1 < 0.7) row('MIND THE DOORS', '', 69); }
         else if (flags.trainPhase) { row('MUSEUM', '1 MIN', 57); row('RED LINE EAST', '', 69); }
         else { row('RED LINE', '', 57); row('GOOD SERVICE', '', 69); }
-        ctx.translate(270, 172); ctx.rotate(-0.05); px(-17, -7, 34, 14, '#c0261f');
+        prop('sticker', 251.5, 163.0, 37.0, 18.0); ctx.translate(270, 172); ctx.rotate(-0.05);
         ctx.fillStyle = '#ffffff'; ctx.font = 'bold 5px "Courier New", monospace'; ctx.textAlign = 'center'; ctx.fillText('NO TICKET', 0, -1); ctx.fillText('NO TRAIN', 0, 5);
         ctx.restore();
     }
@@ -8841,7 +8816,7 @@
             ctx.strokeStyle = `rgba(255, 255, 255, ${0.28 * near})`; ctx.lineWidth = 1;
             for (let i = 0; i < 12; i++) { const x = ((time * 1.1 + i * 0.137) % 1) * 760 - 60, y = 150 + (i * 53) % 180; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 34, y - 2); ctx.stroke(); }
             const q = (t.t - t.wait + 2.6) / 2.6; // a page of newspaper blows past
-            if (q > 0) { ctx.save(); ctx.translate(60 + q * 600, 300 - Math.abs(Math.sin(q * 11)) * 60); ctx.rotate(q * 9); px(-8, -6, 16, 12, '#efe9d8'); px(-6, -3, 11, 1.5, '#8a8272'); px(-6, 1, 9, 1.5, '#8a8272'); ctx.restore(); }
+            if (q > 0) { ctx.save(); ctx.translate(60 + q * 600, 300 - Math.abs(Math.sin(q * 11)) * 60); ctx.rotate(q * 9); prop('newspaper', -11.5, -9.0, 23.0, 18.0); ctx.restore(); }
             return;
         }
         const k = Math.min(1, t.t / 2.4), late = 1 - k;
@@ -8881,14 +8856,11 @@
             if (t < s || k < -1) return;
             const x = 320 + 1200 * k * Math.abs(k);
             ctx.save(); ctx.beginPath(); ctx.rect(x - 560, 100, 1120, 100); ctx.clip();
-            px(x - 560, 100, 1120, 100, '#e2d8b8'); px(x - 560, 176, 1120, 12, '#2f6b52');
-            for (let g = -560; g < 560; g += 24) px(x + g, 100, 1, 90, 'rgba(90, 80, 55, 0.28)');
-            for (let g = 108; g < 176; g += 12) px(x - 560, g, 1120, 1, 'rgba(90, 80, 55, 0.28)');
             ctx.textAlign = 'center';
+                for (let g = -430 - 215; g <= 645; g += 215) prop('station-wall', x + g - 60, 100, 215, 100);
             const lines = i === 2 ? ['TOTTENHAM', 'COURT ROAD'] : name.split(' ');
             for (const wx of [-430, -215, 0, 215, 430]) {
-                ctx.strokeStyle = '#c0261f'; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(x + wx, 145, 27, 0, Math.PI * 2); ctx.stroke();
-                px(x + wx - 37, 132, 74, 26, '#1e3a8a'); ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px "Courier New", monospace';
+                                ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px "Courier New", monospace';
                 lines.forEach((l, n) => ctx.fillText(l, x + wx, 143 + n * 11));
             }
             ctx.restore();
@@ -8915,8 +8887,7 @@
     }
 
     function drawLemon() {
-        blob(200, 330, 6, 1.6, 'rgba(0, 0, 0, 0.35)'); blob(200, 326, 5.4, 4, '#8a6f0c'); blob(200, 326, 4.6, 3.3, '#e8c51e');
-        px(204, 325, 3, 2, '#c4a312'); px(197, 324, 3, 1, '#fbe978');
+        prop('lemon', 193, 321, 15.0, 12.0);
     }
 
     // The taxi stands nearer than anybody on the pavement or the grass, so it is drawn after the hero.
