@@ -222,11 +222,11 @@
         // ACT V: THE SOUTHERN FINALE
         stallSeen: false,       // Jerusalem: the tool roll on the stall
         storyStep: 0,           // Jerusalem: true things told so far
-        toolsTraded: false,     // Jerusalem: three true things; Rishpon opens
+        toolsTraded: false,     // Jerusalem: three true things
         plateRead: false,       // Rishpon: the plate on the mechanism
         dialsSet: 0,            // Rishpon: how many dials he has turned so far
         dialPicks: '',          // and to what
-        dialsSolved: false,     // Rishpon: 1948, 40, 3; Eilat opens
+        dialsSolved: false,     // Rishpon: 1948, 40, 3
         boardRead: false,       // Eilat: how to call the dolphin
         whistleTaken: false,    // Eilat: whistle from the hut
         lensFound: false,       // Eilat: two short, one long
@@ -3900,10 +3900,61 @@
                     }
                 },
                 {
+                    id: 'jGlobe', name: "Old Globe",
+                    x: 228, y: 108, w: 42, h: 50, walkTo: { x: 262, y: 298 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "An old globe. Half the countries on it have changed their names, and the sea has stayed exactly where it was.",
+                        'Use': "I spin it and stop it with one finger. The middle of the ocean. I do it again. The middle of the ocean.",
+                        'Push': "I spin it and stop it with one finger. The middle of the ocean. I do it again. The middle of the ocean."
+                    }
+                },
+                {
+                    id: 'jCompasses', name: "Two Compasses",
+                    x: 298, y: 120, w: 60, h: 38, walkTo: { x: 330, y: 296 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Two compasses, side by side. They don't agree about north, and they're both very sure.",
+                        'Pick up': "The merchant coughs. It's a very small cough, and it means no."
+                    }
+                },
+                {
+                    id: 'jSpyglass', name: "Brass Telescopes",
+                    x: 386, y: 108, w: 54, h: 66, walkTo: { x: 390, y: 298 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Two brass telescopes, a big one and a small one. The small one is looking up to the big one.",
+                        'Use': "I look through it. I can see the merchant's eye, looking back at me from the other end."
+                    }
+                },
+                {
+                    id: 'jSextant', name: "Sextant",
+                    x: 270, y: 160, w: 58, h: 46, walkTo: { x: 330, y: 296 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A sextant, for finding out where you are at sea. We're in the mountains. Nobody has bought it yet.",
+                        'Use': "I point it at the sun. The sun is behind a carpet."
+                    }
+                },
+                {
+                    id: 'jAstrolabe', name: "Astrolabe",
+                    x: 224, y: 160, w: 32, h: 46, walkTo: { x: 262, y: 298 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "An astrolabe. It tells the time by the stars, if you have an hour to spare.",
+                        'Use': "I turn a ring. According to this it's Tuesday, and spring, and the year 1140.",
+                        'Pick up': "The price tag is turned to the wall. That's never a good sign."
+                    }
+                },
+                {
+                    id: 'jBox', name: "Wooden Box",
+                    x: 410, y: 176, w: 32, h: 30, walkTo: { x: 390, y: 298 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A small wooden box with a brass lock.",
+                        'Open': "'That one is empty,' says the merchant. 'But it is a very good empty.'",
+                        'Pick up': "'That one is empty,' says the merchant. 'But it is a very good empty.'"
+                    }
+                },
+                {
                     id: 'jStall', name: 'Brass Stall',
                     x: 208, y: 108, w: 258, h: 176, walkTo: { x: 330, y: 296 }, defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': () => { flags.stallSeen = true; return flags.toolsTraded ? 'Compasses, astrolabes and scales. There is a clean square in the dust where the tool roll was.' : "Compasses, astrolabes, scales, and a leather roll of tiny tools. The tag says: 'NOT FOR SALE. FOR TRADE.'"; },
+                        'Look at': () => { flags.stallSeen = true; return flags.toolsTraded ? 'Compasses, astrolabes and scales. There is a clean square in the dust where the leather roll was.' : "Compasses, telescopes, a globe. And right at the back, something rolled up in old leather, with no price on it."; },
                         'Pick up': () => { if (flags.toolsTraded) return 'I have what I came for.'; sayLines([['merchant', 'With the eyes, my friend. With the eyes.']]); return null; },
                         'Use': 'I spin a compass. It points at the tea.'
                     }
@@ -3914,14 +3965,39 @@
                     verbs: { 'Look at': 'Coloured glass lamps, a hundred little suns. Somebody dusts them. I would not like to be that somebody.' }
                 },
                 {
+                    id: 'jRug', name: "Red Carpet", far: true,
+                    x: 168, y: 60, w: 40, h: 78, walkTo: { x: 190, y: 300 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A red carpet, being a roof. It must have been a floor once. Everybody here has had more than one job.",
+                        'Pull': "If I pull this, I'll be wearing the shop."
+                    }
+                },
+                {
                     id: 'jSacks', name: 'Spice Sacks',
                     x: 80, y: 190, w: 134, h: 98, walkTo: { x: 146, y: 300 }, defaultVerb: 'Look at',
                     verbs: { 'Look at': 'Cumin, sumac, turmeric, and one that is just called GOOD.', 'Pick up': 'I smell the one called GOOD. It is.', 'Use': 'I sneeze. The whole alley says bless you, in five languages.' }
                 },
                 {
+                    id: 'jVine', name: "Vine", far: true,
+                    x: 100, y: 70, w: 34, h: 84, walkTo: { x: 120, y: 300 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A vine, climbing down the wall instead of up. It has probably seen everything up there already.",
+                        'Pull': "It holds on. It's had a few hundred years of practice.",
+                        'Pick up': "I leave it. It's doing a better job than the mortar."
+                    }
+                },
+                {
                     id: 'jDoor', name: 'Blue Door',
                     x: 14, y: 92, w: 62, h: 182, walkTo: { x: 52, y: 298 }, defaultVerb: 'Look at',
                     verbs: { 'Look at': 'A blue door in a very old wall. The wall was here first, and it lets the door know.', 'Open': "It's somebody's kitchen. They offer me soup. I have to say no three times." }
+                },
+                {
+                    id: 'jFlowers', name: "Pink Flowers", far: true,
+                    x: 512, y: 116, w: 46, h: 56, walkTo: { x: 540, y: 298 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A bougainvillea, falling over the wall like somebody arriving late to a party.",
+                        'Pick up': "One flower comes down by itself. I'll call that a gift."
+                    }
                 },
                 {
                     id: 'jArch', name: 'Arch to the Buses',
@@ -3943,7 +4019,7 @@
                     x: 478, y: 144, w: 60, h: 146, walkTo: { x: 448, y: 306 }, defaultVerb: 'Talk to',
                     verbs: { 'Look at': "Reut, with a wrench in her hand and a plan in her head. I could look at that all day.", 'Talk to': () => talkToReut(), 'Push': "I've never won that one, and she isn't usually holding a wrench." },
                     onItem: {
-                        tools: () => { sayLines([['reut', "Oh, the good tools! Hold on to them, you'll need them down south. I tried tools on that lock. It wants numbers."]]); },
+                        tools: () => { sayLines([['reut', "Oh, the good tools! No, not on my lock. I've tried tools. It just gets offended."]]); },
                         starChart: () => { sayLines([['reut', "So that's your day, all joined up. Look at those arms! That's you, trying to carry the shopping in one go."]]); },
                         birthdayCard: () => { sayLines([['reut', "One card, and off he goes round the world. Next year I'm giving you socks."]]); }
                     }
@@ -3958,9 +4034,43 @@
                     onItem: { tools: "It isn't stuck. It's stubborn." }
                 },
                 {
+                    id: 'rVise', name: "Vise",
+                    x: 368, y: 198, w: 26, h: 20, walkTo: { x: 366, y: 292 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A blue vise. It never lets go of anything, and it has never once been thanked.",
+                        'Use': "I close it on nothing, very firmly. 'Finished?' says Reut.",
+                        'Open': "It opens without a squeak. Of course it does. It's hers."
+                    }
+                },
+                {
+                    id: 'rBrushes', name: "Brushes in a Jar",
+                    x: 310, y: 188, w: 34, h: 24, walkTo: { x: 330, y: 292 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Brushes, washed and standing in a jar, heads up. That's how you know somebody means to come back.",
+                        'Pick up': "I take one out and put it back. It was a different angle. She'll know."
+                    }
+                },
+                {
+                    id: 'rBoxes', name: "Boxes under the Bench",
+                    x: 318, y: 232, w: 70, h: 28, walkTo: { x: 340, y: 292 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "One box says 'SCREWS'. The other one says 'NOT SCREWS'.",
+                        'Open': "It's screws. I look in the other one. It's also screws.",
+                        'Pull': "It's heavier than a box that size has any right to be."
+                    }
+                },
+                {
                     id: 'rBench', name: 'Workbench',
                     x: 306, y: 200, w: 86, h: 76, walkTo: { x: 330, y: 292 }, lean: true, defaultVerb: 'Look at',
                     verbs: { 'Look at': "Everything Reut has ever fixed, and everything she's about to. I think my radio is in one of those boxes.", 'Pick up': "I put it back exactly where it was. That's not fear. That's love.", 'Use': 'I tighten one screw. Reut loosens it again without looking up. We make a good team.' }
+                },
+                {
+                    id: 'rSteps', name: "Wooden Steps",
+                    x: 230, y: 250, w: 70, h: 28, walkTo: { x: 300, y: 290 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Two wooden steps. The top one has a coffee ring on it, where the mornings happen.",
+                        'Use': "I sit down for a second. It's a good step. I can see why the mornings happen here."
+                    }
                 },
                 {
                     id: 'rDoor', name: 'White Door',
@@ -3973,6 +4083,15 @@
                     verbs: { 'Look at': "A lamp, some shelves, and paintbrushes in a jar. It looks like the kind of place where things get finished.", 'Open': "They slide. I slide them back.", 'Use': "I breathe on the glass and draw a little horse. It's a family habit." }
                 },
                 {
+                    id: 'rLanterns', name: "Lanterns",
+                    x: 26, y: 202, w: 20, h: 24, also: { x: 94, y: 202, w: 16, h: 24 }, walkTo: { x: 110, y: 292 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Two lanterns, already lit, though it isn't dark yet. Somebody doesn't want to be late for the evening.",
+                        'Pick up': "'Leave it,' says Reut. How does she do that?",
+                        'Use': "I turn the flame down a little. Then I turn it up again, before anybody says anything."
+                    }
+                },
+                {
                     id: 'rTable', name: 'Supper Table',
                     x: 0, y: 201, w: 137, h: 77, walkTo: { x: 120, y: 292 }, lean: true, defaultVerb: 'Look at',
                     verbs: { 'Look at': "A white cloth, lanterns, flowers in jars. Supper for tonight. So that's why she keeps asking if I'll be home.", 'Pick up': "I reach for an olive. 'Tonight,' says Reut, who isn't even looking.", 'Use': "I try a chair. It's the wobbly one. I always get the wobbly one.", 'Push': "I move one fork a little to the left. Now I've helped." }
@@ -3981,6 +4100,16 @@
                     id: 'rLights', name: 'String Lights', far: true,
                     x: 76, y: 78, w: 416, h: 20, walkTo: { x: 266, y: 292 }, defaultVerb: 'Look at',
                     verbs: { 'Look at': "A string of light bulbs, from the tree to the roof. Eleven little suns, and not one of them in a hurry.", 'Pull': "I've seen what happens when you pull a string in this family.", 'Use': "They're already on. It's that kind of evening." }
+                },
+                {
+                    id: 'rHollow', name: "Hollow in the Tree",
+                    x: 48, y: 146, w: 24, h: 24, walkTo: { x: 110, y: 292 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A hollow in the trunk, about the size of a fist. Something has been moving in and out of it.",
+                        'Use': "I put my hand in. A leaf, a nutshell, and a five shekel coin. I leave all of it. It's somebody's rent.",
+                        'Open': "I put my hand in. A leaf, a nutshell, and a five shekel coin. I leave all of it. It's somebody's rent.",
+                        'Talk to': "I say hello into the tree. It's warmer in there than my voice."
+                    }
                 },
                 {
                     id: 'rOranges', name: 'Orange Tree',
@@ -3993,6 +4122,20 @@
                     verbs: { 'Look at': "A tree as wide as a house. It was here first, and everything else in the garden has arranged itself around that.", 'Push': "It has been leaned on by better people than me.", 'Use': "I put my back against it for a minute. I can hear Reut's bicycle ticking as it cools down.", 'Talk to': "Look after her till I'm back." }
                 },
                 {
+                    id: 'rCypress', name: "Two Cypresses", far: true,
+                    x: 592, y: 46, w: 42, h: 66, walkTo: { x: 590, y: 292 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Two cypresses, very straight, like guests who came too early and don't know where to put their hands."
+                    }
+                },
+                {
+                    id: 'rSky', name: "Evening Sky", far: true,
+                    x: 500, y: 0, w: 140, h: 44, walkTo: { x: 560, y: 292 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Pink, and a bit of purple. If you painted it like that, people would say it was too much."
+                    }
+                },
+                {
                     id: 'rPlants', name: 'Flower Pots',
                     x: 604, y: 168, w: 36, h: 106, walkTo: { x: 596, y: 292 }, lean: true, defaultVerb: 'Look at',
                     verbs: { 'Look at': "Geraniums, and something with spikes that I don't argue with.", 'Pick up': "The spikes and I look at each other. I leave it.", 'Use': "I smell the geranium. It smells like somebody's grandmother's balcony." }
@@ -4001,6 +4144,15 @@
                     id: 'rContainer', name: 'Green Container',
                     x: 141, y: 79, w: 373, h: 196, walkTo: { x: 340, y: 290 }, defaultVerb: 'Look at',
                     verbs: { 'Look at': "A green container in a garden, with a door and windows and a roof. That could only be Reut. And in my family, nobody throws away a good crate." }
+                },
+                {
+                    id: 'rGrass', name: "Grass",
+                    x: 170, y: 306, w: 250, h: 44, walkTo: { x: 300, y: 320 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "More of a rumour than a lawn. The big tree drinks first.",
+                        'Use': "I lie down on my back for a moment. Leaves, sky, leaves. 'You've got a bus,' says Reut.",
+                        'Pick up': "I pick one blade of grass and try to whistle on it. It sounds like a sad duck."
+                    }
                 },
                 {
                     id: 'rBike', name: 'Bicycle to the Bus',
@@ -4057,6 +4209,32 @@
                     verbs: { 'Look at': "Between the big stones there are little ones, holding everything level. You don't notice them until you look. I think that was the point.", 'Pick up': 'I know what happens in films when somebody does that.', 'Push': 'No. Absolutely not.', 'Pull': 'No. Absolutely not.' }
                 },
                 {
+                    id: 'mBlock', name: "Round-topped Stone", far: true,
+                    x: 178, y: 104, w: 88, h: 56, walkTo: { x: 230, y: 296 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "The heaviest one is at the top, on two that look as if they're only helping for a minute. They've been helping since 1986.",
+                        'Use': "I stand under it for as long as I dare. It's about four seconds.",
+                        'Push': "I'm not going to be the one."
+                    }
+                },
+                {
+                    id: 'mStack', name: "Last Tower", far: true,
+                    x: 548, y: 118, w: 92, h: 88, walkTo: { x: 560, y: 298 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "This one leans out over the edge a little, the way people do when they're trying to see better.",
+                        'Talk to': "'What's down there?' I ask it. It's been looking for longer than I have."
+                    }
+                },
+                {
+                    id: 'mGround', name: "Desert Floor",
+                    x: 240, y: 262, w: 300, h: 38, walkTo: { x: 390, y: 310 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Millions of small stones, and every one of them has a shadow of its own.",
+                        'Pick up': "I pick one up. It's still warm. I put it back in the same place, and then I'm not sure it was the same place.",
+                        'Use': "I sit down on the ground. It's very quiet. You can hear how quiet it is."
+                    }
+                },
+                {
                     id: 'mWall', name: "Saba's Stones",
                     x: 10, y: 88, w: 630, h: 190, walkTo: { x: 372, y: 294 }, lean: true, defaultVerb: 'Look at',
                     verbs: {
@@ -4064,6 +4242,14 @@
                         'Use': "I put my hand flat on the stone. It's still warm from the day.",
                         'Push': "Tons of rock, one on top of the other. I push. We both pretend I didn't.",
                         'Talk to': 'They look like they were in the middle of a conversation, and stopped when I came.'
+                    }
+                },
+                {
+                    id: 'mMilky', name: "Milky Way", far: true,
+                    x: 270, y: 0, w: 170, h: 64, walkTo: { x: 330, y: 300 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "It looks as if somebody knocked over the salt, and then decided to leave it.",
+                        'Talk to': "I say thank you. I don't know who to, so I say it in general."
                     }
                 },
                 {
@@ -4111,6 +4297,14 @@
                     }
                 },
                 {
+                    id: 'ePalm', name: "Palm Leaves", far: true,
+                    x: 40, y: 0, w: 110, h: 42, walkTo: { x: 150, y: 312 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Palm leaves, clapping. They'll clap for anything.",
+                        'Pull': "Just out of reach. They were hung up by somebody who'd met children."
+                    }
+                },
+                {
                     id: 'eScope', name: 'Reed Roof', far: true,
                     x: 0, y: 43, w: 245, h: 50, walkTo: { x: 150, y: 312 }, defaultVerb: 'Look at',
                     verbs: { 'Look at': "A roof of reeds, like a haystack that went to sea. And a telescope peeking out of it, waiting for the stars." }
@@ -4119,6 +4313,29 @@
                     id: 'eStairs', name: 'Ladder',
                     x: 20, y: 106, w: 56, h: 124, walkTo: { x: 72, y: 310 }, lean: true, defaultVerb: 'Look at',
                     verbs: { 'Look at': "A ladder up to the deck. There's a sign on it: 'WET FEET OTHER WAY'. I look at my feet.", 'Use': "Two steps up, it says something in wood that I don't want to hear again. I come back down." }
+                },
+                {
+                    id: 'eCurtain', name: "White Curtains", far: true,
+                    x: 60, y: 84, w: 96, h: 20, walkTo: { x: 150, y: 312 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "White curtains, going in and out with the wind, as if the tower was breathing."
+                    }
+                },
+                {
+                    id: 'eRail', name: "Crooked Railing", far: true,
+                    x: 166, y: 106, w: 68, h: 38, walkTo: { x: 190, y: 312 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A railing made of whatever the sea brought. No two pieces are the same, and it all holds.",
+                        'Push': "It moves. It moves back. I like that in a railing."
+                    }
+                },
+                {
+                    id: 'eBush', name: "Green Bush",
+                    x: 76, y: 232, w: 22, h: 54, walkTo: { x: 100, y: 310 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Everything around here is sand, and this bush hasn't heard about it.",
+                        'Use': "I put my hand in. Something in there says 'tss'. I take my hand out."
+                    }
                 },
                 {
                     id: 'eTower', name: 'Wooden Tower',
@@ -4161,14 +4378,38 @@
                     }
                 },
                 {
+                    id: 'eLegs', name: "Crooked Legs", far: true,
+                    x: 250, y: 230, w: 64, h: 40, walkTo: { x: 260, y: 312 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "The tower has more legs than it needs, and none of them are straight. It looks as if it's about to walk into the water.",
+                        'Push': "I'm not going to be the reason it finally does."
+                    }
+                },
+                {
                     id: 'eSea', name: 'The Sea',
                     x: 236, y: 174, w: 404, h: 128, walkTo: { x: 476, y: 314 }, defaultVerb: 'Look at',
                     verbs: {
                         'Look at': () => flags.lensFound ? 'A fin, a splash, and what I can only call a wink.' : 'The Red Sea, which is blue. Now and then a fin goes by, and something glass glints next to it.',
-                        'Use': () => callDolphin(), 'Talk to': () => { if (flags.lensFound) { sayLines([['dolphin', 'Eee-ee-ee!'], [null, 'Same to you!']]); return null; } return 'I shout hello. A fin turns round, waits, and goes away.'; },
+                        'Use': () => callDolphin(), 'Talk to': () => { if (flags.lensFound) { sayLines([['dolphin', 'Eee-ee-ee!'], [null, 'Same to you!']]); return null; } sayLines([[null, 'I shout hello. A fin turns round.'], ['dolphin', 'Ee! Ee! Eeeeeeee!'], [null, 'And off he goes. He always says exactly the same thing.']]); return null; },
                         'Pick up': 'It runs out between my fingers. It always did.'
                     },
                     onItem: { whistle: () => callDolphin(), glasses: "I'm not lending Saba's glasses to a dolphin. I know exactly how that ends." }
+                },
+                {
+                    id: 'eSky', name: "Blue Sky", far: true,
+                    x: 246, y: 0, w: 394, h: 120, walkTo: { x: 420, y: 314 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "It hardly ever rains here. The clouds come to look, and then they go somewhere else to do it."
+                    }
+                },
+                {
+                    id: 'eSand', name: "Sand",
+                    x: 250, y: 326, w: 330, h: 28, walkTo: { x: 400, y: 330 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Footprints going to the water, and footprints coming back. And one set with three toes, going wherever it likes.",
+                        'Pick up': "There's going to be sand in this bag until I'm fifty.",
+                        'Use': "I write 'NOAM WAS HERE'. A wave comes up and corrects it."
+                    }
                 },
                 {
                     id: 'eBus', name: 'Bus Stop',
@@ -4186,10 +4427,67 @@
             fx: {},
             hotspots: [
                 {
+                    id: 'oLamp', name: "Desk Lamp",
+                    x: 100, y: 158, w: 32, h: 22, walkTo: { x: 146, y: 288 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A small lamp, with its head bent down. The only one allowed in here at night.",
+                        'Use': "Click. The stars get brighter. Click. The room does."
+                    }
+                },
+                {
+                    id: 'oGauge', name: "Round Gauge",
+                    x: 148, y: 166, w: 26, h: 22, walkTo: { x: 146, y: 288 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A gauge with one needle. It goes from 'NO' to 'YES'. It's on 'NO'.",
+                        'Push': "I tap on the glass. The needle moves one hair towards 'YES', and thinks better of it.",
+                        'Use': "I tap on the glass. The needle moves one hair towards 'YES', and thinks better of it."
+                    }
+                },
+                {
+                    id: 'oPaper', name: "Sheet of Paper",
+                    x: 142, y: 204, w: 34, h: 16, walkTo: { x: 146, y: 288 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A page from the log. 'Cloudy.' 'Cloudy.' 'Dust.' 'Dolphin.' 'Cloudy.' 'Oh!'",
+                        'Pick up': "I leave it. I'd like to know what the 'Oh!' was, too."
+                    }
+                },
+                {
+                    id: 'oWallPapers', name: "Papers on the Wall",
+                    x: 178, y: 164, w: 24, h: 48, walkTo: { x: 190, y: 290 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Numbers, in very small rows. In the corner somebody got bored and drew a very good fish."
+                    }
+                },
+                {
                     id: 'oDesk', name: 'Control Desk',
                     x: 86, y: 164, w: 116, h: 104, walkTo: { x: 146, y: 288 }, defaultVerb: 'Look at',
                     verbs: { 'Look at': () => lookAtDesk(), 'Use': () => lookAtDesk(), 'Push': () => lookAtDesk() },
                     onItem: { brassPart: () => fitDesk('brassPart'), lens: () => fitDesk('lens'), tools: () => fitDesk('tools'), glasses: "No. Saba's glasses have done enough." }
+                },
+                {
+                    id: 'oFinder', name: "Little Telescope",
+                    x: 252, y: 130, w: 40, h: 46, walkTo: { x: 262, y: 300 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A little telescope, riding on the back of the big one. It finds things, and the big one gets the credit.",
+                        'Use': "I look through it. Black. I take off the cap. Still black, but with more respect."
+                    }
+                },
+                {
+                    id: 'oWeights', name: "Brass Weights",
+                    x: 364, y: 184, w: 36, h: 38, walkTo: { x: 420, y: 300 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Two brass weights, so that something that big can be moved with one finger.",
+                        'Push': "I give it one finger. The whole telescope nods. I take my finger back."
+                    }
+                },
+                {
+                    id: 'oWheel', name: "Iron Wheel",
+                    x: 300, y: 220, w: 30, h: 36, walkTo: { x: 290, y: 304 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "An iron wheel with a worn handle. Somebody has turned this for a great many nights.",
+                        'Use': "It goes round, and nothing else does. Something is still asleep.",
+                        'Push': "It goes round, and nothing else does. Something is still asleep."
+                    }
                 },
                 {
                     id: 'oScope', name: 'Big Telescope',
@@ -4203,14 +4501,55 @@
                     verbs: { 'Look at': "A little star, carved in stone. It's sitting in the starlight as if it had ordered it.", 'Pick up': () => takeStar(), 'Use': () => takeStar(), 'Pull': () => takeStar() }
                 },
                 {
+                    id: 'oBooks', name: "Books and Boxes", far: true,
+                    x: 468, y: 90, w: 76, h: 18, walkTo: { x: 440, y: 296 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Books about the sky, on top of the cabinet, where you need a ladder. That must be a joke somebody was proud of.",
+                        'Pick up': "I stretch. I get dust. Lots of it."
+                    }
+                },
+                {
                     id: 'oCabinet', name: 'Cabinet',
                     x: 462, y: 92, w: 98, h: 176, walkTo: { x: 440, y: 296 }, defaultVerb: 'Look at',
                     verbs: { 'Look at': () => flags.cabinetOpen ? (flags.starTaken ? 'An empty cabinet, with a star-shaped place in the dust.' : 'The cabinet is open, and something is in it.') : "No lock and no handle, only a glass eye in the middle, and the words: 'BRING ME THE LIGHT IT HOLDS UP.'", 'Open': () => flags.cabinetOpen ? "It's open." : "It won't open by hand.", 'Pull': () => flags.cabinetOpen ? "It's open." : "It won't open by hand." }
                 },
                 {
+                    id: 'oPulley', name: "Chains and Pulleys",
+                    x: 418, y: 122, w: 34, h: 76, walkTo: { x: 436, y: 298 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Chains and pulleys, to turn the roof. A whole roof, with one arm.",
+                        'Pull': "Clank. The sky moves a finger's width to the left. I put it back.",
+                        'Use': "Clank. The sky moves a finger's width to the left. I put it back."
+                    }
+                },
+                {
+                    id: 'oDome', name: "Wooden Dome", far: true,
+                    x: 20, y: 0, w: 190, h: 110, walkTo: { x: 146, y: 296 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Wooden ribs, like being inside a boat that somebody turned over to keep the rain off.",
+                        'Talk to': "I say 'hello', and the dome says it back, a bit deeper. It suits it."
+                    }
+                },
+                {
+                    id: 'oBrace', name: "Iron Frame",
+                    x: 2, y: 150, w: 58, h: 116, walkTo: { x: 80, y: 300 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "An iron X, holding up its side of the sky. There's an identical one opposite. They've never met.",
+                        'Push': "It doesn't notice me. It has bigger things on."
+                    }
+                },
+                {
                     id: 'oSlit', name: 'Open Dome',
                     x: 222, y: 0, w: 196, h: 146, walkTo: { x: 262, y: 302 }, defaultVerb: 'Look at',
                     verbs: { 'Look at': 'More stars than dark. Down here the desert keeps the sky clean.' }
+                },
+                {
+                    id: 'oRail', name: "Track in the Floor",
+                    x: 110, y: 322, w: 400, h: 30, walkTo: { x: 262, y: 330 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "A round track, set into the floor. I could walk along it all night and end up exactly here. That sounds familiar.",
+                        'Use': "I walk all the way round it. It takes a while. I end up where I started, and it looks a little different."
+                    }
                 },
                 {
                     id: 'oStairs', name: 'Stairs to the Beach',
@@ -5066,6 +5405,54 @@
 
     // Good ideas that don't work: item + thing, and item + item
     const TRY_LINES = {
+        // Act V
+        'starChart+jStall': "I unroll the chart next to all that brass. For a moment the whole stall looks like it's listening.",
+        'oldMap+jGlobe': "I hold the map against the globe. One of them is wrong about Africa. I'm not getting involved.",
+        'glasses+jCompasses': "With his glasses on they still don't agree.",
+        'lemon+jSacks': "A lemon, among the spices. It's the first time today it looks at home.",
+        'lemon+jMerchant': "The merchant cuts a slice off my lemon and puts it in his tea. He gives me back the rest.",
+        'journal+jMerchant': "He holds it, and doesn't open it. 'This is a story,' he says. 'But I want to hear it, not to read it.'",
+        'birthdayCard+jMerchant': "'Forty!' says the merchant. 'I have a kettle that is older than you.'",
+        'hairpin+jBox': "The merchant watches me with the hairpin. He's not angry. He's interested.",
+        'badge+jArch': "I hold up my hand at the arch. A donkey stops. I didn't expect that to work.",
+        'brush+jLamps': "I dust one lamp. Now it looks wrong. I'd have to do all of them.",
+        'script+jMerchant': "'A play?' says the merchant. 'My friend, I do four shows a day.'",
+        'lemon+rTree': "I hold the lemon up to the tree. No relation.",
+        'lemon+rTable': "I put the lemon in the middle of the table. Reut moves it to the kitchen. It comes back to me somehow.",
+        'lemon+rReut': "'You carried a lemon round the world,' says Reut. 'We have a tree.'",
+        'lastLetter+rReut': "Reut reads it, all the way to the end. Then she folds it exactly the way it was, and holds on to it for a second.",
+        'journal+rReut': "She turns the pages with one clean finger. 'He looks like you,' she says. 'Around the trouble.'",
+        'collar+rReut': "'No,' says Reut. 'We are not getting a cat.'",
+        'hairpin+rMachine': "I've been waiting all day to use this. The wall takes the hairpin, bends it, and hands it back.",
+        'hairpin+rDoor': "'Put it away,' says Reut, with her back to me.",
+        'journal+rMachine': "I open the journal next to the dials. It's all in there somewhere. That's the trouble with it.",
+        'oldMap+rMachine': "I follow the red line with my finger. I've done this trip. I should be able to count it.",
+        'trowel+rGrass': "I dig one small hole. I fill it in again. It was a good hole.",
+        'brush+rWindows': "I clean one corner of the glass. Now I can see a very tidy shelf, and Reut can see me looking.",
+        'whistle+rReut': "I blow the whistle, very softly. 'I'm right here,' says Reut.",
+        'starChart+mSky': "I hold the chart up against the sky. It's all there. It's just that nobody up there has drawn the lines.",
+        'starChart+mWindow': "I hold the chart next to the window. One dot on the paper. In the window there's room for exactly one.",
+        'glasses+mSky': "With his glasses on there are more stars, and all of them have a small friend.",
+        'glasses+mWindow': "I put on his glasses to look through his window. It seems only polite.",
+        'journal+mWall': "I hold the journal against the stone for a moment. I don't know why. It seemed like they should meet.",
+        'brush+mWall': "I brush a little sand off the stone. The desert will put it back tomorrow.",
+        'whistle+mSky': "One small peep, out over the crater. It takes a long time before it comes back.",
+        'lemon+mGround': "I put the lemon on the ground. The roundest thing in the desert. I pick it up again.",
+        'whistle+ePeacock': "He answers. It's a terrible noise. We both stop.",
+        'lemon+ePeacock': "He looks at the lemon, and then he looks at me, with one eye each.",
+        'brush+ePeacock': "He doesn't need any help with how he looks. He's made that clear.",
+        'lens+eSea': "I just got it back. I'm not playing that game again.",
+        'lens+ePath': "I look at the lock through the lens. The teeth look bigger. It doesn't help at all.",
+        'hairpin+ePath': "The hole has more teeth than the hairpin has courage.",
+        'sandGlobe+eSand': "I hold the little desert over the big one. Neither of them is impressed.",
+        'starChart+oDesk': "I spread the chart out on the desk. It's the right size for it, as if somebody had measured.",
+        'glasses+oScope': "The telescope has better glasses than I do.",
+        'whistle+oScope': "Peep. The telescope sleeps through it.",
+        'hairpin+oCabinet': "There's no keyhole. For once the hairpin gets the night off.",
+        'starChart+oCabinet': "I hold the chart in front of the glass eye. It doesn't want a drawing. It wants the real thing.",
+        'glasses+oCabinet': "I look into the glass eye with his glasses on. Now there are four of us.",
+        'lens+oCabinet': "I hold the lens in front of the glass eye. We look at each other, very large.",
+        'brush+oScope': "I dust it from one end to the other. It takes a while. It's a bus with an eye.",
         // Act IV
         'daniLetter+pTable': "It has two places in it and no stars. It stays in the bag.",
         'journal+pTable': "I open it on the table. Poppy closes it again, very gently. 'Not that one,' she says.",
@@ -6416,12 +6803,11 @@
         const here = engine.currentRoomId;
         const places = [
             { text: 'Jerusalem, the Old City.', id: 'jerusalem', open: true },
-            { text: "Rishpon. Reut!", id: 'rishpon', open: flags.toolsTraded },
+            { text: "Rishpon. Reut!", id: 'rishpon', open: true },
             { text: "Mitzpe Ramon. The window.", id: 'ramon', open: flags.ramonVisited || flags.eilatVisited },
-            { text: 'Eilat, the Dolphin Reef.', id: 'eilat', open: flags.dialsSolved },
+            { text: 'Eilat, the Dolphin Reef.', id: 'eilat', open: true },
             { text: "Ma'ayan Baruch. Home.", id: 'yard', open: flags.starTaken }
         ].filter(p => p.open && p.id !== here);
-        if (!places.length) return "There's a bus to everywhere. I just don't know yet which one is mine.";
         say('Which bus?');
         showChoices([
             ...places.map(p => ({ text: p.text, pick: () => p.id === 'yard' ? travelTo('yard') : enterRoom(p.id === 'eilat' && !flags.ramonVisited && !flags.eilatVisited ? 'ramon' : p.id) })),
@@ -6432,10 +6818,10 @@
 
     // --- Jerusalem ---
     function talkToMerchant() {
-        if (flags.toolsTraded) { sayLines([['merchant', 'Rishpon, my friend! Your wife, or an old man and his tea. This is not a difficult one.']]); return; }
+        if (flags.toolsTraded) { sayLines([['merchant', flags.dialsSolved ? "You have the tools, and you have the story. What you do not have is tea. Sit." : 'Rishpon, my friend! Your wife, or an old man and his tea. This is not a difficult one.']]); return; }
         sayLines([['merchant', 'Welcome, welcome. Look with the eyes, pay with whatever you have.']], () => talk([
             ...(flags.storyStep ? [{ text: 'About that story.', pick: () => tellStory() }] : flags.stallSeen ? [{ text: 'That leather roll?', pick: () => sayLines([
-                ['merchant', "Those are not for sale. A sculptor left them with me. He said: somebody will come who knows my story. Give them to that one."],
+                ['merchant', "That is not for sale. A sculptor left it with me. He said: somebody will come who knows my story. Give it to that one."],
                 ['merchant', "So. Tell me the story. Three true things. I will know."]
             ], () => tellStory()) }] : []),
             { text: 'How much is the astrolabe?', pick: () => sayLines([['merchant', 'For you, a special price. For everybody else, a lower one.']]) },
@@ -6444,9 +6830,9 @@
     }
 
     const STORY = [
-        { ask: ['merchant', "First. The best friend ran away in the night. Dressed as what?"], options: ['A soldier.', 'A priest.', 'A baker.'], right: 'A priest.' },
-        { ask: ['merchant', "Ha! Second. Every sculptor begins with somebody else's tools. Who gave him his?"], options: ['Michelangelo.', 'Abraham Portugali.', 'Nobody. He made them himself.'], right: 'Abraham Portugali.' },
-        { ask: ['merchant', 'Good, good. And third. The key in Amsterdam. Who was guarding it?'], options: ['Rembrandt.', 'Erasmus.', 'Spinoza.'], right: 'Spinoza.' }
+        { ask: ['merchant', "First. The best friend ran away in the night. Dressed as what?"], options: ['A soldier.', 'A doctor.', 'A priest.', 'A baker.', 'A postman.'], right: 'A priest.' },
+        { ask: ['merchant', "Ha! Second. Every sculptor begins with somebody else's tools. Who gave him his?"], options: ['His friend Arthur.', 'His mother Hilda.', 'Abraham Portugali.', 'Nobody. He made them himself.'], right: 'Abraham Portugali.' },
+        { ask: ['merchant', 'Good, good. And third. The key in Amsterdam. Who was guarding it?'], options: ['Rembrandt.', 'Mevrouw Brouwer.', 'Erasmus.', 'Spinoza.'], right: 'Spinoza.' }
     ];
 
     // What he has told already stays told.
@@ -6462,9 +6848,13 @@
             sayLines([
                 [null, 'He is a cat. He thinks all day, and he pays no rent.'],
                 ['merchant', "A cat who is a philosopher! Now I know it is true. Nobody would invent that."],
-                ['merchant', 'Take the tools. And go home by way of Rishpon, to the garden with the great tree. This man built a lock there, and nobody can open it.'],
-                [null, "I know that lock. It's in Reut's container. My wife can open anything, and she isn't on speaking terms with it."],
-                ['merchant', 'Your wife is in Rishpon, and you are here, with me? Go, go!']
+                ...(flags.dialsSolved ? [
+                    ['merchant', "Take the tools. He told me: he will come to you first, or he will come to you last. I said, that is every customer."]
+                ] : [
+                    ['merchant', 'Take the tools. The same man built a lock once, and nobody can open it. He was very proud of this.'],
+                    [null, "I know that lock. It's in Reut's garden. My wife can open anything, and she isn't on speaking terms with it."],
+                    ['merchant', 'Your wife is in Rishpon, and you are here, with me? Go, go!']
+                ])
             ]);
         } }))));
     }
@@ -6481,7 +6871,7 @@
             ['reut', "But today you've been everywhere he ever was. So go on, impress me."]
         ], reutMenu) });
         else opts.push({ text: 'What is this brass part for?', pick: () => sayLines([
-            ['reut', 'Those teeth? No idea. But your grandfather only ever talked about one dome. The observatory in Eilat, on top of the tower at the Dolphin Reef.']
+            ['reut', "Those teeth? No idea. But he once told me he'd made a door with no handle, for a place with no roof. I thought it was a riddle. With him it was usually a door."]
         ], reutMenu) });
         opts.push({ text: 'Why a container?', pick: () => sayLines([['reut', "Your grandfather told me his whole life came in one crate. So I got a bigger crate."]], reutMenu) });
         opts.push({ text: 'I missed you.', pick: () => sayLines([['reut', "Good. I missed you too. I'd say it more nicely, but I'm holding a wrench."]], reutMenu) });
@@ -6529,7 +6919,7 @@
     // --- Eilat ---
     function readBeachBoard() {
         flags.boardRead = true;
-        return "'CALLING THE DOLPHIN: two short, one long. (Three short means lunch. Do NOT do three short.) P.S. He has our lens. He thinks it's a game.'";
+        return "'THE DOLPHIN COMES IF YOU CALL HIM BY HIS NAME. HE WILL TELL YOU WHAT IT IS. P.S. Three short means lunch. Do NOT do three short.'";
     }
 
     function takeWhistle() {
@@ -6541,11 +6931,11 @@
     function callDolphin() {
         if (flags.lensFound) { flags.dolphinJump = (flags.dolphinJump || 0) + 1; sayLines([['dolphin', 'Eee-ee-ee!'], [null, 'Off he goes. Show-off.']]); return null; }
         if (!engine.inventory.includes('whistle')) return "I clap, I wave, I say 'here, boy'. Nothing.";
-        if (!flags.boardRead) return 'A brass whistle, a whole sea, and no idea what to play.';
         say('How do I blow it?');
         showChoices([
             { text: 'One long.', pick: () => say('A ferry answers. It sounds confused.') },
             { text: 'Three short.', pick: () => sayLines([['dolphin', 'Eee! Eee! Eee!'], [null, 'He looks at my hands. No fish. He looks at my face. He is very disappointed in me.']]) },
+            { text: 'One short, two long.', pick: () => say('A fin stops, listens, and swims on. I think I called somebody else.') },
             { text: 'Two short, one long.', pick: () => {
                 flags.lensFound = true;
                 flags.dolphinJump = (flags.dolphinJump || 0) + 1;
@@ -6616,7 +7006,7 @@
         const missing = [!flags.partFitted && 'one with teeth', !flags.lensFitted && 'one made for glass'].filter(Boolean);
         if (missing.length === 2) return "Three empty sockets: a toothed one, a round one, and a tiny one marked 'CALIBRATE LAST'.";
         if (!flags.partFitted) return 'The lens is in. The desk is still dark.';
-        if (!flags.lensFitted) return "The brass part is in. There's a note by the round socket: 'Lens dropped in the sea. Ask the dolphin.'";
+        if (!flags.lensFitted) return "The brass part is in. There's a note by the round socket: 'Dropped it in the sea. Sorry. Somebody down there has it.'";
         return "Two sockets full. The tiny one is still waiting.";
     }
 
@@ -7824,7 +8214,7 @@
         const img = art('prop-' + name);
         if (img) ctx.drawImage(img, ...place);
     }
-    for (const name of 'cat-key light-pull arrivals-board reef-door-open-2 peacock-frames peacock-fan beach-rules bus-stop clay-horse desk-bare desk-gear desk-lamp desk-lens dial dial-needle dolphin-fin envelope exit-sign film-tin hatch-green hoist-control lemon nail newspaper photo-frame pigeon popcorn-box sheet-notes sheet-plan sheet-script sheet-yearbook station-wall sticker sticky-note street-note tape-player tape-player-open timetable whistle'.split(' ')) art('prop-' + name);
+    for (const name of 'cat-key light-pull arrivals-board reef-door-open-2 peacock-frames peacock-fan beach-rules bus-stop clay-horse desk-bare desk-gear desk-lamp desk-lens dial dial-needle dolphin-fin envelope exit-sign film-tin hatch-green hoist-control kilkenny-door-shut lemon nail newspaper photo-frame pigeon popcorn-box sheet-notes sheet-plan sheet-script sheet-yearbook station-wall sticker sticky-note street-note tape-player tape-player-open timetable whistle'.split(' ')) art('prop-' + name);
 
     // OBJECT ANIMATION. Everything here only looks at flags, never sets them, so no puzzle or save
     // can depend on it. Someone who arrives later, or loads a save, sees only the end.
@@ -8188,6 +8578,7 @@
             for (let i = 0; i < 16; i++) { const q = (time * 0.04 + i * 0.171) % 1; px(40 + (i * 29) % 130 + q * 30, 120 + q * 180, 1.8, 1.8, `rgba(255, 246, 215, ${0.7 * Math.sin(q * Math.PI)})`); }
         },
         kilkennystreet(time) {
+            if (!flags.kilkennyVisited) prop('kilkenny-door-shut', 342, 212, 32.5, 85); // the painting has it open
             // The net curtains breathe
             for (const [x, y, w, h] of [[279, 70, 34, 50], [372, 70, 34, 50], [454, 76, 34, 46], [548, 76, 34, 46], [86, 218, 34, 42], [180, 218, 30, 42], [466, 218, 34, 42], [552, 218, 32, 42]]) for (let i = 0; i < 3; i++) px(x + 4 + i * 11 + Math.sin(time * 0.9 + i + x) * 4, y, 3.5, h, 'rgba(226, 232, 240, 0.13)');
             glow(340, 203, 26, '255, 220, 150', 0.4 + 0.04 * Math.sin(time * 6));
@@ -11200,6 +11591,6 @@
     }
 })();
 </script>
-<script src="ui.js?v=1251"></script>
+<script src="ui.js?v=1252"></script>
 </body>
 </html>
