@@ -329,6 +329,7 @@ button:hover > .tag, button:focus-visible > .tag { visibility: visible; color: v
 .inv-slot.fresh { animation: fresh 0.5s steps(1) 4; }
 @keyframes fresh { 50% { background: #c9bb68; } }
 .inv-slot canvas { width: calc(var(--icon, 2px) * 44); height: calc(var(--icon, 2px) * 30); image-rendering: pixelated; filter: drop-shadow(calc(var(--icon, 2px) * 2) calc(var(--icon, 2px) * 2) rgba(40, 30, 10, 0.55)); }
+.inv-slot canvas.painted { image-rendering: auto; }
 
 /* ---------- What to say: five slabs over the whole panel ---------- */
 #dialogue-choices {

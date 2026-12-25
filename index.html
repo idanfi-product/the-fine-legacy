@@ -8139,6 +8139,18 @@
         ic.fillText(mark[0], 35, 27);
     }
 
+    // The painted picture of an item takes the place of the drawn one as soon as it is there.
+    const itemPictures = {};
+    function paintItemIcon(c, id) {
+        const img = itemPictures[id] || (itemPictures[id] = Object.assign(new Image(), { src: `assets/icons/${id}.png` }));
+        const paint = () => {
+            c.width = 176; c.height = 120;
+            c.className = 'painted';
+            c.getContext('2d').drawImage(img, 0, 0, 176, 120);
+        };
+        if (img.naturalWidth) paint(); else img.addEventListener('load', paint, { once: true });
+    }
+
     function renderInventory() {
         const grid = document.getElementById('inventory-grid');
         if (!grid) return;
@@ -8160,6 +8172,7 @@
                 c.width = 44; c.height = 30;
                 drawItemIcon(c.getContext('2d'), item);
                 drawIconMark(c.getContext('2d'), id);
+                paintItemIcon(c, id);
                 slot.appendChild(c);
 
                 slot.addEventListener('click', () => onInventoryClick(id));
@@ -8386,7 +8399,7 @@
             <p data-by="narrator">And he still hides things the way he did as a boy. I have lost two pairs of earrings. Both times I looked in the whole house, and both times I was standing on them.</p>
             <p data-by="narrator">Yes, I married him. Stop laughing.</p>
             <p class="bday-sign" data-by="narrator">Your cousin,<br>Hazel</p>
-        `, 'Fold the note');
+        `, 'Fold the note', null, '#e4dcf6');
     }
 
     function showArthurLetter() {
