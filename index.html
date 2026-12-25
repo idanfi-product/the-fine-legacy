@@ -2028,8 +2028,13 @@
                     }
                 },
                 {
+                    id: 'sNote', name: 'Note on the Door', gone: () => flags.doorOpened,
+                    x: 283, y: 215, w: 11, h: 14, walkTo: { x: 306, y: 294 }, lean: true, defaultVerb: 'Look at',
+                    verbs: { 'Look at': () => readDoorNote(), 'Pick up': () => readDoorNote(), 'Open': () => readDoorNote() }
+                },
+                {
                     id: 'sDoor', name: 'Souterrain Door',
-                    x: 106, y: 192, w: 36, h: 80, walkTo: { x: 146, y: 297 }, defaultVerb: 'Open',
+                    x: 280, y: 206, w: 19, h: 54, also: { x: 280, y: 260, w: 26, h: 30 }, walkTo: { x: 306, y: 294 }, hand: { x: 295, y: 234 }, lean: true, defaultVerb: 'Open', // two doors under one arch: right goes down, left goes up
                     verbs: {
                         'Look at': () => flags.doorOpened
                             ? 'The door is open, and the steps go down behind it.'
@@ -2044,11 +2049,6 @@
                         flatKey: 'That one is for Johannesburg. It has come a long way to not fit.',
                         lastLetter: "'Down the steps, to the room under the house.' This is it."
                     }
-                },
-                {
-                    id: 'sNote', name: 'Note on the Door', gone: () => flags.doorOpened,
-                    x: 92, y: 226, w: 14, h: 22, walkTo: { x: 122, y: 297 }, defaultVerb: 'Look at',
-                    verbs: { 'Look at': () => readDoorNote(), 'Pick up': () => readDoorNote(), 'Open': () => readDoorNote() }
                 },
                 {
                     id: 'sStop', name: 'Shuttle Stop',
@@ -2085,11 +2085,28 @@
                     verbs: { 'Look at': 'A fine bay window, exactly the right size for one armchair and one person who watches the street.' }
                 },
                 {
-                    id: 'sBlueDoors', name: 'Blue Doors',
-                    x: 266, y: 176, w: 88, h: 114, walkTo: { x: 304, y: 302 }, defaultVerb: 'Look at',
+                    id: 'sUpDoor', name: 'Upstairs Door',
+                    x: 267, y: 205, w: 12, h: 55, also: { x: 269, y: 260, w: 11, h: 30 }, walkTo: { x: 262, y: 296 }, lean: true, defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': "The upstairs neighbours' doors. All the steps here go up. Grandpa's letter said down.",
-                        'Open': "Those steps go up. Grandpa's letter said down.", 'Talk to': 'I ring. A voice says something in Dutch, and it does not sound like yes.'
+                        'Look at': "Two doors, side by side. The left one goes up. The right one goes down.",
+                        'Open': "That one goes up. Grandpa's letter said down.", 'Use': "That one goes up. Grandpa's letter said down.", 'Push': "That one goes up. Grandpa's letter said down."
+                    }
+                },
+                {
+                    id: 'sBrownDoor', name: 'Brown Door',
+                    x: 106, y: 192, w: 36, h: 80, walkTo: { x: 146, y: 297 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "The neighbours' front door. I came home to it once, by mistake. They gave me soup.",
+                        'Open': "Wrong house. I'm forty. I should know this by now.", 'Use': "Wrong house. I'm forty. I should know this by now.", 'Push': "Wrong house. I'm forty. I should know this by now."
+                    },
+                    onItem: { souterrainKey: "Wrong house. I'm forty. I should know this by now." }
+                },
+                {
+                    id: 'sBlueDoors', name: 'Blue Door Next Door',
+                    x: 316, y: 176, w: 40, h: 114, walkTo: { x: 336, y: 300 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': 'The same blue, but not the same house.',
+                        'Open': 'Locked. And not mine.', 'Talk to': 'I ring. A voice says something in Dutch, and it does not sound like yes.'
                     }
                 },
                 {
@@ -4512,7 +4529,7 @@
     const AMSTERDAM_ROOMS = ['street', 'canal', 'noamroom', 'school'];
 
     function backToStreet(byShuttle) {
-        return enterRoom('street', byShuttle ? { x: 236, y: 312, facing: 1 } : engine.currentRoomId === 'canal' ? { x: 520, y: 334, facing: -1 } : { x: 186, y: 304, facing: 1 });
+        return enterRoom('street', byShuttle ? { x: 236, y: 312, facing: 1 } : engine.currentRoomId === 'canal' ? { x: 520, y: 334, facing: -1 } : { x: 306, y: 296, facing: 1 });
     }
 
     // --- Van Bree Straat ---
@@ -6461,7 +6478,7 @@
         { room: 'liliesleaf', when: () => flags.planFound, file: 'liliesleaf-step-frames', fw: 96, fh: 48, fps: 4, seq: [0, 1, 2], end: 2, x: 328, y: 192, w: 48, h: 24 },
         { room: 'egypt', when: () => flags.boxOpened, file: 'egypt-box-frames', fw: 168, fh: 180, fps: 5, seq: [0, 1, 2, 2, 2, 2, 2, 2], end: 3, x: 268, y: 236, w: 84, h: 90 },
         { room: 'museum', when: () => flags.vaultOpen, file: 'museum-staff-frames', fw: 126, fh: 318, fps: 6, seq: [0, 1, 2, 3], end: 3, x: 547, y: 98, w: 63, h: 159 },
-        { room: 'street', when: () => flags.doorOpened, file: 'street-door-frames', fw: 80, fh: 144, fps: 7, seq: [0, 1, 2, 3, 4], end: 4, x: 104, y: 211, w: 40, h: 72 },
+        { room: 'street', when: () => flags.doorOpened, file: 'street-door-2-frames', fw: 114, fh: 324, fps: 7, seq: [0, 1, 2, 3, 4], end: 4, x: 280, y: 206, w: 19, h: 54 },
         { room: 'scarsdale', when: () => flags.garageOpen, file: 'scarsdale-garage-frames', fw: 139, fh: 152, fps: 6, seq: [0, 1, 2, 3, 4, 5], end: 5, back: true, x: 498, y: 187.5, w: 69.5, h: 76 },
         { room: 'observatory', when: () => flags.cabinetOpen, file: 'observatory-cabinet-frames', fw: 259, fh: 370, fps: 6, seq: [0, 1, 2, 3], end: 3, start: 0, x: 442.5, y: 88, w: 129.5, h: 185 }
     ];
@@ -6609,7 +6626,7 @@
         street(time) {
             drawSaddle();
             if (!flags.doorOpened) {
-                ctx.save(); ctx.translate(98, 236); ctx.rotate(-0.06);
+                ctx.save(); ctx.translate(288.8, 223); ctx.rotate(-0.06); ctx.scale(0.62, 0.62);
                 px(-6, -9, 12, 17, '#f5ecd4'); px(-4, -5, 8, 1, '#57493a'); px(-4, -2, 7, 1, '#57493a'); px(-4, 1, 8, 1, '#57493a'); px(-1, -10, 2, 3, '#b91c1c');
                 ctx.restore();
             }
