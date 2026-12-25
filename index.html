@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>The Fine Legacy</title>
-    <link rel="stylesheet" href="ui.css?v=1236">
+    <link rel="stylesheet" href="ui.css?v=1238">
 </head>
 <body>
 
@@ -9705,7 +9705,10 @@
     }
 
     window.addEventListener('keydown', (e) => {
-        if (engine.intro) return;
+        if (engine.intro) {
+            if (engine.modalOpen && e.code === 'Escape') dismissModal(); // Load game, on the title screen
+            return;
+        }
         const typing = document.activeElement;
         if (isTypingTarget(typing) && !(typing.type === 'range' && e.code === 'Escape')) return;
         if (ui.key(e)) return;
@@ -10253,6 +10256,6 @@
     }
 })();
 </script>
-<script src="ui.js?v=1243"></script>
+<script src="ui.js?v=1245"></script>
 </body>
 </html>

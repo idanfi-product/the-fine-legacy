@@ -11,6 +11,9 @@
     // Test addresses start clean and leave the player's saved game alone.
     const SAVES = !(DEV || params.has('skip')) || params.has('continue');
     const SAVE_KEY = 'fineLegacy.save';
+    const SLOTS_KEY = 'fineLegacy.slots';
+    const LOAD_KEY = 'fineLegacy.loading'; // in sessionStorage: the page is reloading into a chosen save
+    const SLOTS = 8;
 
     const store = {
         get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } },
@@ -147,7 +150,8 @@
         }
 
         // =================================================================
-        // SAVING: one slot, written whenever the story is standing still
+        // SAVING: one automatic save, written whenever the story is standing still,
+        // and SLOTS places the player saves in by hand
         // =================================================================
         let saving = SAVES;
         let started = false;
@@ -160,27 +164,50 @@
         const quiet = () => started && !engine.intro && !engine.journey && !engine.credits &&
             !engine.editMode && !engine.lineQueue.length && !engine.afterLines;
 
-        function save() {
-            if (!saving || !quiet()) return;
+        function snapshot() {
             const p = engine.player;
-            const text = JSON.stringify({
+            return {
                 version: 1, room: engine.currentRoomId, x: Math.round(p.x), y: Math.round(p.y), facing: p.facing,
                 flags, inventory: engine.inventory
-            });
+            };
+        }
+
+        function save() {
+            if (!saving || !quiet()) return;
+            const text = JSON.stringify(snapshot());
             if (text === lastSave) return;
             lastSave = text;
             store.set(SAVE_KEY, text);
         }
 
         // Anything odd in a save makes it no save at all.
+        function sound(s) {
+            return !!s && s.version === 1 && Object.hasOwn(ROOMS, s.room) && Array.isArray(s.inventory) &&
+                !!s.flags && typeof s.flags === 'object' && [s.x, s.y].every(Number.isFinite);
+        }
         function readSave() {
             if (!SAVES) return null;
             try {
                 const s = JSON.parse(store.get(SAVE_KEY));
-                if (!s || s.version !== 1 || !Object.hasOwn(ROOMS, s.room) || !Array.isArray(s.inventory)) return null;
-                if (!s.flags || typeof s.flags !== 'object' || ![s.x, s.y].every(Number.isFinite)) return null;
-                return s;
+                return sound(s) ? s : null;
             } catch (e) { return null; }
+        }
+
+        // The slots: { name, when, game } or null for an empty one.
+        function readSlots() {
+            let kept = [];
+            try { kept = JSON.parse(store.get(SLOTS_KEY)); } catch (e) {}
+            return Array.from({ length: SLOTS }, (_, i) => {
+                const slot = Array.isArray(kept) && kept[i];
+                return slot && sound(slot.game) ? slot : null;
+            });
+        }
+        function writeSlot(i, name) {
+            const slots = readSlots();
+            slots[i] = { name, when: Date.now(), game: snapshot() };
+            const text = JSON.stringify(slots);
+            store.set(SLOTS_KEY, text);
+            return store.get(SLOTS_KEY) === text; // a full or blocked storage says nothing by itself
         }
 
         function resume(s) {
@@ -202,14 +229,14 @@
             location.reload();
         }
 
-        // A button that asks once more before it erases anything.
-        function sure(b, action) {
+        // A button that asks once more before the game being played is lost.
+        function sure(b, action, question = 'Start again from the beginning?') {
             let asked = false;
             const label = b.innerHTML;
             b.addEventListener('click', () => {
                 if (asked) { action(); return; }
                 asked = true;
-                b.innerHTML = 'Erase the saved game?';
+                b.innerHTML = question;
                 b.focus();
                 b.addEventListener('blur', () => { asked = false; b.innerHTML = label; }, { once: true });
             });
@@ -232,19 +259,22 @@
 
         function titleScreen() {
             const s = readSave();
-            if (!s) return;
+            const slots = SAVES && readSlots().some(Boolean);
+            if (!s && !slots) return;
             titleMenu.hidden = false;
-            const go = button(titleMenu, `Continue: ${html(ROOMS[s.room].title)}`, '', () => {
+            const go = s && button(titleMenu, `Continue: ${html(ROOMS[s.room].title)}`, '', () => {
                 titleMenu.hidden = true;
                 try { resume(s); } catch (e) { console.error(e); newGame(); }
             });
+            const load = slots && button(titleMenu, 'Load game', '', showLoad);
             const fresh = add(titleMenu, 'button', { type: 'button', innerHTML: 'New game' });
-            sure(fresh, () => {
+            const begin = () => {
                 store.remove(SAVE_KEY);
                 titleMenu.hidden = true;
                 game.openCurtain();
-            });
-            go.focus({ preventScroll: true });
+            };
+            if (s) sure(fresh, begin); else fresh.addEventListener('click', begin);
+            (go || load).focus({ preventScroll: true });
         }
 
         // =================================================================
@@ -599,7 +629,7 @@
                     <li><b>Your bag</b> is next to the words. ${Tap} an item, then the thing to use it on. ${Tap} the item twice to look at it.</li>
                     <li><b>Look around</b> names everything in the picture. Press it again for more names. <b>Hint</b> helps when you're stuck.</li>
                     ${keys}
-                    <li>The game saves by itself, and a wrong try never ends it.</li>
+                    <li>The game saves by itself, and a wrong try never ends it. <b>Save game</b> in the Menu keeps a moment you can go back to.</li>
                 </ul>
                 <div class="modal-btns"><button class="ed-btn primary" data-close>Back to the game</button></div>`);
             pause(true);
@@ -611,11 +641,88 @@
         };
         document.addEventListener('fullscreenchange', fullLabel);
 
+        // SAVE AND LOAD: the same eight lines, one to write on and one to go back to
+        const slotRow = (slot, i, off) => {
+            const when = slot && new Date(slot.when).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+            return `<button class="ed-btn slot" data-slot="${i}"${off ? ' disabled' : ''}><span class="slot-no">${i + 1}</span>` +
+                (slot ? `<bdi class="slot-name">${html(slot.name)}</bdi><small>${html(ROOMS[slot.game.room].title.split(/ [-\u2013\u2014] /)[0])}, ${when}</small>` : '<span class="slot-name">Empty</span>') + '</button>';
+        };
+        const slotButtons = () => [...el('modal-overlay').querySelectorAll('[data-slot]')];
+
+        function showSave(note = '') {
+            if (!quiet()) {
+                game.showModal(`<h2>Save game</h2><p>Somebody is still talking. Let them finish, and then save.</p>
+                    <div class="modal-btns"><button class="ed-btn primary" data-close>Back to the game</button></div>`);
+                pause(true);
+                return;
+            }
+            const slots = readSlots();
+            game.showModal(`<h2>Save game</h2><p class="slot-note" role="status">${html(note || 'Choose a line to save on.')}</p>
+                <div class="slot-list">${slots.map((s, i) => slotRow(s, i)).join('')}</div>
+                <div class="modal-btns"><button class="ed-btn primary" data-close>Back to the game</button></div>`);
+            pause(true);
+            slotButtons().forEach((b, i) => b.addEventListener('click', () => nameSlot(i, slots[i])));
+        }
+
+        function nameSlot(i, old) {
+            game.showModal(`<h2>Save game</h2>
+                <form id="slot-form">
+                    <label for="slot-input">${old ? `This saves over <bdi>${html(old.name)}</bdi>.` : 'Give it a name.'}</label>
+                    <input id="slot-input" type="text" maxlength="28" dir="auto" autocomplete="off" spellcheck="false">
+                    <div class="modal-btns"><button class="ed-btn primary" type="submit">${old ? 'Save over it' : 'Save'}</button><button class="ed-btn" type="button" id="slot-back" data-close>Cancel</button></div>
+                </form>`);
+            pause(true);
+            const input = el('slot-input');
+            const here = ROOMS[engine.currentRoomId].title;
+            input.value = (old ? old.name : here).slice(0, 28);
+            input.focus({ preventScroll: true });
+            input.select();
+            el('slot-back').addEventListener('click', () => showSave()); // after data-close has shut this one
+            input.addEventListener('keydown', (e) => { if (e.code === 'Escape') { e.stopPropagation(); showSave(); } });
+            el('slot-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = input.value.trim() || here;
+                showSave(writeSlot(i, name) ? `Saved: ${name}` : 'It could not be saved. This browser is not letting the game keep anything.');
+            });
+        }
+
+        function showLoad() {
+            const slots = readSlots();
+            const playing = started;
+            game.showModal(`<h2>Load game</h2><p class="slot-note" role="status">${!slots.some(Boolean) ? 'Nothing is saved here yet.' : playing ? 'You leave the game you are in now. Save it first if you want to come back to it.' : 'Choose a game to go back to.'}</p>
+                <div class="slot-list">${slots.map((s, i) => slotRow(s, i, !s)).join('')}</div>
+                <div class="modal-btns"><button class="ed-btn primary" data-close>${playing ? 'Back to the game' : 'Back'}</button></div>`);
+            pause(true);
+            slotButtons().forEach((b, i) => {
+                if (!slots[i]) return;
+                const go = () => loadSlot(slots[i]);
+                if (playing || readSave()) sure(b, go, 'Leave the other game and load this one?');
+                else b.addEventListener('click', go);
+            });
+        }
+
+        // The chosen game becomes the automatic save, and the page starts afresh from it,
+        // so nothing of the game being left can linger.
+        function loadSlot(slot) {
+            const text = JSON.stringify(slot.game);
+            const before = saving;
+            saving = false;
+            store.set(SAVE_KEY, text);
+            if (store.get(SAVE_KEY) !== text) {
+                saving = before;
+                document.querySelector('.slot-note').textContent = 'It could not be loaded. This browser is not letting the game keep anything.';
+                return;
+            }
+            try { sessionStorage.setItem(LOAD_KEY, '1'); } catch (e) {}
+            location.reload();
+        }
+
         function showMenu() {
             if (!canOpen()) return;
             game.showModal(`<h2>The Fine Legacy</h2>
                 <div class="menu-list">
                     <button class="ed-btn primary" data-close>Back to the game</button>
+                    ${SAVES ? '<button class="ed-btn" id="menu-save">Save game</button><button class="ed-btn" id="menu-load">Load game</button>' : ''}
                     <button class="ed-btn" id="menu-voice"></button>
                     <button class="ed-btn" id="menu-music"></button>
                     <label class="volume">Volume <input type="range" id="menu-volume" min="0" max="100" step="5"></label>
@@ -640,6 +747,10 @@
                 (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {});
             });
             el('menu-help').addEventListener('click', showHelp);
+            if (SAVES) {
+                el('menu-save').addEventListener('click', () => showSave());
+                el('menu-load').addEventListener('click', showLoad);
+            }
             sure(el('menu-new'), newGame);
         }
 
@@ -936,8 +1047,10 @@
                 started = true;
                 if (!DEV && !params.has('skip') && store.get('fineLegacy.tips') !== 'done') tipsOn = true;
             },
-            resumeFromAddress() { // ?skip&continue
-                const s = params.has('continue') && readSave();
+            resumeFromAddress() { // ?skip&continue, or a game just chosen on the Load screen
+                let chosen = false;
+                try { chosen = !!sessionStorage.getItem(LOAD_KEY); sessionStorage.removeItem(LOAD_KEY); } catch (e) {}
+                const s = (chosen || params.has('continue')) && readSave();
                 if (s) resume(s);
                 return !!s;
             },
