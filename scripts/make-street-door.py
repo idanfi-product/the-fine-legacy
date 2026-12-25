@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Van Bree Straat: the right-hand blue door under the first arch opens, and steps go down behind it.
-Five frames of the box x 280..299, y 206..260 on the canvas, cut from the painting."""
+"""Van Bree Straat: the left-hand blue door under the first arch opens, and steps go down behind it.
+The pillar hides its left half. Five frames of the box x 269..281, y 206..260 on the canvas, cut from the painting."""
 from PIL import Image, ImageDraw
 im = Image.open('assets/amsterdam-street.webp').convert('RGB'); k = im.width / 640; Z = 6
-BX, BY, BW, BH = 280, 206, 19, 54
+BX, BY, BW, BH = 269, 206, 12, 54
 base = im.crop([round(v * k) for v in (BX, BY, BX + BW, BY + BH)]).resize((BW * Z, BH * Z), 0)
 q = lambda x, y: (round((x - BX) * Z), round((y - BY) * Z))
-L, T = q(281.6, 209.9); R, B = q(296.7, 257.6); W, H = R - L, B - T
-leaf = base.crop((L, T, R, B))
+L, T = q(270.2, 209.6); R, B = q(278.1, 257.4); VW, H = R - L, B - T
+W = round(15.1 * Z); HID = W - VW                  # the whole door, and how much of it the pillar covers
+other = im.crop([round(v * k) for v in (281.6, 209.9, 296.7, 257.6)]).resize((W, H), 0)   # its twin on the right, for the hidden part
+leaf = other.copy(); leaf.paste(base.crop((L, T, R, B)), (HID, 0))
 hole = Image.new('RGB', (W, H), (13, 10, 12)); d = ImageDraw.Draw(hole)
 # looking in and down: walls and a sloping ceiling run away to a lit landing far below the doorstep
 x0, x1, yt, yb = int(W * .30), int(W * .72), int(H * .56), int(H * .84)
@@ -25,9 +27,9 @@ out = Image.new('RGBA', (BW * Z * 5, BH * Z))
 for i, s in enumerate((1, .74, .45, .2, .08)):
     f = base.copy()
     if i:
-        f.paste(hole, (L, T)); w = max(3, int(W * s)); dip = int((1 - s) * 14)
+        v = hole.copy(); w = max(3, int(W * s)); dip = int((1 - s) * 14)
         l = leaf.resize((w, H), 0).transform((w, H), Image.QUAD, (0, 0, 0, H, w, H + dip, w, -dip), Image.NEAREST, fillcolor=(13, 10, 12))
-        l = l.point(lambda v, s=s: int(v * (.55 + .45 * s))); f.paste(l, (L, T)); ImageDraw.Draw(f).line((L + w, T, L + w, B), fill=(6, 6, 10), width=2)
+        l = l.point(lambda v, s=s: int(v * (.55 + .45 * s))); v.paste(l, (0, 0)); ImageDraw.Draw(v).line((w, 0, w, H), fill=(6, 6, 10), width=2); f.paste(v.crop((HID, 0, W, H)), (L, T))
     out.paste(f, (i * BW * Z, 0))
 out.save('assets/street-door-2-frames.png', optimize=True); print(out.size)
 g = out.convert('RGB').resize((out.width * 2, out.height * 2), 0); g.save('/private/tmp/claude-501/s/681604343175/scratchpad/door5.png')

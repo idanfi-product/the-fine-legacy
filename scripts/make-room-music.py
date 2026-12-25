@@ -3,7 +3,7 @@
 Writes assets/music/<name>.mp3. Each piece is a seamless loop: what rings past the end is folded
 back to the start, and a short piece of the start is repeated at the end for the player to loop inside.
 Needs numpy and ffmpeg. The printed lengths belong in SCORE in index.html."""
-import os, subprocess, tempfile, wave
+import os, subprocess, sys, tempfile, wave
 import numpy as np
 SR, OVER = 44100, .5
 hz = lambda m: 440 * 2 ** ((m - 69) / 12)
@@ -38,6 +38,12 @@ class Piece:
         t = np.arange(int(.09 * SR)) / SR
         s = np.diff(self.rng.normal(0, 1, len(t) + 1)) * np.minimum(1, t / .02) * np.exp(-38 * t)
         self.put(level * s, at, .35, .15)
+    def drum(self, at, level, low=False):
+        t = np.arange(int((.3 if low else .12) * SR)) / SR
+        if low: s = np.sin(2 * np.pi * (62 * t + 1.6 * (1 - np.exp(-30 * t)))) * np.exp(-13 * t)
+        else:
+            s = np.convolve(self.rng.normal(0, 1, len(t)), np.ones(4) / 4, 'same') * np.exp(-34 * t) + .4 * np.sin(2 * np.pi * 185 * t) * np.exp(-45 * t)
+        self.put(level * s * np.minimum(1, t / .002), at, 0 if low else .12, .2)
     def bass(self, m, at, length, level):
         t = np.arange(int(length * SR)) / SR
         s = (np.sin(2 * np.pi * hz(m) * t) + .35 * np.sin(4 * np.pi * hz(m) * t)) * np.exp(-1.7 * t)
@@ -97,4 +103,32 @@ def joburg():
     p.save('joburg')
     assert all(sum(x for _, x in t) in (0, 4) for t in tune)
 
-home(); joburg()
+def travel():
+    """The map and the flights: the tune at a trot. It starts on the melody, because a flight is only a few seconds."""
+    beat = 60 / 126
+    verse = [[(65, 1), (62, 1), (65, 1), (69, .5), (67, .5)], [(65, .5), (64, .5), (62, 2), (60, 1)],
+             [(65, 2), (67, 1), (72, .5), (70, .5)], [(69, 3), (69, 1)]]
+    refrain = [[(74, 1.5), (72, .5), (70, 1), (69, 1)], [(70, 3), (69, .5), (70, .5)], [(72, 1.5), (70, .5), (69, 1), (76, 1)], [(74, 3), (0, 1)]]
+    under = [(38, (57, 62, 65)), (38, (57, 62, 65)), (41, (57, 60, 65)), (41, (60, 65, 69)),
+             (43, (58, 62, 67)), (43, (58, 62, 67)), (45, (57, 61, 64)), (38, (57, 62, 65))]
+    tune = (verse + refrain) * 2; p = Piece(len(tune) * 4 * beat, 23)
+    for i, bar in enumerate(tune):
+        at = i * 4; again = i >= 8; low, notes = under[i % 8]
+        for q in (0, 2):
+            p.bass(low if q == 0 else low + 7 if low < 41 else low - 5, (at + q) * beat, .85 * beat, .34); p.drum((at + q) * beat, .3, True)
+        for q in (1, 3):
+            for k, m in enumerate(notes): p.pluck(m, (at + q) * beat + k * .008, .12, .3, .5, .6)
+            p.drum((at + q) * beat, .13)
+        for q in (1.5, 3.5, 3.75): p.drum((at + q) * beat, .055)
+        for q in np.arange(0, 4, .5): p.shaker((at + q) * beat, .02 if q % 1 else .01)
+        for m, length in bar:
+            if m:
+                p.accordion(m, at * beat, length * beat * .9, .17, -.12)
+                p.pluck(m + 12, at * beat, .1, .2, .9, .3)
+                if again: p.accordion(m - (8 if m in (65, 70, 72) else 9), at * beat, length * beat * .9, .07, .3)   # a second voice underneath
+            at += length
+        assert at == i * 4 + 4
+    p.save('travel', 1.5, .7)
+
+ALL = dict(home=home, joburg=joburg, travel=travel)
+for name in sys.argv[1:] or ALL: ALL[name]()                      # or only the ones named

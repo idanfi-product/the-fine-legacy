@@ -62,11 +62,11 @@
         { done: f => f.passageComplete, say: ['There was a letter in that envelope.', 'It is in your bag now.', "Open Grandpa's Letter."] },
         // Act III
         { done: f => f.streetVisited || f.doorNoteRead, say: ['The second stamp was Dutch.', 'Amsterdam is on your map.', 'Open the Old Map and choose Amsterdam.'] },
-        { done: f => f.doorNoteRead, say: ['The right-hand blue door is locked, but somebody left a message on it.', 'Read the note. It says who has the key.', 'In Van Bree Straat, look at the Note on the Door.'] },
+        { done: f => f.doorNoteRead, say: ['The left-hand blue door is locked, but somebody left a message on it.', 'Read the note. It says who has the key.', 'In Van Bree Straat, look at the Note on the Door.'] },
         { done: f => f.saddleTaken, say: ['The key is at the clock shop, under a cat who has no reason to move. Find him something warmer.', 'One of the bicycles in the street is dressed for winter.', 'In Van Bree Straat, pick up the Bicycle Saddle.'] },
         { done: f => f.catMoved, say: ['You have something soft and warm. Who would like that?', 'Spinoza is asleep in the clock shop, by the canal.', 'In the clock shop, use the Sheepskin on Spinoza the Cat.'] },
         { done: f => f.keyFound, say: ['Spinoza has moved. What was he lying on?', 'There is a key where the cat was.', 'In the clock shop, pick up Something Shiny.'] },
-        { done: f => f.doorOpened, say: ['You have the key to your old front door.', 'Back in the street, the right-hand blue door is waiting.', 'In Van Bree Straat, use the Old Key on the Souterrain Door.'] },
+        { done: f => f.doorOpened, say: ['You have the key to your old front door.', 'Back in the street, the left-hand blue door is waiting.', 'In Van Bree Straat, use the Old Key on the Souterrain Door.'] },
         { done: f => f.timetableTaken, say: ['You need to get to school. How did you use to get there?', 'The timetable still hangs on the wall of the old room.', 'In the old room, pick up the School Shuttle Timetable.'] },
         { done: f => f.scriptTaken, say: ['There is something here that you never handed in at school.', 'It is on the desk in the old room.', 'In the old room, pick up the Drama Script.'] },
         { done: f => f.diaryRead, say: ['Three shuttles, and only one was yours. You used to write everything down.', 'The old computer still works.', 'In the old room, use the Old Computer.'] },

@@ -2029,12 +2029,12 @@
                 },
                 {
                     id: 'sNote', name: 'Note on the Door', gone: () => flags.doorOpened,
-                    x: 283, y: 215, w: 11, h: 14, walkTo: { x: 306, y: 294 }, lean: true, defaultVerb: 'Look at',
+                    x: 269, y: 215, w: 10, h: 14, walkTo: { x: 292, y: 295 }, lean: true, defaultVerb: 'Look at',
                     verbs: { 'Look at': () => readDoorNote(), 'Pick up': () => readDoorNote(), 'Open': () => readDoorNote() }
                 },
                 {
                     id: 'sDoor', name: 'Souterrain Door',
-                    x: 280, y: 206, w: 19, h: 54, also: { x: 280, y: 260, w: 26, h: 30 }, walkTo: { x: 306, y: 294 }, hand: { x: 295, y: 234 }, lean: true, defaultVerb: 'Open', // two doors under one arch: right goes down, left goes up
+                    x: 267, y: 205, w: 13, h: 55, also: { x: 268, y: 260, w: 15, h: 30 }, walkTo: { x: 292, y: 295 }, hand: { x: 277, y: 232 }, lean: true, defaultVerb: 'Open', // two doors under one arch: left goes down, right goes up
                     verbs: {
                         'Look at': () => flags.doorOpened
                             ? 'The door is open, and the steps go down behind it.'
@@ -2086,9 +2086,9 @@
                 },
                 {
                     id: 'sUpDoor', name: 'Upstairs Door',
-                    x: 267, y: 205, w: 12, h: 55, also: { x: 269, y: 260, w: 11, h: 30 }, walkTo: { x: 262, y: 296 }, lean: true, defaultVerb: 'Look at',
+                    x: 281, y: 206, w: 18, h: 54, also: { x: 283, y: 260, w: 23, h: 30 }, walkTo: { x: 308, y: 295 }, lean: true, defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': "Two doors, side by side. The left one goes up. The right one goes down.",
+                        'Look at': "Two doors, side by side. The left one goes down. The right one goes up.",
                         'Open': "That one goes up. Grandpa's letter said down.", 'Use': "That one goes up. Grandpa's letter said down.", 'Push': "That one goes up. Grandpa's letter said down."
                     }
                 },
@@ -4529,7 +4529,7 @@
     const AMSTERDAM_ROOMS = ['street', 'canal', 'noamroom', 'school'];
 
     function backToStreet(byShuttle) {
-        return enterRoom('street', byShuttle ? { x: 236, y: 312, facing: 1 } : engine.currentRoomId === 'canal' ? { x: 520, y: 334, facing: -1 } : { x: 306, y: 296, facing: 1 });
+        return enterRoom('street', byShuttle ? { x: 236, y: 312, facing: 1 } : engine.currentRoomId === 'canal' ? { x: 520, y: 334, facing: -1 } : { x: 292, y: 296, facing: 1 });
     }
 
     // --- Van Bree Straat ---
@@ -6478,7 +6478,7 @@
         { room: 'liliesleaf', when: () => flags.planFound, file: 'liliesleaf-step-frames', fw: 96, fh: 48, fps: 4, seq: [0, 1, 2], end: 2, x: 328, y: 192, w: 48, h: 24 },
         { room: 'egypt', when: () => flags.boxOpened, file: 'egypt-box-frames', fw: 168, fh: 180, fps: 5, seq: [0, 1, 2, 2, 2, 2, 2, 2], end: 3, x: 268, y: 236, w: 84, h: 90 },
         { room: 'museum', when: () => flags.vaultOpen, file: 'museum-staff-frames', fw: 126, fh: 318, fps: 6, seq: [0, 1, 2, 3], end: 3, x: 547, y: 98, w: 63, h: 159 },
-        { room: 'street', when: () => flags.doorOpened, file: 'street-door-2-frames', fw: 114, fh: 324, fps: 7, seq: [0, 1, 2, 3, 4], end: 4, x: 280, y: 206, w: 19, h: 54 },
+        { room: 'street', when: () => flags.doorOpened, file: 'street-door-2-frames', fw: 72, fh: 324, fps: 7, seq: [0, 1, 2, 3, 4], end: 4, x: 269, y: 206, w: 12, h: 54 },
         { room: 'scarsdale', when: () => flags.garageOpen, file: 'scarsdale-garage-frames', fw: 139, fh: 152, fps: 6, seq: [0, 1, 2, 3, 4, 5], end: 5, back: true, x: 498, y: 187.5, w: 69.5, h: 76 },
         { room: 'observatory', when: () => flags.cabinetOpen, file: 'observatory-cabinet-frames', fw: 259, fh: 370, fps: 6, seq: [0, 1, 2, 3], end: 3, start: 0, x: 442.5, y: 88, w: 129.5, h: 185 }
     ];
@@ -6626,7 +6626,7 @@
         street(time) {
             drawSaddle();
             if (!flags.doorOpened) {
-                ctx.save(); ctx.translate(288.8, 223); ctx.rotate(-0.06); ctx.scale(0.62, 0.62);
+                ctx.save(); ctx.translate(274.2, 223); ctx.rotate(-0.06); ctx.scale(0.55, 0.62);
                 px(-6, -9, 12, 17, '#f5ecd4'); px(-4, -5, 8, 1, '#57493a'); px(-4, -2, 7, 1, '#57493a'); px(-4, 1, 8, 1, '#57493a'); px(-1, -10, 2, 3, '#b91c1c');
                 ctx.restore();
             }
@@ -9555,16 +9555,18 @@
     // The rooms' quiet music, made by scripts/make-room-music.py. `loop` is the length it prints.
     const SCORE = {
         home: { rooms: ['yard', 'studio'], loop: 60.9524, level: 0.3 },
-        joburg: { rooms: ['kilkennystreet', 'kilkenny', 'liliesleaf'], loop: 62.6087, level: 0.36 }
+        joburg: { rooms: ['kilkennystreet', 'kilkenny', 'liliesleaf'], loop: 62.6087, level: 0.36 },
+        travel: { rooms: [], loop: 30.4762, level: 0.42, quick: true } // the old map, and the red line across it
     };
     const score = {
         enabled: true, name: null, gain: null, source: null, low: false, tunes: {},
         // Every frame: the right piece for the room, softer while somebody speaks or reads.
         update() {
             const quiet = !this.enabled || engine.intro || engine.credits;
-            const name = quiet ? null : Object.keys(SCORE).find(k => SCORE[k].rooms.includes(engine.currentRoomId)) || null;
+            const travelling = (engine.journey && engine.journey.curve) || (engine.modalOpen && !!modalBox.querySelector('.map-wrap'));
+            const name = quiet ? null : travelling ? 'travel' : Object.keys(SCORE).find(k => SCORE[k].rooms.includes(engine.currentRoomId)) || null;
             if (name !== this.name) this.change(name);
-            const low = engine.dialogueTimer > 0 || voice.speaking || engine.modalOpen;
+            const low = !travelling && (engine.dialogueTimer > 0 || voice.speaking || engine.modalOpen);
             if (this.gain && low !== this.low) {
                 this.low = low;
                 this.gain.gain.setTargetAtTime(SCORE[name].level * (low ? 0.35 : 1), audioCtx.currentTime, low ? 0.15 : 0.7);
@@ -9588,7 +9590,7 @@
             if (!music || this.name !== name || this.gain) return; // he has moved on
             const gain = ac.createGain(), source = ac.createBufferSource();
             gain.gain.value = 0;
-            gain.gain.setTargetAtTime(SCORE[name].level, ac.currentTime + 0.4, 1);
+            gain.gain.setTargetAtTime(SCORE[name].level, ac.currentTime + (SCORE[name].quick ? 0 : 0.4), SCORE[name].quick ? 0.12 : 1);
             source.buffer = music;
             source.loop = true;
             source.loopStart = 0.2;
