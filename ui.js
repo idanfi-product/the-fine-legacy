@@ -459,6 +459,7 @@
                 const b = button(spots, '', '', () => { hideSpots(); game.actOn(s); });
                 b.style.left = x + 'px';
                 b.style.top = y + 'px';
+                b.dataset.way = game.wayFrom(s);
                 for (const type of ['pointerenter', 'focus']) b.addEventListener(type, () => { engine.hoveredSpot = s; game.updateSentenceBar(); });
                 const tag = add(b, 'span', { className: 'tag', textContent: s.name });
                 // A name on two lines is only as wide as its longer line, so it stands close to its mark.

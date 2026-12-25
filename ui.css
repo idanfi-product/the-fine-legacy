@@ -146,7 +146,12 @@ canvas#game-canvas {
     cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' shape-rendering='crispEdges'%3E%3Cpath d='M12 0h6v12h12v6H18v12h-6V18H0v-6h12z' fill='%23000'/%3E%3Cpath d='M14 1h2v9h-2zM14 20h2v9h-2zM1 14h9v2H1zM20 14h9v2h-9z' fill='%23fff'/%3E%3Cpath d='M12 12h6v6h-6z' fill='%23000' fill-opacity='.01'/%3E%3C/svg%3E") 15 15, crosshair;
     touch-action: none;
 }
-#scumm-frame.intro #game-canvas { cursor: default; }
+/* Over a way out the cross becomes an arrow; Look around marks the ways out with the same one. */
+canvas#game-canvas[data-way='right'] { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath transform='rotate(0 20 20)' d='M5 14h14V5h3v3h3v3h3v3h3v3h3v6h-3v3h-3v3h-3v3h-3v3h-3v-9H5z' fill='%23ffe14d' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E") 20 20, pointer; }
+canvas#game-canvas[data-way='down'] { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath transform='rotate(90 20 20)' d='M5 14h14V5h3v3h3v3h3v3h3v3h3v6h-3v3h-3v3h-3v3h-3v3h-3v-9H5z' fill='%23ffe14d' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E") 20 20, pointer; }
+canvas#game-canvas[data-way='left'] { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath transform='rotate(180 20 20)' d='M5 14h14V5h3v3h3v3h3v3h3v3h3v6h-3v3h-3v3h-3v3h-3v3h-3v-9H5z' fill='%23ffe14d' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E") 20 20, pointer; }
+canvas#game-canvas[data-way='up'] { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath transform='rotate(270 20 20)' d='M5 14h14V5h3v3h3v3h3v3h3v3h3v6h-3v3h-3v3h-3v3h-3v3h-3v-9H5z' fill='%23ffe14d' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E") 20 20, pointer; }
+#scumm-frame.intro canvas#game-canvas { cursor: default; }
 #crt-scanlines { display: none; }
 
 /* Speech and the place name: outlined letters over the picture (ui.js places them) */
@@ -237,6 +242,11 @@ canvas#game-canvas {
 }
 .tag.off { visibility: hidden; }
 button:hover > .tag, button:focus-visible > .tag { visibility: visible; color: var(--yellow); }
+#spots button[data-way]:not([data-way=''])::before { left: calc(50% - var(--say) * 5); top: calc(50% - var(--say) * 5); width: calc(var(--say) * 10); height: calc(var(--say) * 10); background-position: center; background-size: contain; background-repeat: no-repeat; filter: none; }
+#spots button[data-way='right'][data-way]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath transform='rotate(0 20 20)' d='M5 14h14V5h3v3h3v3h3v3h3v3h3v6h-3v3h-3v3h-3v3h-3v3h-3v-9H5z' fill='%23ffe14d' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E"); }
+#spots button[data-way='down'][data-way]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath transform='rotate(90 20 20)' d='M5 14h14V5h3v3h3v3h3v3h3v3h3v6h-3v3h-3v3h-3v3h-3v3h-3v-9H5z' fill='%23ffe14d' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E"); }
+#spots button[data-way='left'][data-way]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath transform='rotate(180 20 20)' d='M5 14h14V5h3v3h3v3h3v3h3v3h3v6h-3v3h-3v3h-3v3h-3v3h-3v-9H5z' fill='%23ffe14d' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E"); }
+#spots button[data-way='up'][data-way]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath transform='rotate(270 20 20)' d='M5 14h14V5h3v3h3v3h3v3h3v3h3v6h-3v3h-3v3h-3v3h-3v3h-3v-9H5z' fill='%23ffe14d' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E"); }
 #spots button:hover, #spots button:focus-visible { z-index: 3; }
 
 /* ---------- Sentence line ---------- */

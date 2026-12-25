@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>The Fine Legacy</title>
-    <link rel="stylesheet" href="ui.css?v=1235">
+    <link rel="stylesheet" href="ui.css?v=1236">
 </head>
 <body>
 
@@ -1469,7 +1469,7 @@
                 },
                 {
                     id: 'wExit', name: "Back to the Studio",
-                    x: 390, y: 351, w: 150, h: 9, walkTo: { x: 470, y: 357 }, far: true, defaultVerb: 'Open',
+                    x: 390, y: 342, w: 150, h: 18, walkTo: { x: 470, y: 357 }, far: true, defaultVerb: 'Open',
                     verbs: {
                         'Look at': "The way back, to the big statues.",
                         'Open': () => enterRoom('studio', { x: 572, y: 344, facing: -1 }),
@@ -8009,7 +8009,15 @@
 
     // Ways out: a plain click always goes there. Anything else is looked at first, and used from the second click on.
     const WAYS_OUT = new Set(['studioDoorSpot', 'courtyardExitSpot', 'kRoad', 'kDoor', 'jhbDoor', 'farmRoad', 'train', 'wayOut', 'homeDoor', 'trainsStairs', 'staffDoor', 'vExit', 'egyptExit',
-        'sDoor', 'sCanalWay', 'cOut', 'nStairs', 'dDoor', 'aDoor', 'fExit', 'yDoor', 'yRoad', 'lHall', 'tDoor', 'pDoor', 'jArch', 'rBike', 'mBus', 'ePath', 'eBus', 'oStairs']);
+        'sDoor', 'sCanalWay', 'cOut', 'nStairs', 'dDoor', 'aDoor', 'fExit', 'yDoor', 'yRoad', 'lHall', 'tDoor', 'pDoor', 'jArch', 'rBike', 'mBus', 'ePath', 'eBus', 'oStairs', 'workshopSpot', 'wExit', 'bDoor', 'bPath']);
+    // Which way the arrow points over a way out: off the edge of the picture, towards the player, or in through a door.
+    function wayFrom(spot) {
+        if (!spot || !(WAYS_OUT.has(spot.id) || spot.id === 'taxi' || (spot.id === 'sStop' && flags.schoolOpen))) return '';
+        if (spot.id === 'train') return 'up';
+        if (spot.x <= 20) return 'left';
+        if (spot.x + spot.w >= 622) return 'right';
+        return spot.y >= 320 ? 'down' : 'up';
+    }
     const looked = new Set();
     function usualVerb(spot) {
         const verb = spot.defaultVerb || 'Look at';
@@ -8463,6 +8471,7 @@
             el.textContent = verb || 'Walk to';
         }
         el.classList.toggle('doing', !!onItsWay);
+        canvas.dataset.way = verb && !onItsWay || itemId || pair || engine.modalOpen ? '' : wayFrom(spot);      // the cursor becomes an arrow
         // Light up what a plain click would do.
         document.querySelectorAll('.verb-btn').forEach(b => {
             b.classList.toggle('suggest', !verb && !itemId && b.getAttribute('data-verb') === usual);
@@ -10197,7 +10206,7 @@
 
     async function init() {
         ui = window.FineUI({
-            engine, flags, ITEMS, ROOMS, voice, canvas, escapeHtml, showModal, findHotspotAt, actOn, updateSentenceBar,
+            engine, flags, ITEMS, ROOMS, voice, canvas, escapeHtml, showModal, findHotspotAt, actOn, wayFrom, updateSentenceBar,
             renderInventory, loadRoom, leaveIntro, finishIntro, openCurtain, skipLine, setVoice, applyVolume, utter, stopVoice, score
         });
         try {
@@ -10235,6 +10244,6 @@
     }
 })();
 </script>
-<script src="ui.js?v=1242"></script>
+<script src="ui.js?v=1243"></script>
 </body>
 </html>
