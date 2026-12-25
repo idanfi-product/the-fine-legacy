@@ -78,31 +78,6 @@ def home():
         for k, m in enumerate(under[i]): p.accordion(m, (i * 4 + k * .12) * beat, 3.7 * beat, .05 if k else .075, .25)
     p.save('home')
 
-def joburg():
-    """Johannesburg and the farm: the same tune turned to F major, on two guitars, with a sway."""
-    beat = 60 / 92; swing = lambda b: (int(b) + (.62 if b % 1 else 0)) * beat
-    chords = {'F': (41, (57, 60, 65)), 'Bb': (46, (58, 62, 65)), 'C': (48, (55, 60, 64)), 'Dm': (50, (57, 62, 65))}
-    plan = (['F', 'Bb', 'F', 'C'] + ['F', 'F', 'F', 'C'] + ['Bb', 'Bb', 'C', 'F']) * 2
-    verse = [[(69, 1), (65, 1), (69, 1), (72, .5), (70, .5)], [(69, .5), (67, .5), (65, 2), (64, .5), (64, .5)],
-             [(69, 1), (69, 1), (70, 1), (76, .5), (74, .5)], [(72, 3), (0, 1)]]
-    refrain = [[(77, 1.5), (76, .5), (74, 1), (72, 1)], [(74, 1), (74, 2), (72, .5), (74, .5)],
-               [(76, 1.5), (74, .5), (72, 1), (79, 1)], [(77, 3), (0, 1)]]
-    tune = ([[]] * 4 + verse + refrain) * 2
-    p = Piece(len(plan) * 4 * beat, 11)
-    for i, name in enumerate(plan):
-        low, notes = chords[name]; at = i * 4
-        p.bass(low - 12 if low > 47 else low, at * beat, 1.4 * beat, .3); p.bass((low + 7) - 12, (at + 2) * beat, 1.2 * beat, .22)
-        for q, k in ((.5, 1), (1, 2), (1.5, 0), (2.5, 1), (3, 2), (3.5, 1)):
-            p.pluck(notes[k], swing(at + q) + p.rng.uniform(0, .008), .13, .3, 1.4, .7)
-        for q in np.arange(0, 4, .5): p.shaker(swing(at + q), .035 if q % 1 else .018)
-        for m, length in tune[i]:
-            if m:
-                p.pluck(m, swing(at), .27, -.2, max(1.2, length * beat + .5), .35)
-                if length >= 1: p.pluck(m - (8 if m in (65, 70, 72, 77) else 9), swing(at) + .012, .1, -.3, 1.4, .6)
-            at += length
-    p.save('joburg')
-    assert all(sum(x for _, x in t) in (0, 4) for t in tune)
-
 def travel():
     """The map and the flights: the tune at a trot. It starts on the melody, because a flight is only a few seconds."""
     beat = 60 / 126
@@ -130,5 +105,5 @@ def travel():
         assert at == i * 4 + 4
     p.save('travel', 1.5, .7)
 
-ALL = dict(home=home, joburg=joburg, travel=travel)
+ALL = dict(home=home, travel=travel)       # every other place: make-place-music.py
 for name in sys.argv[1:] or ALL: ALL[name]()                      # or only the ones named

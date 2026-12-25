@@ -6671,9 +6671,19 @@
             glow(536, 136, 90, '255, 190, 100', 0.10 + 0.02 * Math.sin(time * 1.7));
             glow(94, 200, 70, '150, 235, 255', 0.13 + 0.05 * Math.sin(time * 11) * Math.sin(time * 3.1));
             if (time % 1 < 0.5) px(82, 186, 5, 2, '#0e7490');
-            // Somebody's shoes go past the window
-            const t = (time % 9) / 3;
-            if (t < 1) { ctx.save(); ctx.beginPath(); ctx.rect(258, 78, 52, 55); ctx.rect(322, 78, 56, 55); ctx.clip(); for (const d of [0, 9]) px(250 + t * 140 + d, 78, 6, 50 + Math.sin(time * 9 + d) * 3, '#1e293b'); ctx.restore(); }
+            // Somebody goes past the window, behind its bars: now one way, now the other
+            const pass = Math.floor(time / 13), gone = (time % 13) * 46 - 40, sheet = art('passers-by');
+            if (gone < 200 && sheet) {
+                const back = pass % 2, x = back ? 390 - gone : 230 + gone, frame = Math.floor((gone + 40) / 52 * 12) % 12;
+                ctx.save();
+                ctx.beginPath();
+                for (const [l, r] of [[258.8, 273.7], [277.2, 292.3], [295.2, 310.8], [322.8, 338.8], [342.8, 357.6], [361.4, 379]]) ctx.rect(l, 77.4, r - l, 54.4);
+                ctx.clip();
+                ctx.imageSmoothingEnabled = false;
+                ctx.translate(x, 73.5); if (back) ctx.scale(-1, 1);
+                ctx.drawImage(sheet, frame * 256, (pass >> 1) % 2 * 240, 256, 240, -32, 0, 64, 60);
+                ctx.restore();
+            }
         },
         school(time) {
             // The way out: a half-open door with daylight behind it
@@ -9552,10 +9562,21 @@
         }
     };
 
-    // The rooms' quiet music, made by scripts/make-room-music.py. `loop` is the length it prints.
+    // The rooms' quiet music, made by scripts/make-place-music.py (home and travel: make-room-music.py). `loop` is the length it prints.
     const SCORE = {
         home: { rooms: ['yard', 'studio'], loop: 60.9524, level: 0.3 },
-        joburg: { rooms: ['kilkennystreet', 'kilkenny', 'liliesleaf'], loop: 62.6087, level: 0.36 },
+        joburg: { rooms: ['kilkennystreet', 'kilkenny'], loop: 42.8571, level: 0.3 },
+        farm: { rooms: ['liliesleaf'], loop: 49.2308, level: 0.3 },
+        london: { rooms: ['underground', 'home', 'museum', 'vault', 'archive'], loop: 58.1818, level: 0.3 },
+        egypt: { rooms: ['egypt'], loop: 48.9796, level: 0.3 },
+        amsterdam: { rooms: ['street', 'canal', 'school', 'shop'], loop: 41.7391, level: 0.26 },
+        souterrain: { rooms: ['noamroom'], loop: 44.6512, level: 0.28 },
+        newyork: { rooms: ['dani', 'festival', 'club'], loop: 43.6364, level: 0.3 },
+        autumn: { rooms: ['scarsdale', 'livingroom', 'study', 'porch', 'poppy', 'library'], loop: 48, level: 0.3 },
+        jerusalem: { rooms: ['jerusalem'], loop: 53.3333, level: 0.3 },
+        rishpon: { rooms: ['rishpon'], loop: 34.2857, level: 0.28 },
+        eilat: { rooms: ['eilat'], loop: 38.9189, level: 0.3 },
+        stars: { rooms: ['observatory'], loop: 49.6552, level: 0.3 },
         travel: { rooms: [], loop: 30.4762, level: 0.42, quick: true } // the old map, and the red line across it
     };
     const score = {
@@ -9584,7 +9605,7 @@
                 this.gain = this.source = null;
             }
             if (!name) return;
-            const tune = this.tunes[name] = this.tunes[name] || fetch(`assets/music/${name}.mp3?v=2`)
+            const tune = this.tunes[name] = this.tunes[name] || fetch(`assets/music/${name}.mp3?v=3`)
                 .then(r => r.ok ? r.arrayBuffer() : null).then(data => data && ac.decodeAudioData(data)).catch(() => null);
             const music = await tune;
             if (!music || this.name !== name || this.gain) return; // he has moved on
