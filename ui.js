@@ -611,6 +611,7 @@
                 <div class="menu-list">
                     <button class="ed-btn primary" data-close>Back to the game</button>
                     <button class="ed-btn" id="menu-voice"></button>
+                    <button class="ed-btn" id="menu-music"></button>
                     <label class="volume">Volume <input type="range" id="menu-volume" min="0" max="100" step="5"></label>
                     ${document.fullscreenEnabled ? '<button class="ed-btn" id="menu-full"></button>' : ''}
                     <button class="ed-btn" id="menu-help">How to play</button>
@@ -621,6 +622,10 @@
             const label = () => { voiceBtn.textContent = `Voices: ${voice.enabled ? 'on' : 'off'}`; };
             label();
             voiceBtn.addEventListener('click', () => { game.setVoice(!voice.enabled); label(); });
+            const musicBtn = el('menu-music');
+            const musicLabel = () => { musicBtn.textContent = `Music: ${game.score.enabled ? 'on' : 'off'}`; };
+            musicLabel();
+            musicBtn.addEventListener('click', () => { game.score.set(!game.score.enabled); musicLabel(); });
             const slider = el('menu-volume');
             slider.value = Math.round(volume * 100);
             slider.addEventListener('input', () => setVolume(slider.value / 100));

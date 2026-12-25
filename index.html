@@ -9212,6 +9212,61 @@
         }
     };
 
+    // The rooms' quiet music, made by scripts/make-room-music.py. `loop` is the length it prints.
+    const SCORE = {
+        home: { rooms: ['yard', 'studio'], loop: 60.9524, level: 0.3 },
+        joburg: { rooms: ['kilkennystreet', 'kilkenny', 'liliesleaf'], loop: 62.6087, level: 0.36 }
+    };
+    const score = {
+        enabled: true, name: null, gain: null, source: null, low: false, tunes: {},
+        // Every frame: the right piece for the room, softer while somebody speaks or reads.
+        update() {
+            const quiet = !this.enabled || engine.intro || engine.credits;
+            const name = quiet ? null : Object.keys(SCORE).find(k => SCORE[k].rooms.includes(engine.currentRoomId)) || null;
+            if (name !== this.name) this.change(name);
+            const low = engine.dialogueTimer > 0 || voice.speaking || engine.modalOpen;
+            if (this.gain && low !== this.low) {
+                this.low = low;
+                this.gain.gain.setTargetAtTime(SCORE[name].level * (low ? 0.35 : 1), audioCtx.currentTime, low ? 0.15 : 0.7);
+            }
+        },
+        async change(name) {
+            if (name && navigator.userActivation && !navigator.userActivation.hasBeenActive) return; // no sound before a click
+            const ac = name ? openAudio() : audioCtx;
+            if (name && !ac) return;
+            this.name = name;
+            if (this.gain) {
+                this.gain.gain.cancelScheduledValues(ac.currentTime);
+                this.gain.gain.setTargetAtTime(0, ac.currentTime, 0.5);
+                this.source.stop(ac.currentTime + 3);
+                this.gain = this.source = null;
+            }
+            if (!name) return;
+            const tune = this.tunes[name] = this.tunes[name] || fetch(`assets/music/${name}.mp3`)
+                .then(r => r.ok ? r.arrayBuffer() : null).then(data => data && ac.decodeAudioData(data)).catch(() => null);
+            const music = await tune;
+            if (!music || this.name !== name || this.gain) return; // he has moved on
+            const gain = ac.createGain(), source = ac.createBufferSource();
+            gain.gain.value = 0;
+            gain.gain.setTargetAtTime(SCORE[name].level, ac.currentTime + 0.4, 1);
+            source.buffer = music;
+            source.loop = true;
+            source.loopStart = 0.2;
+            source.loopEnd = 0.2 + SCORE[name].loop;
+            source.connect(gain).connect(soundOut(ac));
+            source.start();
+            Object.assign(this, { gain, source, low: false });
+        },
+        set(on) {
+            this.enabled = on;
+            try { localStorage.setItem('fineLegacy.music', on ? 'on' : 'off'); } catch (e) {}
+        }
+    };
+    try { if (localStorage.getItem('fineLegacy.music') === 'off') score.enabled = false; } catch (e) {}
+    document.addEventListener('visibilitychange', () => {
+        if (audioCtx) document.hidden ? audioCtx.suspend() : audioCtx.resume();
+    });
+
     // =========================================================================
     // 13. MAIN LOOP
     // =========================================================================
@@ -9222,13 +9277,14 @@
         if (!engine.paused) updateEngine(dt);
         renderScene(timestamp / 1000);
         ui.frame(dt);
+        score.update();
         requestAnimationFrame(gameLoop);
     }
 
     async function init() {
         ui = window.FineUI({
             engine, flags, ITEMS, ROOMS, voice, canvas, escapeHtml, showModal, findHotspotAt, actOn, updateSentenceBar,
-            renderInventory, loadRoom, leaveIntro, finishIntro, openCurtain, skipLine, setVoice, applyVolume, utter, stopVoice
+            renderInventory, loadRoom, leaveIntro, finishIntro, openCurtain, skipLine, setVoice, applyVolume, utter, stopVoice, score
         });
         try {
             const { loadWorld } = await import('./world.js?v=1227');
@@ -9256,7 +9312,7 @@
     }
 
     // Debug/testing handle (handy in the browser console)
-    window.fineLegacy = { get world() { return world; }, engine, flags, ROOMS, loadRoom, addItem, startAct2, travelTo, step: updateEngine, render: renderScene, path: computePathAroundColliders };
+    window.fineLegacy = { get world() { return world; }, engine, flags, ROOMS, loadRoom, addItem, startAct2, travelTo, score, step: updateEngine, render: renderScene, path: computePathAroundColliders };
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', init);
@@ -9265,6 +9321,6 @@
     }
 })();
 </script>
-<script src="ui.js?v=1237"></script>
+<script src="ui.js?v=1238"></script>
 </body>
 </html>
