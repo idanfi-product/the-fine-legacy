@@ -1,0 +1,10 @@
+{
+  "version": "1",
+  "namespace": "porch",
+  "resources": {
+    "background": {
+      "type": "background",
+      "image": "../../assets/poppy-porch.webp"
+    }
+  }
+}

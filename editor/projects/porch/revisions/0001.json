@@ -1,0 +1,83 @@
+{
+  "metadata": {
+    "format": { "version": "1" },
+    "scene": { "id": "porch", "name": "Boston - Poppy's Porch" },
+    "revision": { "number": 1, "written": "2026-12-25T00:47:04.797Z", "by": "author" }
+  },
+  "packs": { "manifests": ["packs/fine/pack.json", "packs/porch/pack.json"] },
+  "layers": {
+    "art": { "resource": "porch:background", "area": { "x": 0, "y": 0, "width": 32, "height": 18 } }
+  },
+  "camera": {
+    "bounds": { "x": 0, "y": 0, "width": 32, "height": 18 },
+    "view": { "location": [16, 9], "verticalTiles": 18 }
+  },
+  "spawnPoints": { "start": { "location": [4.5, 16.3], "facing": "e", "default": true } },
+  "entities": {
+    "floor_north": {
+      "name": "Floor edge, north",
+      "location": [16, 5.95],
+      "collision": { "shape": { "box": [32, 11.9] }, "group": "obstacle" }
+    },
+    "floor_south": {
+      "name": "Floor edge, south",
+      "location": [16, 18.1],
+      "collision": { "shape": { "box": [32, 1] }, "group": "obstacle" }
+    },
+    "floor_west": {
+      "name": "Floor edge, west",
+      "location": [-9.5, 9],
+      "collision": { "shape": { "box": [20, 20] }, "group": "obstacle" }
+    },
+    "floor_east": {
+      "name": "Floor edge, east",
+      "location": [41.5, 9],
+      "collision": { "shape": { "box": [20, 20] }, "group": "obstacle" }
+    },
+    "chairs": {
+      "name": "Garden chairs",
+      "location": [13, 11.8375],
+      "sprite": { "resource": "fine:blocker", "scale": [7.6, 0.675] },
+      "collision": { "shape": { "box": [7.6, 0.675] }, "group": "obstacle" }
+    },
+    "bench": {
+      "name": "Iron bench",
+      "location": [21.7, 11.8],
+      "sprite": { "resource": "fine:blocker", "scale": [3.5, 0.6] },
+      "collision": { "shape": { "box": [3.5, 0.6] }, "group": "obstacle" }
+    },
+    "garden_edge": {
+      "name": "Bushes beside the porch",
+      "location": [3.425, 13.15],
+      "sprite": { "resource": "fine:blocker", "scale": [8.85, 3.3] },
+      "collision": { "shape": { "box": [8.85, 3.3] }, "group": "obstacle" }
+    },
+    "urns": {
+      "name": "Stone urns",
+      "location": [2.8, 14.5],
+      "sprite": { "resource": "fine:blocker", "scale": [7.6, 1] },
+      "collision": { "shape": { "box": [7.6, 1] }, "group": "obstacle" }
+    },
+    "deck_left": {
+      "name": "Railing and deck, left",
+      "location": [13.425, 14],
+      "sprite": { "resource": "fine:blocker", "scale": [11.85, 1.6] },
+      "collision": { "shape": { "box": [11.85, 1.6] }, "group": "obstacle" }
+    },
+    "deck_right": {
+      "name": "Deck, right of the steps",
+      "location": [31.25, 13.15],
+      "sprite": { "resource": "fine:blocker", "scale": [3.5, 3.3] },
+      "collision": { "shape": { "box": [3.5, 3.3] }, "group": "obstacle" }
+    }
+  },
+  "player": {
+    "fine:player": {
+      "location": [4.5, 16.3],
+      "name": "David's grandchild",
+      "sprite": { "resource": "fine:hero", "scale": [1.601, 1.601] },
+      "collision": { "shape": { "box": [1.3, 0.6] }, "group": "player" },
+      "movement": { "speed": 7.25, "blockedBy": ["obstacle"] }
+    }
+  }
+}

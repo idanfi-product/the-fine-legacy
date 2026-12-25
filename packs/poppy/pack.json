@@ -4,11 +4,11 @@
   "resources": {
     "background": {
       "type": "background",
-      "image": "../../assets/poppy.webp"
+      "image": "../../assets/poppy-room-2.webp"
     },
     "poppy": {
       "type": "animation",
-      "image": "../../assets/poppy.png",
+      "image": "../../assets/poppy-2.png",
       "frame": [
         108,
         284
@@ -136,7 +136,7 @@
             ],
             [
               0,
-              4
+              0
             ],
             [
               0,
@@ -148,11 +148,19 @@
             ],
             [
               0,
+              3
+            ],
+            [
+              0,
               4
             ],
             [
               0,
               3
+            ],
+            [
+              0,
+              0
             ]
           ],
           "loop": true

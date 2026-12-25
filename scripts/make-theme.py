@@ -1,26 +1,33 @@
 #!/usr/bin/env python3
-"""The game's theme: an original march in D minor, in the spirit of the pioneers' songs
-(accordion, marching drums, humming voices). Writes assets/music/theme.mp3. Needs numpy and ffmpeg."""
+"""The game's theme: our own arrangement of the old Russian marching tune "Po dolinam i po vzgoryam"
+(c. 1914-1922, usually credited to P. Parfyonov or I. Aturov), to which the Palmach anthem was first sung.
+It is NOT David Zehavi's later melody, which is protected. Only the bare tune was taken; harmony, choir,
+accordion and drums are ours. Writes assets/music/theme.mp3. Needs numpy and ffmpeg."""
 import os, subprocess, tempfile, wave
 import numpy as np
 
-SR, BPM = 44100, 108
+SR, BPM = 44100, 112
 BEAT = 60 / BPM
 rng = np.random.default_rng(40)
-# One list per bar: (midi note, beats); 0 is a rest
-MELODY = [
-    [(62, 1), (69, 1), (67, .5), (65, .5), (64, 1)], [(65, 1.5), (64, .5), (62, 2)],
-    [(67, 1), (70, 1), (69, .5), (67, .5), (65, 1)], [(64, 1.5), (65, .5), (64, 2)],
-    [(62, 1), (69, 1), (67, .5), (65, .5), (64, 1)], [(65, 1), (62, 1), (70, 2)],
-    [(69, 1), (67, .5), (65, .5), (64, 1), (61, 1)], [(62, 3), (0, 1)],
-    [(72, 1.5), (69, .5), (65, 1), (72, 1)], [(74, 1), (72, 1), (67, 2)],
-    [(70, 1.5), (69, .5), (67, 1), (65, 1)], [(69, 3), (64, 1)],
-    [(74, 1), (69, 1), (70, .5), (69, .5), (67, 1)], [(70, 1.5), (69, .5), (67, 2)],
-    [(69, 1), (67, .5), (64, .5), (65, 1), (61, 1)], [(62, 4)]]
-CHORDS = ['Dm', 'Dm', 'Gm', 'A', 'Dm', 'Bb', 'A', 'Dm', 'F', 'C', 'Gm', 'A', 'Dm', 'Gm', 'A', 'Dm']
+# One list per bar: (midi note, beats); 0 is a rest. Written in F minor, played in D minor.
+PICKUP = [(65, .5), (67, .5)]
+VERSE = [
+    [(68, 1), (65, 1), (68, 1), (72, .5), (70, .5)], [(68, .5), (67, .5), (65, 2), (63, .5), (63, .5)],
+    [(68, 1), (68, 1), (70, 1), (75, .5), (73, .5)], [(72, 2.5), (0, .5), (65, .5), (65, .5)]]
+REFRAIN = [
+    [(77, 1.5), (75, .5), (73, 1), (72, 1)], [(73, 1), (73, 1.5), (0, .5), (72, .5), (73, .5)],
+    [(75, 1.5), (73, .5), (72, 1), (79, 1)]]
+ROUND = VERSE + REFRAIN + [[(77, 3), (65, .5), (65, .5)]] + REFRAIN
+MELODY = ROUND + [[(77, 3), (65, .5), (67, .5)]] + ROUND + [[(77, 4)]]
+MELODY = [[(m and m - 3, b) for m, b in notes] for notes in MELODY]
+R = ['Gm Gm Gm D', 'Gm Gm Gm Gm', 'F F A A']                       # one chord a beat
+C = ['Dm Dm Dm Dm', 'Dm Dm Dm C', 'F F C C', 'F F F Dm'] + R + ['Dm Dm Dm Dm'] + R + ['Dm Dm Dm Dm']
+CHORDS = [c.split() for c in C + C]
+UNDER = {74: 70, 72: 69, 70: 67, 69: 65, 76: 73, 67: 64, 65: 62}    # the second voice
 NOTES = {'Dm': (38, [57, 62, 65]), 'Gm': (43, [58, 62, 67]), 'A': (45, [57, 61, 64]),
-         'Bb': (46, [58, 62, 65]), 'F': (41, [57, 60, 65]), 'C': (48, [55, 60, 64])}
-total = int((17 * 4 * BEAT + 3.5) * SR)
+         'Bb': (46, [58, 62, 65]), 'F': (41, [57, 60, 65]), 'C': (48, [55, 60, 64]), 'D': (38, [57, 62, 66])}
+INTRO = 6                                                           # beats of drums; the title lands on the first note
+total = int(((INTRO + len(MELODY) * 4) * BEAT + 3.5) * SR)
 mix, wet = np.zeros((total, 2)), np.zeros((total, 2))
 
 def hz(m): return 440 * 2 ** ((m - 69) / 12)
@@ -57,31 +64,45 @@ def snare(at, level):
     put(level * (.5 * n * np.exp(-30 * t) + .5 * np.sin(2 * np.pi * 190 * t) * np.exp(-40 * t)), at, .15, .22)
 
 bar = 4 * BEAT
-for i in range(16): snare(i / 4 * BEAT, .03 + .1 * i / 16)          # the drums come first
-for b in (0, 2): boom(b * BEAT, .45)
-for n, (notes, name) in enumerate(zip(MELODY, CHORDS)):
-    at, (root, chord) = (n + 1) * bar, NOTES[name]
-    low = root if root < 44 else root - 12
-    last, part = n == 15, n // 4
+for i in range(INTRO * 4 - 2): snare(i / 4 * BEAT, .02 + .12 * i / (INTRO * 4))   # the drums come first
+for b in range(0, INTRO, 2): boom(b * BEAT, .45)
+
+def sing(m, when, beats, power):
+    """One note of the tune. power 0: a few people by a fire; 1: more of them; 2: everybody."""
+    long = beats * BEAT * (.97 if beats > .5 else .9)
+    accordion(m, when, long, .12)
+    voices(m - 12, when, beats * BEAT, (.15, .19, .23)[power])
+    if power >= 1: voices(m, when, beats * BEAT, (0, .12, .17)[power])
+    if power == 2:
+        accordion(m + 12, when, long, .04, .25)
+        low = UNDER.get(m)
+        if low: voices(low, when, beats * BEAT, .1); voices(low - 12, when, beats * BEAT, .1)
+
+for k, (m, b) in enumerate(PICKUP): sing(m - 3, (INTRO - 1 + k / 2) * BEAT, b, 0)
+for n, (notes, names) in enumerate(zip(MELODY, CHORDS)):
+    at, last = INTRO * BEAT + n * bar, n == len(MELODY) - 1
+    power = 0 if n < 4 else 1 if n < 16 else 2
     beat = 0
     for m, length in notes:
-        if m:
-            when, long = at + beat * BEAT, length * BEAT * (.97 if length > .5 else .9)
-            accordion(m, when, long, .13)
-            if part >= 1: voices(m, when, length * BEAT, .11)
-            if part >= 2: voices(m - 12, when, length * BEAT, .17)
-            if part == 3: accordion(m + 12, when, long, .045, .25)
+        if m: sing(m, at + beat * BEAT, length, power)
         beat += length
     if last:
-        for m in chord: accordion(m, at, 4 * BEAT, .05, .2); voices(m, at, 4 * BEAT, .07)
-        bass(low, at, 3 * BEAT, .4); boom(at, .6); snare(at, .14); continue
-    for b in range(4):
-        if b % 2 == 0: bass(low if b == 0 else low + 7 if low < 38 else low - 5, at + b * BEAT, BEAT * .9, .34); boom(at + b * BEAT, .42)
+        root, chord = NOTES['Dm']
+        for m in chord: accordion(m, at, 4 * BEAT, .05, .2); voices(m, at, 4 * BEAT, .08)
+        bass(root, at, 3 * BEAT, .4); boom(at, .6); snare(at, .14); continue
+    for b, name in enumerate(names):
+        root, chord = NOTES[name]
+        low = root if root < 44 else root - 12
+        same = b == 2 and names[0] == name                          # the bass steps: root, then fifth
+        if b % 2 == 0: bass((low + 7 if low < 38 else low - 5) if same else low, at + b * BEAT, BEAT * .9, .34); boom(at + b * BEAT, .42)
         else:
+            if name != names[b - 1]: bass(low, at + b * BEAT, BEAT * .8, .26)
             for m in chord: accordion(m, at + b * BEAT, BEAT * .38, .034, .3)
             snare(at + b * BEAT, .11)
+        if power == 2 and b % 2 == 0:
+            for m in chord: voices(m - 12, at + b * BEAT, 2 * BEAT if names[b] == names[b + 1] else BEAT, .035)
     for q in (1.5, 3.5, 3.75): snare(at + q * BEAT, .05)
-    if n % 4 == 3:
+    if n in (3, 7, 11, 15, 19):
         for q in range(4): snare(at + (3 + q / 4) * BEAT, .05 + .02 * q)
 
 size = 1 << int(np.ceil(np.log2(total + 2 * SR)))                  # a small hall

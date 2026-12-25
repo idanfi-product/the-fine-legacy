@@ -38,7 +38,8 @@ const freeGB = () => { const s = fs.statfsSync(TOOLS); return s.bavail * s.bsize
 const lines = readCsv(path.join(ROOT, 'voice', 'script.csv')).filter(l => CAST[l.who]);
 fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(REFS, { recursive: true });
 const only = process.argv.includes('--who') ? process.argv[process.argv.indexOf('--who') + 1] : null; // one character: --who Narrator
-const todo = lines.filter(l => (!only || l.who === only) && !fs.existsSync(path.join(OUT, l.id + '.mp3')));
+const skip = process.argv.includes('--skip') ? process.argv[process.argv.indexOf('--skip') + 1] : null; // leave one out while their lines change
+const todo = lines.filter(l => (!only || l.who === only) && l.who !== skip && !fs.existsSync(path.join(OUT, l.id + '.mp3')));
 if (process.argv.includes('--plan')) {
     const said = todo.flatMap(l => sentences(spokenText(l.text)));
     console.log(`${lines.length} lines, ${todo.length} to make, ${said.length} sentences, ${said.reduce((n, t) => n + words(t), 0)} words; ${freeGB().toFixed(1)} GB free`);

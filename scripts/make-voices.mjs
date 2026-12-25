@@ -26,7 +26,7 @@ export const CAST = {
     'Arthur': { voice: 'bm_fable', speed: 1 },
     'The Family (birthday card)': { voice: 'af_heart', speed: 0.95 },
     'Mevrouw Brouwer': { voice: 'bf_isabella', speed: 0.9 },
-    'Dani': { voice: 'af_bella', speed: 1.05 },
+    'Dani': { voice: 'am_puck', speed: 1 },
     'Doorkeeper': { voice: 'am_fenrir', speed: 1 },
     'Poppy': { voice: 'af_kore', speed: 0.92 },
     'Merchant': { voice: 'bm_daniel', speed: 0.9 },
