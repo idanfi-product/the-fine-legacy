@@ -2396,7 +2396,7 @@
                 },
                 {
                     id: 'cKey', name: 'Something Shiny', gone: () => flags.keyFound,
-                    x: 276, y: 264, w: 34, h: 18, walkTo: { x: 373, y: 344 }, lean: true, defaultVerb: 'Pick up',
+                    x: 246, y: 270, w: 64, h: 24, walkTo: { x: 373, y: 344 }, lean: true, defaultVerb: 'Pick up',
                     verbs: {
                         'Look at': () => flags.catMoved ? 'An old iron key, still warm.' : 'Something metal is sticking out from under the cat.',
                         'Pick up': () => takeCatKey(), 'Pull': () => takeCatKey(), 'Use': () => takeCatKey()
@@ -6884,11 +6884,15 @@
     }
 
     // Painted props (assets/prop-*.png), loaded at the start so that none of them pops in late.
+    function drawCatKey(x, y) {
+        blob(x + 6, y + 13, 7, 1.8, 'rgba(12, 7, 4, 0.4)'); blob(x + 16, y + 10, 7, 2, 'rgba(12, 7, 4, 0.35)');
+        prop('cat-key', x, y, 24, 15);
+    }
     function prop(name, ...place) {
         const img = art('prop-' + name);
         if (img) ctx.drawImage(img, ...place);
     }
-    for (const name of 'arrivals-board reef-door-open-2 peacock-frames peacock-fan beach-rules bus-stop clay-horse desk-bare desk-gear desk-lamp desk-lens dial dial-needle dolphin-fin envelope exit-sign film-tin hatch-green hoist-control lemon nail newspaper photo-frame pigeon popcorn-box sheet-notes sheet-plan sheet-script sheet-yearbook station-wall sticker sticky-note street-note tape-player tape-player-open timetable whistle'.split(' ')) art('prop-' + name);
+    for (const name of 'cat-key mask-key light-pull arrivals-board reef-door-open-2 peacock-frames peacock-fan beach-rules bus-stop clay-horse desk-bare desk-gear desk-lamp desk-lens dial dial-needle dolphin-fin envelope exit-sign film-tin hatch-green hoist-control lemon nail newspaper photo-frame pigeon popcorn-box sheet-notes sheet-plan sheet-script sheet-yearbook station-wall sticker sticky-note street-note tape-player tape-player-open timetable whistle'.split(' ')) art('prop-' + name);
 
     // OBJECT ANIMATION. Everything here only looks at flags, never sets them, so no puzzle or save
     // can depend on it. Someone who arrives later, or loads a save, sees only the end.
@@ -7496,20 +7500,18 @@
         if (room.id === 'studio' && !flags.keyTaken && fx.maskGlint) {
             // The key itself, dark in the eye; gone once he has it
             const k = fx.maskGlint;
-            blob(k.x - 2.6, k.y - 0.6, 2.2, 2.2, '#2a201a'); blob(k.x - 2.6, k.y - 0.6, 0.9, 0.9, '#d9d6cf');
-            px(k.x - 0.8, k.y - 1.2, 5.4, 1.3, '#2a201a'); px(k.x + 2, k.y, 1, 1.6, '#2a201a'); px(k.x + 3.6, k.y, 1, 1.6, '#2a201a');
+            prop('mask-key', k.x - 6.5, k.y - 4.5, 12.5, 9);
             const a = Math.max(0, Math.sin(time * 2.6));
             if (a > 0.15) {
-                const g = fx.maskGlint;
-                const r = 2 + a * 4;
-                ctx.strokeStyle = `rgba(255, 250, 200, ${a})`;
-                ctx.lineWidth = 1.5;
-                ctx.beginPath();
-                ctx.moveTo(g.x - r, g.y); ctx.lineTo(g.x + r, g.y);
-                ctx.moveTo(g.x, g.y - r); ctx.lineTo(g.x, g.y + r);
-                ctx.stroke();
-                ctx.fillStyle = `rgba(255, 255, 255, ${a})`;
-                ctx.fillRect(g.x - 1, g.y - 1, 2, 2);
+                // A glint on its ring: a bright point with rays that thin out
+                const x = k.x + 2.5, y = k.y - 2.5, reach = Math.round(a * 8) / 2;
+                const dot = (dx, dy, c) => { ctx.fillStyle = c; ctx.fillRect(x + dx, y + dy, 0.5, 0.5); };
+                glow(x, y, 7, '255, 236, 180', 0.35 * a);
+                for (let d = 0.5; d <= reach; d += 0.5) {
+                    const c = `rgba(255, 246, 214, ${a * (1 - d / (reach + 1))})`;
+                    dot(-d, 0, c); dot(d, 0, c); dot(0, -d, c); dot(0, d, c);
+                }
+                dot(0, 0, `rgba(255, 255, 250, ${a})`);
             }
         }
         if (room.id === 'kilkenny' && flags.lampOn) {
@@ -7667,8 +7669,10 @@
         if (room.id === 'studio') {
             // The string of the light; it dips when he pulls it.
             const since = engine.intro && engine.intro.lightAt !== null ? engine.intro.time - engine.intro.lightAt : 9;
-            const end = 164 + (since > 0 && since < 0.5 ? 7 * Math.sin(since / 0.5 * Math.PI) : 0);
-            px(395.5, 68, 1, end - 68, '#cbbf9a'); px(394.5, end, 3, 5, '#efe4c0');
+            const dip = since > 0 && since < 0.5 ? 7 * Math.sin(since / 0.5 * Math.PI) : 0;
+            ctx.save(); ctx.beginPath(); ctx.rect(388, 68, 16, 120); ctx.clip();
+            prop('light-pull', 393, 62 + dip, 7, 113);
+            ctx.restore();
         }
         if (room.id === 'yard') {
             drawHoist(time);
@@ -7752,12 +7756,12 @@
                 spinoza: !flags.catMoved && time % 9 > 7.5 ? 'awake' : 'idle'
             },
             replace: { 'fine:player': drawHeroAction, crate_1948: (r) => drawCrate(r, time) },
-            before: { 'fine:player': () => { drawNight(); ctx.globalAlpha = engine.intro ? engine.intro.seen : 1; if (!hidden) drawPlayerShadow(scale); } },
+            before: { spinoza: () => { if (!flags.keyFound && !flags.catMoved) drawCatKey(260, 270); }, 'fine:player': () => { drawNight(); ctx.globalAlpha = engine.intro ? engine.intro.seen : 1; if (!hidden) drawPlayerShadow(scale); } },
             after: {
                 sceneArt: () => { drawRoomFx(room, time); if (room.id === 'yard') drawCrateShadow(); if (room.id === 'underground') drawArrivals(time); if (room.id === 'kilkennystreet' && !flags.lemonTaken) drawLemon(); },
                 'fine:player': () => { ctx.globalAlpha = 1; drawPiecesInFront(); if (CAB_PLACES[room.id]) drawCab(time); },
                 crate_1948: (r) => { drawCrateState(r); drawCraneLeg(); },
-                spinoza: () => { if (!flags.keyFound) { px(286, 274, 15, 2.5, '#b9a27a'); px(296, 276, 2, 3, '#b9a27a'); px(292, 276, 2, 3, '#b9a27a'); blob(284, 275, 4, 4, '#b9a27a'); blob(284, 275, 1.8, 1.8, '#3a2a18'); } },
+                spinoza: () => { if (!flags.keyFound && flags.catMoved) drawCatKey(246, 279); },
                 basalt_figure: (r) => drawFigureState(r, time)
             }
         });
