@@ -1,0 +1,119 @@
+{
+  "metadata": {
+    "format": {
+      "version": "1"
+    },
+    "scene": {
+      "id": "party",
+      "name": "Rishpon - The Party"
+    }
+  },
+  "packs": {
+    "manifests": [
+      "packs/fine/pack.json",
+      "packs/party/pack.json"
+    ]
+  },
+  "layers": {
+    "art": {
+      "resource": "party:background",
+      "area": {
+        "x": 0,
+        "y": 0,
+        "width": 32,
+        "height": 18
+      }
+    }
+  },
+  "camera": {
+    "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 32,
+      "height": 18
+    },
+    "view": {
+      "location": [
+        16,
+        9
+      ],
+      "verticalTiles": 18
+    }
+  },
+  "spawnPoints": {
+    "start": {
+      "location": [
+        20.5,
+        16.4
+      ],
+      "facing": "e",
+      "default": true
+    }
+  },
+  "entities": {
+    "floor_north": {
+      "name": "Floor edge, north",
+      "location": [
+        16.0,
+        6.8
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            32.0,
+            13.6
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "floor_south": {
+      "name": "Floor edge, south",
+      "location": [
+        16.0,
+        18.1
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            32.0,
+            1.0
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "floor_west": {
+      "name": "Floor edge, west",
+      "location": [
+        -9.3,
+        9.0
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            20.0,
+            20.0
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "floor_east": {
+      "name": "Floor edge, east",
+      "location": [
+        41.5,
+        9.0
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            20.0,
+            20.0
+          ]
+        },
+        "group": "obstacle"
+      }
+    }
+  }
+}

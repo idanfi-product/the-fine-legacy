@@ -31,7 +31,17 @@ export const CAST = {
     'Poppy': { voice: 'af_kore', speed: 0.92 },
     'Merchant': { voice: 'bm_daniel', speed: 0.9 },
     'Reut': { voice: 'af_nova', speed: 1.05 },
-    'Themba': { voice: 'bm_lewis', speed: 0.92 }
+    'Themba': { voice: 'bm_lewis', speed: 0.92 },
+    // The party. The children are grown-up voices, pitched (see their filter), until somebody records the real ones.
+    'Tal': { voice: 'af_sarah', speed: 0.95 },
+    'Yuval': { voice: 'am_michael', speed: 0.92 },
+    'Noa': { voice: 'af_bella', speed: 1 },
+    'Ori': { voice: 'am_liam', speed: 1 },
+    'Maya': { voice: 'af_aoede', speed: 1 },
+    'Itamar': { voice: 'af_sky', speed: 1, filter: 'asetrate=22560,aresample=24000,atempo=1.06' },
+    'Naomi': { voice: 'af_jessica', speed: 1, filter: 'asetrate=27120,aresample=24000,atempo=0.9' },
+    'Raz': { voice: 'am_echo', speed: 1, filter: 'asetrate=25200,aresample=24000,atempo=0.96' },
+    'Rani': { voice: 'af_sky', speed: 1, filter: 'asetrate=33600,aresample=24000,atempo=0.75' },
     // The camel and the dolphin are for a person to do.
 };
 // Written one way, said another.

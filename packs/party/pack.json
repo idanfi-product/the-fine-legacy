@@ -1,0 +1,10 @@
+{
+  "version": "1",
+  "namespace": "party",
+  "resources": {
+    "background": {
+      "type": "background",
+      "image": "../../assets/rishpon-night.webp"
+    }
+  }
+}

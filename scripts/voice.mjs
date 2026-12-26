@@ -26,7 +26,7 @@ const ROOM_NAMES = {};
 const PLAYER = 'player';
 const CAST = { player: 'The player', pemberton: 'Mr. Pemberton', intercom: 'Intercom (Mr. Pemberton)', camel: 'Camel',
     narrator: 'Narrator', david: 'Grandpa David', hazel: 'Hazel', arthur: 'Arthur', idan: 'Idan (his own voice)', brouwer: 'Mevrouw Brouwer', dani: 'Dani',
-    doorkeeper: 'Doorkeeper', poppy: 'Poppy', merchant: 'Merchant', reut: 'Reut', themba: 'Themba', dolphin: 'Dolphin' };
+    doorkeeper: 'Doorkeeper', poppy: 'Poppy', merchant: 'Merchant', tal: 'Tal', yuval: 'Yuval', noa: 'Noa', ori: 'Ori', maya: 'Maya', itamar: 'Itamar', naomi: 'Naomi', raz: 'Raz', rani: 'Rani', everybody: 'Everybody', reut: 'Reut', themba: 'Themba', dolphin: 'Dolphin' };
 // What a ${...} in a spoken line can be, by its variable name.
 const FILL = { n: [4, 12, 48, 63], year: [1939, 1961, 1963] };
 

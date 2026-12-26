@@ -43,10 +43,10 @@
   "spawnPoints": {
     "start": {
       "location": [
-        2.5,
-        16.8
+        29.3,
+        16.7
       ],
-      "facing": "e",
+      "facing": "w",
       "default": true
     }
   },

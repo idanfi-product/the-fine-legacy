@@ -35,6 +35,7 @@
             <button class="scumm-pill" data-room="ramon">5C: MITZPE RAMON</button>
             <button class="scumm-pill" data-room="eilat">5D: EILAT</button>
             <button class="scumm-pill" data-room="observatory">5E: OBSERVATORY</button>
+            <button class="scumm-pill" data-room="party">5F: PARTY</button>
             <button class="scumm-pill" id="btn-load-bg">Load bg image</button>
             <button class="scumm-pill" id="btn-load-sprites">Load sprites</button>
             <button class="scumm-pill" id="btn-debug-physics">[P] PHYSICS BOXES</button>
@@ -188,7 +189,7 @@
         doorOpened: false,      // Street: souterrain door unlocked
         timetableTaken: false,  // Souterrain: shuttle timetable from the wall
         scriptTaken: false,     // Souterrain: drama script from the desk
-        cassetteTaken: false,   // Souterrain: the sound of the family film
+        cassetteTaken: false,   // Souterrain: the lion's story, copied to a floppy disk (item 'cassette')
         diaryRead: false,       // Souterrain: the diary says which shuttle
         schoolOpen: false,      // Street: the 8:20 shuttle
         scriptRead: false,      // Souterrain: the script has been opened
@@ -200,13 +201,13 @@
         act3Complete: false,    // New York and Boston open
 
         // ACT IV: THE AMERICAN PASSAGE
-        fridgeRead: false,      // Dani: the pass is filed under what Saba left on everybody he hugged
-        passFound: false,       // Dani: 'Dust on My Sleeves'; the festival opens
+        fridgeRead: false,      // Dani: his note says whose book he was reading when he put the pass down
+        passFound: false,       // Dani: the pass was a bookmark in 'Michelangelo'; the festival opens
         passShown: false,       // Festival: the doorkeeper has seen the pass
         reelTaken: false,       // Festival: round tin from under the popcorn machine
         boothOpen: false,       // Festival: the booth's door stands open, and the machine shows
         reelIn: false,          // Festival: picture in the booth's machine
-        tapeIn: false,          // Festival: sound in the booth's machine
+        tapeIn: false,          // Festival: the words in the booth's machine
         reelGiven: false,       // Festival: reel with sound handed over; Scarsdale opens
         mailRead: false,        // Scarsdale: the hint in the mailbox
         garageOpen: false,      // Scarsdale: just for looking
@@ -245,6 +246,8 @@
         // EPILOGUE
         homeAgain: false,       // Back in the courtyard at dawn
         starPlaced: false,      // Studio: star in the figure's hands
+        partyStarted: false,    // Rishpon by night: he came home, and everybody was there
+        partyTable: false,      // The table stands under the lights
         gameComplete: false,    // The credits have run
 
         // OLD STORY: THE NEW WORLD
@@ -384,8 +387,8 @@
             verbs: { 'Look at': () => { showScript(); }, 'Open': () => { showScript(); } }
         },
         cassette: {
-            label: 'Cassette', name: 'Cassette', icon: 'cassette',
-            verbs: { 'Look at': "'THE FAMILY FILM. SOUND. KEEP!' So I kept it.", 'Use': 'I need something to play it on.' }
+            label: 'Floppy Disk', name: "Lion's Eyes Disk", icon: 'cassette',
+            verbs: { 'Look at': "'THROUGH THE LION'S EYES.' The whole script, on one floppy disk. Stories used to weigh nothing at all.", 'Use': 'I need a machine that still knows what this is.' }
         },
         daniLetter: {
             label: "Dani's Note", name: "Dani's Letter", icon: 'envelope',
@@ -397,11 +400,11 @@
         },
         filmReel: {
             label: 'Film Reel', name: 'Film Reel', icon: 'reel',
-            verbs: { 'Look at': 'A FAMILY FILM. Reel 1 of 1. The picture, with nobody saying a word. That is how you know the sound is missing.' }
+            verbs: { 'Look at': "'THROUGH THE LION'S EYES.' The picture, and not one word of the story. I know who has the words. It's me." }
         },
         soundReel: {
-            label: 'Film + Sound', name: 'Film Reel with Sound', icon: 'reel',
-            verbs: { 'Look at': "Picture and sound, joined at last." }
+            label: 'Finished Film', name: 'Finished Film', icon: 'reel',
+            verbs: { 'Look at': "Dani's pictures and my words, on one reel. It only took us half our lives." }
         },
         contacts: {
             label: 'Study Key', name: 'Study Key', icon: 'key',
@@ -647,7 +650,7 @@
         // Reads every card, note and letter out loud, whoever wrote it.
         narrator: { name: 'Narrator', voice: { names: ['Samantha', 'Flo (English (US))', 'Google US English'], pitch: 0.95, rate: 0.92 } },
         // Reads his own birthday card: real recordings of his voice.
-        idan: { name: 'Idan', voice: { names: ['Daniel', 'Reed (English (US))', 'Google UK English Male'], pitch: 0.95, rate: 0.95 } },
+        idan: { name: 'Idan', x: 320, y: 140, color: '#fca5a5', voice: { names: ['Daniel', 'Reed (English (US))', 'Google UK English Male'], pitch: 0.95, rate: 0.95 } },
         sal: {
             name: 'Sal', x: 456, y: 132, color: '#93c5fd',
             voice: { names: ['Reed (English (US))', 'Eddy (English (US))', 'Daniel', 'Aaron', 'Alex', 'Google US English'], pitch: 0.8, rate: 0.95 }
@@ -692,6 +695,17 @@
             name: 'Reut', x: 498, y: 140, color: '#d9f99d',
             voice: { names: ['Karen', 'Moira', 'Google UK English Female'], pitch: 1.05, rate: 1.05 }
         },
+        // At the party they stand where PARTY puts them.
+        tal: { name: 'Tal', x: 320, y: 140, color: '#fecaca', voice: { names: ['Samantha', 'Karen', 'Google US English'], pitch: 0.95, rate: 1 } },
+        yuval: { name: 'Yuval', x: 320, y: 140, color: '#bae6fd', voice: { names: ['Reed (English (US))', 'Daniel', 'Google UK English Male'], pitch: 0.8, rate: 1 } },
+        noa: { name: 'Noa', x: 320, y: 140, color: '#fdba74', voice: { names: ['Samantha', 'Karen', 'Google US English'], pitch: 1, rate: 1 } },
+        ori: { name: 'Ori', x: 320, y: 140, color: '#bbf7d0', voice: { names: ['Reed (English (US))', 'Daniel', 'Google UK English Male'], pitch: 1.05, rate: 1 } },
+        maya: { name: 'Maya', x: 320, y: 140, color: '#fbcfe8', voice: { names: ['Samantha', 'Karen', 'Google US English'], pitch: 1.1, rate: 1 } },
+        itamar: { name: 'Itamar', x: 320, y: 140, color: '#fde68a', voice: { names: ['Reed (English (US))', 'Daniel', 'Google UK English Male'], pitch: 1.35, rate: 1 } },
+        naomi: { name: 'Naomi', x: 320, y: 140, color: '#ddd6fe', voice: { names: ['Samantha', 'Karen', 'Google US English'], pitch: 1.4, rate: 1 } },
+        raz: { name: 'Raz', x: 320, y: 140, color: '#cbd5e1', voice: { names: ['Reed (English (US))', 'Daniel', 'Google UK English Male'], pitch: 1.2, rate: 1 } },
+        rani: { name: 'Rani', x: 320, y: 140, color: '#ffffff', voice: { names: ['Samantha', 'Karen', 'Google US English'], pitch: 1.9, rate: 1 } },
+        everybody: { name: 'Everybody', x: 320, y: 140, color: '#ffffff', voice: { names: ['Samantha', 'Karen', 'Google US English'], pitch: 1, rate: 1 } },
         dolphin: {
             name: 'Dolphin', x: 400, y: 190, color: '#a5f3fc',
             voice: { names: ['Samantha'], pitch: 2, rate: 1.8 }
@@ -2814,18 +2828,18 @@
                     x: 20, y: 160, w: 138, h: 116, walkTo: { x: 156, y: 349 }, lean: true, defaultVerb: 'Use',
                     verbs: {
                         'Look at': () => flags.diaryRead
-                            ? 'My diary is open on the screen. It was a big year for exclamation marks.'
+                            ? "Two files. My diary, and 'THROUGH THE LION'S EYES'. I used to give everything capital letters."
                             : "My first computer. It's still on. There's a yellow note on the screen: 'MY DIARY. PRIVATE!!' The handwriting is mine.",
                         'Use': () => readDiary(), 'Open': () => readDiary(),
                         'Push': 'I hit it on the side, the way we used to. It beeps, the way it used to.', 'Close': 'It would never start again. It would break both our hearts.'
                     }
                 },
                 {
-                    id: 'nCassette', name: 'Cassette Player', gone: () => flags.cassetteTaken,
+                    id: 'nCassette', name: 'Cassette Player',
                     x: 582, y: 206, w: 42, h: 32, walkTo: { x: 526, y: 344 }, lean: true, defaultVerb: 'Open',
                     verbs: {
-                        'Look at': "There's a tape in it, labelled in pencil: 'THE FAMILY FILM. SOUND. KEEP!'",
-                        'Open': () => takeCassette(), 'Pick up': () => takeCassette(), 'Use': () => takeCassette()
+                        'Look at': "There's a tape in it. Songs off the radio, and a man talking over the start of every one of them.",
+                        'Open': "It opens very slowly, like something expensive. It never was.", 'Pick up': "It stays here. It only knows the songs from this room.", 'Use': "Half a song, a man talking, and me in the background, telling everybody to be quiet."
                     }
                 },
                 {
@@ -2923,7 +2937,7 @@
                 {
                     id: 'nShelf', name: 'Tall Shelf',
                     x: 546, y: 40, w: 94, h: 320, walkTo: { x: 526, y: 344 }, defaultVerb: 'Look at',
-                    verbs: { 'Look at': () => flags.cassetteTaken ? 'Books, tapes and a radio. The important tape is with me now.' : "Books, tapes and a cassette player. There's still a tape in it." }
+                    verbs: { 'Look at': "Books, tapes and a cassette player. I read all of the books. I wore out all of the tapes." }
                 },
                 {
                     id: 'nStairs', name: 'Steps Up to the Street',
@@ -3059,12 +3073,12 @@
                     verbs: { 'Look at': "Dani, my uncle. Saba David's son. He makes art out of moving pictures, and a festival out of other people's.", 'Talk to': () => talkToDani(), 'Push': "He's my uncle. Also, he'd win." },
                     onItem: {
                         script: () => { sayLines([['dani', "The Crucible. You were John Proctor, the man who won't put his name to a lie. You carried that one, up there."]]); },
-                        cassette: () => { sayLines([['dani', "There it is. The other half of the film. I knew who would have kept it."]]); },
-                        soundReel: () => { sayLines([['dani', "Picture and sound, together. Don't show me here. It's made to be seen in the dark, with strangers."]]); },
+                        cassette: () => { sayLines([['dani', "Is that a floppy disk? I haven't held one of those in twenty years. Take it to the booth, quick. And Noam... thank you."]]); },
+                        soundReel: () => { sayLines([['dani', "Your words and my pictures. Don't show me here. It's made to be seen in the dark, with strangers."]]); },
                         birthdayCard: () => { sayLines([['dani', "Forty. That's when the picture finally comes into focus. Then you need glasses."]]); },
                         sandGlobe: () => { sayLines([['dani', "You went to Egypt first. Dad would never have told you how much he liked that. So I'm telling you."]]); },
                         filmReel: () => { sayLines([['dani', "That's the one. I went through it frame by frame. And they had it holding up the popcorn?"]]); },
-                        guestPass: () => { sayLines([['dani', 'You found it. He would have made you look for twice as long.']]); }
+                        guestPass: () => { sayLines([['dani', "In the Michelangelo. Of course. I only looked in the other four hundred."]]); }
                     }
                 },
                 {
@@ -3090,9 +3104,9 @@
                     }
                 },
                 {
-                    id: 'aRecords', name: 'Record Shelf',
+                    id: 'aRecords', name: 'Bookshelf',
                     x: 422, y: 105, w: 96, h: 157, walkTo: { x: 490, y: 286 }, defaultVerb: 'Use',
-                    verbs: { 'Look at': () => flags.passFound ? 'Four hundred records, and only one of them had my pass in it.' : "Four hundred records, in perfect order. It just isn't the alphabet.", 'Use': () => searchRecords(), 'Pick up': () => searchRecords(), 'Pull': () => searchRecords(), 'Open': () => searchRecords() }
+                    verbs: { 'Look at': () => flags.passFound ? 'Four hundred art books, and only one of them had my pass in it.' : "Art books, from the floor up. Painting, sculpture, photography. The big ones are at the bottom, or the wall would come down.", 'Use': () => searchBooks(), 'Pick up': () => searchBooks(), 'Pull': () => searchBooks(), 'Open': () => searchBooks() }
                 },
                 {
                     id: 'aSculpture', name: 'Small Sculpture', far: true,
@@ -3184,8 +3198,8 @@
                     verbs: { 'Look at': 'A velvet rope, a clipboard, and the calm of somebody who has said no to film stars.', 'Talk to': () => talkToDoorkeeper(), 'Push': "I've seen how that ends. In films." },
                     onItem: {
                         guestPass: () => showPass(),
-                        cassette: () => { sayLines([['doorkeeper', "That's sound without a picture. It's a start."]]); },
-                        filmReel: () => { sayLines([['doorkeeper', "That's the picture! But it's silent."]]); },
+                        cassette: () => { sayLines([['doorkeeper', "That's words without a picture. It's a start."]]); },
+                        filmReel: () => { sayLines([['doorkeeper', "That's the picture! But where are the lion's thoughts?"]]); },
                         soundReel: () => giveReel(),
                         ticket: () => { sayLines([['doorkeeper', "This is for the London Underground. In 1960. Points for trying."]]); }
                     }
@@ -3264,7 +3278,7 @@
                 {
                     id: 'fPosters', name: 'Film Posters',
                     x: 118, y: 78, w: 110, h: 114, walkTo: { x: 172, y: 286 }, defaultVerb: 'Look at',
-                    verbs: { 'Look at': "'Man Looks at Sea.' 'Sea Looks Back.' And, on a small one at the bottom: 'A FAMILY FILM. Restored by Dan Fine. Closing night.'" }
+                    verbs: { 'Look at': "'Man Looks at Sea.' 'Sea Looks Back.' And a big one, still wet: 'THROUGH THE LION'S EYES. A film by Dan Fine. Written by Noam.' I read the last part again." }
                 },
                 {
                     id: 'fCarpet', name: "Carpet",
@@ -3507,9 +3521,14 @@
                     verbs: { 'Look at': 'It lights the ceiling. The rest of us get what is left over.', 'Use': 'On, in the middle of the afternoon. Nobody in this house ever turned off a lamp.' }
                 },
                 {
-                    id: 'lHall', name: 'Hall',
+                    id: 'lFront', name: 'Front Door',
+                    x: 596, y: 298, w: 44, h: 58, walkTo: { x: 606, y: 334 }, defaultVerb: 'Use',
+                    verbs: { 'Look at': "The front door is just round the corner. It sticks, unless you know where to push.", 'Use': () => leaveScarsdaleHouse(), 'Open': () => leaveScarsdaleHouse() }
+                },
+                {
+                    id: 'lHall', name: 'Door to the Study',
                     x: 0, y: 60, w: 40, h: 140, walkTo: { x: 26, y: 336 }, defaultVerb: 'Use',
-                    verbs: { 'Look at': 'The hall. Study one way, front door the other.', 'Use': () => scarsdaleHall(), 'Open': () => scarsdaleHall() }
+                    verbs: { 'Look at': () => flags.reelGiven ? "The study is through there. I have the key now." : "The study is through there, and it's always locked.", 'Use': () => { enterStudy(); }, 'Open': () => { enterStudy(); } }
                 }
             ],
             exits: []
@@ -3531,8 +3550,8 @@
                 },
                 {
                     id: 'tComputer', name: 'Old Computer',
-                    x: 402, y: 154, w: 60, h: 66, walkTo: { x: 408, y: 324 }, defaultVerb: 'Look at',
-                    verbs: { 'Look at': 'The fish are still swimming. Nobody has fed them for years, and they look wonderful.', 'Use': 'If I touch a key, the fish go away. I leave them be.', 'Talk to': 'One of them turns round. Coincidence.', 'Push': 'It weighs as much as a fridge, and it thinks more slowly.' }
+                    x: 402, y: 154, w: 60, h: 66, walkTo: { x: 408, y: 324 }, defaultVerb: 'Use',
+                    verbs: { 'Look at': 'The fish are still swimming. Nobody has fed them for years, and they look wonderful.', 'Use': () => playOldGame(), 'Open': () => playOldGame(), 'Talk to': 'One of them turns round. Coincidence.', 'Push': 'It weighs as much as a fridge, and it thinks more slowly.' }
                 },
                 {
                     id: 'tPostcards', name: 'Wall of Postcards',
@@ -4175,6 +4194,81 @@
                     id: 'rBike', name: 'Bicycle to the Bus',
                     x: 510, y: 178, w: 122, h: 100, walkTo: { x: 570, y: 292 }, defaultVerb: 'Use',
                     verbs: { 'Look at': "Reut's bicycle. It knows the way to the bus stop by itself. I'm only there to hold the handlebars.", 'Use': () => takeBus(), 'Pick up': 'It weighs as much as the container.' }
+                }
+            ],
+            exits: []
+        },
+
+        // Rishpon after dark. The people and the table are drawn by drawParty().
+        party: {
+            id: 'party',
+            title: "Rishpon - Home",
+            perspective: { minY: 272, maxY: 352, minScale: 1.18, maxScale: 1.44 },
+            fx: {},
+            hotspots: [
+                ...[
+                    ['rani', "Rani", "Rani and the rabbit. They've both been up since five.", () => sayLines([['rani', "Up!"], [null, "In a minute. I promise."]])],
+                    ['itamar', "Itamar", "Itamar. If I'm ever locked in a crate, I know who I want outside it.", () => talkToItamar()],
+                    ['naomi', "Naomi", "Naomi. She sees everything, and then she tells you.", () => talkToNaomi()],
+                    ['raz', "Raz", "Raz. He says little, and it's usually worth waiting for.", () => talkToRaz()],
+                    ['tal', "Tal", "Mum. She has the best chair, and she's keeping an eye on all of us from it.", () => talkToTal()],
+                    ['yuval', "Yuval", "Dad. When he sits like that, he looks just like Saba.", () => talkToYuval()],
+                    ['dani', "Dani", "Dani, right beside the light switch. Of course.", () => talkToDaniHere()],
+                    ['reut', "Reut", "Reut. She did all of this, and she told me it was only supper.", () => talkToReutHere()],
+                    ['noa', "Noa", "Noa knew. I can see it from here.", () => talkToNoa()],
+                    ['idan', "Idan", "My brother. He looks very pleased with himself.", () => talkToIdan()],
+                    ['maya', "Maya", "Maya, with a glass in her hand and her eye on the bread.", () => talkToOriAndMaya()],
+                    ['ori', "Ori", "Ori has brought bread. He's still holding it.", () => talkToOriAndMaya()],
+                    ['poppy', "Poppy", "Poppy, looking up. She'd miss her own birthday for a clear sky.", () => talkToPoppyHere()]
+                ].map(([id, name, look, meet]) => ({
+                    id, name, defaultVerb: 'Talk to', guest: id,
+                    get x() { return partyBox(id).x; }, get y() { return partyBox(id).y; }, get w() { return partyBox(id).w; }, get h() { return partyBox(id).h; },
+                    get walkTo() { return partyBox(id).walkTo; },
+                    verbs: { 'Look at': look, 'Talk to': () => { flags['met_' + id] = true; return meet(); } }
+                })),
+                {
+                    id: 'pTable', name: 'Supper Table',
+                    get x() { return partyTableX() - 68; }, get y() { return flags.partyTable ? 262 : 201; }, w: 137, h: 77, defaultVerb: 'Use',
+                    get walkTo() { return flags.partyTable ? { x: 413, y: 342 } : { x: 156, y: 300 }; },
+                    verbs: {
+                        'Look at': () => flags.partyTable ? "In the middle of everybody, exactly where it should be." : "It's laid for everybody, and it's right over there by the tree. Reut wants it in the middle, where the people are.",
+                        'Use': () => helpWithTable(), 'Push': () => helpWithTable(), 'Pull': () => helpWithTable(), 'Pick up': () => helpWithTable()
+                    }
+                },
+                {
+                    id: 'pBanner', name: 'Birthday Banner', far: true,
+                    x: 140, y: 90, w: 230, h: 44, walkTo: { x: 266, y: 300 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "'HAPPY BIRTHDAY.' It has been up for every birthday in this garden. It never says whose." }
+                },
+                {
+                    id: 'pSpeaker', name: 'Loudspeaker',
+                    x: 16, y: 324, w: 42, h: 32, walkTo: { x: 80, y: 340 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "It's small, and it's louder than everybody in this family put together. That took some work.", 'Use': "It's already on. The neighbours know. The neighbours are probably on their way." }
+                },
+                {
+                    id: 'pDrinks', name: 'Drinks',
+                    x: 115, y: 222, w: 32, h: 62, walkTo: { x: 156, y: 304 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "Lemonade, and some bottles that people were saving for something. I think I'm something.", 'Use': "Lemonade. After the desert, it's the best thing I ever drank." }
+                },
+                {
+                    id: 'pBike', name: 'Bicycle to the Bus',
+                    x: 452, y: 204, w: 108, h: 76, walkTo: { x: 570, y: 300 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "It can rest tonight. So can I.", 'Use': () => flags.gameComplete ? takeBus() : "Not tonight. Everybody's here." }
+                },
+                {
+                    id: 'pHouse', name: 'Playhouse',
+                    x: 514, y: 118, w: 126, h: 160, walkTo: { x: 560, y: 304 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "The kids' playhouse, with every light on. The shop is open, and everything costs one leaf." }
+                },
+                {
+                    id: 'pLights', name: 'String Lights', far: true,
+                    x: 120, y: 30, w: 500, h: 52, walkTo: { x: 266, y: 300 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "All on, except one. I think that's Dani's." }
+                },
+                {
+                    id: 'pSky', name: 'Night Sky', far: true,
+                    x: 440, y: 0, w: 200, h: 100, walkTo: { x: 560, y: 300 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "The same stars as in the desert. There are more of us under them, that's all." }
                 }
             ],
             exits: []
@@ -5479,11 +5573,11 @@
         'hazelNote+pTable': "Hazel's note has a place in it, but it's a secret one. I don't think it wants to be on a chart.",
         'lastLetter+pTable': "Poppy sees whose handwriting it is, and pushes it back to me with one finger.",
         'cassette+aProjector': "Wrong machine. This one only does light.",
-        'cassette+aTurntable': "It's too small, too square and too late.",
-        'filmReel+aProjector': "I hold it up. Dani shakes his head. Not here, not without the sound.",
-        'soundReel+aProjector': "He's waited years to see it with a full room. I can wait for one train.",
-        'script+aRecords': "I look it up under C. He doesn't file things under C.",
-        'brush+aRecords': "There isn't any dust on them. There isn't any dust in this whole apartment. That must be on purpose.",
+        'cassette+aTurntable': "It's flat, but it isn't round. It would be a very short concert.",
+        'filmReel+aProjector': "I hold it up. Dani shakes his head. Not here, and not without the words.",
+        'soundReel+aProjector': "He wants to see it with a full room. I can wait for one train.",
+        'script+aRecords': "It would fit between the painters. But it isn't mine to give away. It belongs to the theatre, by Friday.",
+        'brush+aRecords': "I dust the top of the Rodin. It feels right.",
         'glasses+aFridge': "With his glasses on, I can see that one of the magnets is a very small hot dog.",
         'lemon+aFridge': "It would be the only thing in there that isn't mustard.",
         'daniLetter+aFridge': "I hold his letter next to the notes. The same very clear hand. The same mustard.",
@@ -5537,8 +5631,8 @@
         'journal+cTall': "I hold up his journal, in case they've missed each other. It ticks. It's still wrong.",
         'lemon+cScales': "The lemon goes down, and the stamp goes up. She sighs from the other side of the shop.",
         'souterrainKey+sBikes': "It fits none of the locks. There are a lot of locks. It was a long minute.",
-        'cassette+nComputer': "I'm fairly sure that's not where it goes. I was fairly sure in those days too.",
-        'cassette+nCassette': "It has been in there long enough.",
+        'cassette+nComputer': "That's where it came from. The computer sounds tired. I'll let it rest.",
+        'cassette+nCassette': "Wrong decade. Only just.",
         'script+nComputer': "I'm not typing it in. I had to do that once, and it was called detention.",
         'timetable+nComputer': "It asks me if I'm sure. About what, it doesn't say.",
         'script+nBooks': "It isn't theirs. They have enough on their conscience with that library book.",
@@ -5974,7 +6068,7 @@
             [null, "That's Dani, my uncle. Saba David's son. There's a whole film festival waiting for him tonight, and he's waiting for me."],
             ['dani', "There you are. Come in, let me look at you. Yes. You have your grandfather's patience. You're going to need it."]
         ],
-        festival: [[null, "Dani's festival. Red rope, popcorn, and a full house behind the curtain, waiting for the last film."]],
+        festival: [[null, "Dani's festival. Red rope, popcorn, and a full house behind the curtain, waiting for the premiere."]],
         scarsdale: [
             [null, 'Scarsdale. The yellow house on Wynmore Road, and the old trees still showing off.']
         ],
@@ -6020,6 +6114,7 @@
     function enterRoom(id, spawn = null) {
         hideChoices();
         loadRoom(id, spawn);
+        if (engine.currentRoomId === 'party') { comeHome(); return null; }
         firstVisit(id);
         return null;
     }
@@ -6384,10 +6479,22 @@
         return "The Crucible! My copy, all four acts, and somebody has shuffled them. I bet it was me.";
     }
 
-    function takeCassette() {
+    // The story about the lion, which he and Dani made up together. He needs it once Dani has shown him what it is for.
+    function openLionStory() {
+        if (flags.cassetteTaken) { say("It's on the disk. I read the first page again anyway."); return; }
+        if (!flags.daniVisited) {
+            sayLines([
+                [null, "'Through the Lion's Eyes.' Dani and I made it up together, and I wrote it down. All of it."],
+                [null, "We always said that one day we'd make the film."]
+            ]);
+            return;
+        }
         flags.cassetteTaken = true;
         addItem('cassette');
-        return "'THE FAMILY FILM. SOUND.' I'd forgotten all about this.";
+        sayLines([
+            [null, "'Through the Lion's Eyes.' It's all here. Every page."],
+            [null, "There's a floppy disk on the desk. It thinks about it for a long time, and then it has my whole story in it."]
+        ]);
     }
 
     // It wants a password first. The hint is under it, and what the hint is about hangs on the wall.
@@ -6402,7 +6509,12 @@
             ]));
             return null;
         }
-        openDiary();
+        say('Two files. Which one?');
+        showChoices([
+            { text: "THROUGH THE LION'S EYES", pick: () => openLionStory() },
+            { text: 'MY DIARY. PRIVATE!!', pick: () => openDiary() },
+            { text: 'Leave it on.', pick: () => {} }
+        ]);
         return null;
     }
 
@@ -6530,23 +6642,23 @@
     function talkToDani() {
         sayLines([['dani', flags.reelGiven ? "They rang me. People laughed in the right places, and in the quiet one nobody moved. That's all I ever want from a room."
             : flags.passFound ? "You have it. Go on ahead, they're expecting you."
-            : "If you're standing here, the curtain opened. I knew you'd get the lights."]], daniMenu);
+            : "Noam! Good. I have a premiere tonight and only two hands. I need yours."]], daniMenu);
     }
 
     function daniMenu() {
         const opts = [];
         if (!flags.passFound) opts.push({ text: 'You have a festival pass for me?', pick: () => sayLines([
-            ['dani', "I do. It's in this room, and I'm not going to hand it to you."],
-            ['dani', "My father never handed anybody anything. He made you look for it. I've left you one line in writing, which is one more than I ever got."]
+            ['dani', "I did. I had it in my hand this morning. Then the phone rang, and it hasn't stopped since."],
+            ['dani', "I was writing my speech for tonight, and I needed a bookmark. So it's in a book. What I can't tell you is which one."]
         ], daniMenu) });
         else if (!flags.reelGiven) opts.push({ text: 'What do they need at the festival?', pick: () => sayLines([
-            ['dani', "My closing film. It's an old one, of all of us, and I've restored the picture. Then somebody over there put the reel away a little too well."],
-            ['dani', flags.cassetteTaken ? "And you have the sound. A picture shows you a face. It's the sound that tells you who else is in the room."
-                : "And it needs its sound. People forgive a bad picture. Nobody forgives bad sound. Now, who in this family used to record everything?"],
-            ...(flags.cassetteTaken ? [] : [[null, "That would be me."], ['dani', "Then it's wherever you left it. How old were you? Start there."]])
+            ['dani', "Remember the lion? 'Through the Lion's Eyes.' You wrote it, and I always said that one day I'd film it. Well. It's tonight."],
+            ['dani', flags.cassetteTaken ? "And you have the script! The lion never says a word. It's all in what he thinks, and that part is yours. Take it to the booth."
+                : "The picture is ready. But the lion never says a word. It's all in what he thinks, and that part is yours. I need your script."],
+            ...(flags.cassetteTaken ? [] : [[null, "It's on my old computer. In Amsterdam."], ['dani', "Then you'd better hurry. You've been getting me out of trouble for years. Don't stop today."]])
         ], daniMenu) });
         if (flags.scarsdaleVisited && !flags.reelGiven) opts.push({ text: 'Who has the key to the study in Scarsdale?', pick: () => sayLines([
-            ['dani', "The man at the rope, at the festival. He'll give it to whoever brings him my film. With the sound, please."]
+            ['dani', "The man at the rope, at the festival. I left it with him, so that I couldn't lose that too. Bring him our film."]
         ], daniMenu) });
         opts.push({ text: 'So this festival is all yours?', pick: () => sayLines([
             ['dani', "I started it in 2010, and I still choose the films. The experimental kind, where you have to do some of the work yourself."],
@@ -6565,34 +6677,34 @@
         const seen = turns.fridge || 0;
         if (!flags.fridgeRead && seen < 2) { turns.fridge = seen + 1; return seen ? "The next one says: 'You HAVE mustard.' There are more under that." : "Notes, all over it. The top one says: 'Buy mustard.'"; }
         flags.fridgeRead = true;
-        return "One line, in a very clear hand: 'Your pass is filed under what my father left on everybody he hugged. Dani.'";
+        return "And one in Dani's hand: 'SPEECH TONIGHT. Start with the man who said the figure is already inside the stone. Like Dad.'";
     }
 
-    const RECORDS = [
-        { title: "'Rain on a Tin Roof'", say: 'Just a record. A sad one. With rain.' },
-        { title: "'Kick Up the Dust'", say: 'Forty minutes of square dancing, and no pass.' },
-        { title: "'Mustard Blues'", say: "Just a record. Somebody really loved mustard." },
-        { title: "'Heart on My Sleeve'", say: 'A love song. It means every word.' },
-        { title: "'Clay Feet'", say: 'A tap dancing record. I can hear what they were hoping for.' },
-        { title: "'Midnight in Queens'", say: 'Just a record. One side is a single, very long taxi ride.' },
-        { title: "'Dust on My Sleeves'", say: null },
-        { title: "'The Laundry Song'", say: 'A cheerful one. All about shirts.' },
-        { title: "'Marble Heart'", say: 'Just a record. It is scratched exactly where the heart breaks.' },
-        { title: "'Up to My Elbows'", say: 'A song about doing the dishes. It has nine verses.' }
+    const BOOKS = [
+        { title: "'1000 Nudes'", say: "I check all one thousand. For the pass. Dani is looking at me." },
+        { title: "'Art Photography'", say: 'Beautiful, and very heavy. The only thing that falls out is my shoulder.' },
+        { title: "'Picasso'", say: "I look in it from the front and from the side, at the same time. No pass." },
+        { title: "'Rodin'", say: "Hands, everywhere. None of them is holding a pass. But I like that he left some of the stone alone." },
+        { title: "'Rembrandt'", say: "Amsterdam, and a lot of dark. If it were in here, I wouldn't see it." },
+        { title: "'Michelangelo'", say: null },
+        { title: "'Man Ray'", say: 'An iron with nails in it. I turn the page very carefully. No pass.' },
+        { title: "'The History of Art, Volume One'", say: 'It starts with a horse on the wall of a cave. No pass, but a very good horse.' },
+        { title: "'Van Gogh'", say: 'Sunflowers. One of the pages is folded down. No pass.' },
+        { title: "'How to Finish a Film on Time'", say: "It has never been opened." }
     ];
 
-    function searchRecords() {
-        if (flags.passFound) return "Four hundred records, and only one of them had my pass in it.";
-        if (!flags.fridgeRead && !turns.records) { turns.records = 1; return 'I pull one out at random. Polka. I put it back.'; }
-        say('Which one would it be filed under?');
+    function searchBooks() {
+        if (flags.passFound) return "Four hundred art books, and only one of them had my pass in it.";
+        if (!flags.fridgeRead && !turns.records) { turns.records = 1; return 'I pull one out and shake it. A museum ticket from 1994. This could take a week.'; }
+        say('Which one was he reading?');
         showChoices([
-            ...RECORDS.map(({ title, say: miss }) => ({ text: title, pick: () => {
+            ...BOOKS.map(({ title, say: miss }) => ({ text: title, pick: () => {
                 if (miss) { say(miss); return; }
                 flags.passFound = true;
                 addItem('guestPass');
                 sayLines([
-                    [null, "'Dust on My Sleeves.' And out slides a festival pass, with my name on it."],
-                    ['dani', "There. If I'd given it to you at the door, you'd have forgotten it by now."]
+                    [null, "'Michelangelo.' He said the figure is already inside the stone. And inside the book, there's a festival pass with my name on it."],
+                    ['dani', "That's it! That's my first page, too. You've just saved the speech and the festival. In that order."]
                 ]);
             } })),
             { text: 'Let me think.', pick: () => say('I\'ll think about it.') }
@@ -6604,8 +6716,8 @@
     function talkToDoorkeeper() {
         sayLines([['doorkeeper', flags.reelGiven ? "They're on the second showing. A man in row four has cried twice." : flags.passShown ? engine.inventory.includes('soundReel') ? "Wait. That face. That's the face of somebody with a film." : "Any luck? Two hundred people in there, and nobody has left. They trust him." : 'Good evening. Pass?']], () => talk([
             ...(flags.passShown && !flags.reelGiven && !engine.inventory.includes('soundReel') ? [{ text: 'What exactly is missing?', pick: () => sayLines([
-                ['doorkeeper', "The picture. The director restored it himself, and it came in a round tin. Then one of us tidied up. It was not my finest hour."],
-                ['doorkeeper', "And the sound. He said that part was on its way, with family. He didn't sound worried. He never does."]
+                ['doorkeeper', "The picture. The director brought it in himself this morning, in a round tin. Then one of us tidied up. It was not my finest hour."],
+                ['doorkeeper', "And the words. He said the writer was bringing them. He asked me four times whether you'd come."]
             ]) }] : []),
             { text: 'Have you ever let anybody in without a pass?', pick: () => sayLines([['doorkeeper', 'Once. It was a dog. The dog had confidence.']]) },
             { text: 'Later.', pick: () => sayLines([['doorkeeper', "I'll be at the rope."]]) }
@@ -6617,14 +6729,14 @@
         flags.passShown = true;
         sayLines([
             ['doorkeeper', "Fine? Like Dan Fine, our director? He said you'd come. Oh, thank goodness."],
-            ['doorkeeper', "'A Family Film' closes the festival tonight. He restored it himself. And we have mislaid the reel, and there's no sound yet."],
-            ['doorkeeper', "Find them, and I have an envelope for you. The director left it. He said you'd want to earn it."]
+            ['doorkeeper', "'Through the Lion's Eyes' has its premiere tonight. And we have mislaid the reel, and there are no words yet."],
+            ['doorkeeper', "Find them, and I have an envelope for you. The director left it, so that he couldn't lose it."]
         ]);
         return null;
     }
 
     function lookAtTin() {
-        return "A flat round tin, holding up the popcorn machine. The label says 'A FAMILY FILM. REEL 1 OF 1. DO NOT PUT THINGS ON THIS.'";
+        return "A flat round tin, holding up the popcorn machine. The label says 'THROUGH THE LION'S EYES. DO NOT PUT THINGS ON THIS.'";
     }
 
     function takeReel() {
@@ -6639,15 +6751,15 @@
         if (!flags.passShown) { sayLines([['doorkeeper', 'Pass holders only, please. Let me see it first.']]); return null; }
         flags.boothOpen = true;
         if (flags.reelGiven || engine.inventory.includes('soundReel')) return "The machine's job is done. It's purring.";
-        if (!item) return flags.reelIn ? "The picture is in. It's very quiet." : flags.tapeIn ? "The sound is in. There's nothing to look at." : 'An old machine with two empty places, left and right. It hums, as if it has forgotten the words.';
+        if (!item) return flags.reelIn ? "The picture is in. The lion looks at me. He's waiting for a thought." : flags.tapeIn ? "The words are in. There's nobody to think them." : 'An old machine with two empty places, left and right. It hums, as if it has forgotten the words.';
         removeItem(item);
         flags[item === 'filmReel' ? 'reelIn' : 'tapeIn'] = true;
-        if (!flags.tapeIn) return "The picture goes in on the left. It's very quiet.";
-        if (!flags.reelIn) return "The sound goes in on the right. There's nothing to look at.";
+        if (!flags.tapeIn) return "The picture goes in on the left. A lion looks at me. He's waiting for a thought.";
+        if (!flags.reelIn) return "The disk goes in on the right. A whole lion's thoughts, and no lion.";
         addItem('soundReel');
         sayLines([
-            [null, 'Picture on the left, sound on the right. Clunk, whirr... and there they are. The whole family, talking at once.'],
-            [null, "And at the back, Saba David, saying nothing, smiling, covered in dust."]
+            [null, 'Picture on the left, words on the right. Clunk, whirr... and the lion opens his eyes.'],
+            [null, "And under him, one line at a time, is what he's thinking. I wrote that. I'd forgotten I could."]
         ]);
         return null;
     }
@@ -6657,7 +6769,7 @@
         removeItem('soundReel');
         addItem('contacts');
         sayLines([
-            [null, 'Picture and sound. All in one piece.'],
+            [null, 'Pictures and words. All in one piece.'],
             ['doorkeeper', "You're a hero. Quiet, everybody! Roll it!"],
             ['doorkeeper', "And this is yours, from the director. There's a key in it, and one line: 'Scarsdale, the study. Turn it twice.'"]
         ]);
@@ -6665,8 +6777,8 @@
     }
 
     function enterCinema() {
-        if (!flags.reelGiven) { sayLines([['doorkeeper', "Not yet. The director wants it seen whole, or not at all."]]); return null; }
-        return "I put my head in. We're all up there, twelve feet tall and talking with our mouths full. It's the best film I've ever seen.";
+        if (!flags.reelGiven) { sayLines([['doorkeeper', "Not yet. A lion with nothing on his mind is only a cat."]]); return null; }
+        return "I put my head in. There's a lion as big as a house, thinking my sentences, and two hundred people are holding their breath with him.";
     }
 
     // --- Scarsdale ---
@@ -6675,15 +6787,7 @@
         return "One card, in family handwriting: 'School things are in the study, in the box with the picture of what stopped here every morning. The front door is open. It sticks.'";
     }
 
-    function scarsdaleHall() {
-        say('Study one way, front door the other.');
-        showChoices([
-            { text: 'To the study.', pick: () => enterStudy() },
-            { text: 'Out of the front door.', pick: () => enterRoom('scarsdale', { x: 292, y: 292, facing: 1 }) },
-            { text: 'Stay here.', pick: () => say('Five more minutes. I always got five more minutes.') }
-        ]);
-        return null;
-    }
+    const leaveScarsdaleHouse = () => enterRoom('scarsdale', { x: 292, y: 292, facing: 1 });
 
     // The key comes with the film: Dani left it with the doorkeeper.
     function enterStudy() {
@@ -6694,10 +6798,54 @@
 
     const leaveStudy = () => enterRoom('livingroom', { x: 50, y: 336, facing: 1 });
 
+    // Noam's old computer has a game on it: this one.
+    const EGG = { frames: 54, fps: 6, start: 1.1, zoom: 8 };
+    function playOldGame() {
+        const watch = () => { engine.ending = true; engine.egg = { t: 0 }; };
+        if (turns.oldGames) { watch(); return null; }
+        sayLines([[null, "I used to play point and click games here all day, when Idan went skiing."]], watch);
+        return null;
+    }
+    function updateEgg(dt) {
+        const egg = engine.egg, before = egg.t;
+        egg.t += dt;
+        if (before < EGG.start && egg.t >= EGG.start) { playClick(); theme.play(); if (theme.out) theme.out.gain.value = 0.2; }
+        if (egg.t < EGG.start + EGG.frames / EGG.fps + 1.2) return;
+        engine.egg = null;
+        engine.ending = false;
+        theme.stop(1.5);
+        const first = !turns.oldGames;
+        turns.oldGames = 1;
+        sayLines([
+            [null, "Figures. Idan is a master of easter eggs."],
+            ...(first ? [[null, "I guess it does make sense. I gave him a mountain, and he made me a point and click game."]] : [])
+        ]);
+    }
+    // Up close to the screen, and back again
+    function drawEgg(time) {
+        const t = engine.egg.t, end = EGG.start + EGG.frames / EGG.fps + 0.5;
+        const k = ui.calm() ? (t < end ? 1 : 0) : smooth(t / 0.9) * (1 - smooth((t - end) / 0.7)), z = 1 + (EGG.zoom - 1) * k;
+        const cx = 433, cy = 179, room = world.study.background, film = art('study-game', 'webp');
+        ctx.save();
+        ctx.translate(320 + (cx - 320) * (1 - k), 180 + (cy - 180) * (1 - k)); ctx.scale(z, z); ctx.translate(-cx, -cy);
+        ctx.imageSmoothingEnabled = false;
+        if (room) ctx.drawImage(room, 0, 0, 640, 360);
+        const f = Math.floor((t - EGG.start) * EGG.fps);
+        if (f < 0 && art('study-fish')) ctx.drawImage(art('study-fish'), 84 * (Math.floor(time * 3.5) % 4), 0, 84, 67, 412, 162.5, 42, 33.5);
+        else {
+            px(411.8, 162.2, 42.4, 33.8, '#05060c');
+            const n = Math.min(EGG.frames - 1, f);
+            if (film && n >= 0) ctx.drawImage(film, n % 9 * 192, Math.floor(n / 9) * 108, 192, 108, 412, 167.2, 42, 23.6);
+            for (let y = 162.4; y < 195.6; y += 0.8) px(412, y, 42, 0.3, 'rgba(0, 0, 0, 0.22)');
+        }
+        glow(433, 179, 34, '120, 170, 255', 0.1);
+        ctx.restore();
+    }
+
     function useGarage(open) {
         if (open === !!flags.garageOpen) return open ? "It's open. It took enough persuading." : "It's shut, and proud of it.";
         flags.garageOpen = open;
-        return open ? 'It goes up, stops halfway to think, and goes up. A workbench, a bicycle, and two boxes of lamp parts.' : 'It comes down with a sigh.';
+        return open ? 'It goes up, stops halfway to think, and goes up. A workbench, a bicycle, and my soccer ball from the travel team. It still has some of the other team\'s grass on it.' : 'It comes down with a sigh.';
     }
 
     const BOX_LINES = {
@@ -6831,7 +6979,7 @@
     const SOUTH_ROOMS = ['jerusalem', 'rishpon', 'ramon', 'eilat', 'observatory'];
 
     function takeBus() {
-        const here = engine.currentRoomId;
+        const here = engine.currentRoomId === 'party' ? 'rishpon' : engine.currentRoomId;
         const places = [
             { text: 'Jerusalem, the Old City.', id: 'jerusalem', open: true },
             { text: "Rishpon. Reut!", id: 'rishpon', open: true },
@@ -6908,6 +7056,141 @@
         opts.push({ text: 'I missed you.', pick: () => sayLines([['reut', "Good. I missed you too. I'd say it more nicely, but I'm holding a wrench."]], reutMenu) });
         opts.push({ text: 'See you tonight.', pick: () => sayLines([['reut', "I'll hold you to that. Take an orange for the bus."]]) });
         talk(opts);
+    }
+
+    // --- The party at Reut's ---
+    function comeHome() {
+        if (flags.partyStarted) return;
+        flags.partyStarted = true;
+        engine.ending = true;
+        engine.party = { phase: 'dark', t: 0 };
+        engine.banner = { text: 'HOME', timer: 3.5 };
+        sayLines([[null, "Reut? Why is it so dark?"]], () => {
+            engine.party = { phase: 'lights', t: 0 };
+            sayLines([
+                ['everybody', "Happy birthday!"],
+                ['reut', "You said you'd be home for supper."],
+                [null, "I went round the world."],
+                ['reut', "And the bread?"],
+                [null, "...I went round the whole world."],
+                ['reut', "It's all right. Everybody brought bread."],
+                ['reut', "Say hello to everybody. Then help me with that table."]
+            ], () => { engine.ending = false; engine.party = null; });
+        });
+    }
+
+    function talkToTal() {
+        sayLines([
+            ['tal', "Forty! Come here. Did you eat anything, on this whole journey?"],
+            [null, "A peppermint."],
+            ['tal', "Sit down."]
+        ]);
+    }
+    function talkToYuval() {
+        sayLines([
+            ['yuval', "So you found it. What he left you."],
+            [null, "It was in the studio the whole time."],
+            ['yuval', "Of course it was. He never put anything away. He only put it down."]
+        ]);
+    }
+    function talkToIdan() {
+        sayLines([
+            ['idan', "So? Was it worth a mountain?"],
+            [null, "A small one."],
+            [null, "...No. A proper one."]
+        ]);
+    }
+    function talkToNoa() {
+        sayLines([['noa', "He's been working on this for months. He said it was a surprise. We all knew."]]);
+    }
+    function talkToOriAndMaya() {
+        flags.met_ori = flags.met_maya = true;
+        sayLines([
+            ['ori', "I brought bread."],
+            ['maya', "I told him everybody would bring bread."],
+            ['ori', "And everybody did. So I fit in."]
+        ]);
+    }
+    function talkToItamar() {
+        sayLines([
+            ['itamar', "How long did it take you to open the crate?"],
+            [null, "A while."],
+            ['itamar', "I'd have looked for the bar first."]
+        ]);
+    }
+    function talkToNaomi() {
+        sayLines([
+            ['naomi', "Did you go to Egypt?"],
+            [null, "I HAD to go to Egypt."]
+        ], () => { if (engine.inventory.includes('sandGlobe')) { removeItem('sandGlobe'); startAction('give'); } });
+    }
+    function talkToRaz() {
+        sayLines([
+            ['raz', "Is it true you went to a farm to dig up a piece of paper?"],
+            [null, "It was a very good piece of paper."]
+        ]);
+    }
+    function talkToPoppyHere() {
+        sayLines([
+            ['poppy', "I came all the way from Boston for this sky. Move over. You're blocking Orion."],
+            [null, "Did you bring the chart?"],
+            ['poppy', "Tonight I brought a cake."]
+        ]);
+    }
+    function talkToDaniHere() {
+        sayLines([
+            ['dani', "Leave one light off. You always need a little dark, or nobody looks."],
+            [null, "You came from New York to turn off a light?"],
+            ['dani', "It's the right light."]
+        ]);
+    }
+    function talkToReutHere() {
+        if (flags.gameComplete) sayLines([['reut', "It's all right. Everybody brought bread."]]);
+        else sayLines([['reut', "Say hello to everybody. Then help me with that table."]]);
+    }
+
+    function helpWithTable() {
+        if (flags.gameComplete) return "In the middle of everybody, exactly where it should be.";
+        if (flags.partyTable) { endOfTheEvening(); return null; }
+        showChoices([
+            { text: 'Help move the table.', pick: () => liftTable() },
+            { text: "Not yet. I haven't said hello to everybody.", pick: () => {} }
+        ]);
+        return null;
+    }
+    function liftTable() {
+        engine.ending = true;
+        startAction('push');
+        sayLines([
+            [null, "It's too heavy."],
+            ['reut', "Of course it is. You've only got one end."]
+        ], () => { engine.party = { phase: 'gather', t: 0 }; });
+    }
+    function endOfTheEvening() {
+        engine.ending = true;
+        sayLines([
+            [null, "There's a chair too many."],
+            ['naomi', "No there isn't. Count again."]
+        ], () => { engine.party = { phase: 'dust', t: 0 }; });
+    }
+    function raniComes() {
+        engine.party = { phase: 'up', t: 0 };
+        sayLines([
+            ['rani', "Up!"],
+            [null, "All my life I thought he was holding something up. Maybe he only wanted somebody to pick him up."]
+        ], () => {
+            engine.party = { phase: 'carried', t: 0 };
+            sayLines([
+                ['reut', "And? What did he leave you, in the end?"],
+                [null, "Nobody in this family carries anything alone."]
+            ], () => { engine.party = { phase: 'last', t: 0 }; });
+        });
+    }
+    function prepareParty() {
+        prepareLater('observatory');
+        Object.assign(flags, { partFitted: true, lensFitted: true, deskCalibrated: true, scopeAimed: true, cabinetOpen: true, starTaken: true, homeAgain: true, starPlaced: true, partyStarted: false, partyTable: false, gameComplete: false });
+        addItem('finalLetter');
+        enterRoom('party');
     }
 
     const DIALS = [
@@ -7889,6 +8172,8 @@
 
     function loadRoom(roomId, customSpawn = null) {
         engine.ending = false; // a loaded game starts with free hands
+        engine.party = engine.egg = null;
+        if (roomId === 'rishpon' && flags.starPlaced) roomId = 'party'; // from now on Reut's garden is full
         const room = ROOMS[roomId];
         if (!room) return;
         engine.currentRoomId = roomId;
@@ -7927,6 +8212,8 @@
         updateTrain(dt);
         if (engine.credits) { updateCredits(dt); if (!engine.credits) return; }
         if (engine.intro) updateIntro(dt);
+        if (engine.party) updateParty(dt);
+        if (engine.egg) updateEgg(dt);
         world[engine.currentRoomId].frame(dt);
         if (engine.dialogueTimer > 0) {
             // Hold the line on screen while the voice is still talking (up to 20s).
@@ -8516,7 +8803,7 @@
             }
             if (flags.scriptTaken) { prop('desk-bare', 32.0, 272.5, 80.5, 38.0); }
             // The tape in the player, and the empty player with its lid up
-            if (flags.cassetteTaken) { prop('tape-player-open', 580.0, 206.5, 37.0, 36.0); } else { prop('tape-player', 580.0, 206.5, 37.0, 36.0); }
+            prop('tape-player', 580.0, 206.5, 37.0, 36.0);
             glow(536, 136, 90, '255, 190, 100', 0.10 + 0.02 * Math.sin(time * 1.7));
             glow(94, 200, 70, '150, 235, 255', 0.13 + 0.05 * Math.sin(time * 11) * Math.sin(time * 3.1));
             if (time % 1 < 0.5) px(82, 186, 5, 2, '#0e7490');
@@ -8775,6 +9062,121 @@
         if (star) ctx.drawImage(star, x - r, y - r, r * 2, r * 2);
     }
 
+    // --- The party: everybody is drawn here, by depth, so that they can lend a hand with the table ---
+    const PARTY = {
+        yuval: { x: 178, y: 288, file: 'party-e' }, tal: { x: 232, y: 290, file: 'party-d' },
+        dani: { x: 286, y: 284, file: 'dani-2' }, reut: { x: 330, y: 288, file: 'reut-2' },
+        noa: { x: 372, y: 286, file: 'party-f' }, idan: { x: 454, y: 289, file: 'party-g' },
+        maya: { x: 498, y: 286, file: 'party-i' }, ori: { x: 543, y: 289, file: 'party-h' }, poppy: { x: 602, y: 286, file: 'poppy-2' },
+        itamar: { x: 476, y: 344, file: 'party-a' }, naomi: { x: 522, y: 347, file: 'party-b' },
+        rani: { x: 568, y: 349, file: 'party-c' }, raz: { x: 616, y: 344, file: 'party-j' }
+    };
+    const PARTY_TABLE = { from: 68, to: 300, y: 278, end: 336, w: 137, h: 77 };
+    // Who takes hold, and where along the table: before and behind it.
+    const PARTY_HANDS = { reut: [-40, -8], dani: [4, -8], idan: [46, -8], ori: [-84, 2], raz: [-56, 8], itamar: [-12, 8], naomi: [34, 8] };
+    const partyFade = () => { const p = engine.party; if (!p) return 0;
+        return p.phase === 'dark' ? 0.97 : p.phase === 'lights' ? Math.max(0, 0.97 - p.t * 2.4) : p.phase === 'gather' ? Math.min(1, p.t / 0.4) : p.phase === 'carry' ? Math.max(0, 1 - p.t / 0.4, (p.t - 3.6) / 0.4) : p.phase === 'dust' && p.fresh ? Math.max(0, 1 - p.t / 0.4) : 0; };
+    const partyCarry = () => engine.party && engine.party.phase === 'carry' ? smooth(Math.max(0, Math.min(1, (engine.party.t - 0.5) / 2.9))) : 0;
+    function partyTableX() {
+        if (engine.party && engine.party.phase === 'carry') return PARTY_TABLE.from + (PARTY_TABLE.to - PARTY_TABLE.from) * partyCarry();
+        return flags.partyTable ? PARTY_TABLE.to : PARTY_TABLE.from;
+    }
+    const partyTableY = () => { const k = engine.party && engine.party.phase === 'carry' ? partyCarry() : flags.partyTable ? 1 : 0; return PARTY_TABLE.y + (PARTY_TABLE.end - PARTY_TABLE.y) * k; };
+    function partySpot(id) {
+        const g = PARTY[id], p = engine.party, hand = p && p.phase === 'carry' && PARTY_HANDS[id];
+        if (hand) return { x: partyTableX() + hand[0], y: partyTableY() + hand[1] - Math.abs(Math.sin(p.t * 6 + hand[0])) * 1.6 };
+        if (id === 'rani' && p && p.phase === 'up') {
+            const k = smooth(Math.min(1, p.t / 1.3)), to = { x: engine.player.x + 44, y: engine.player.y + 2 };
+            return { x: g.x + (to.x - g.x) * k, y: g.y + (to.y - g.y) * k - (k < 1 ? Math.abs(Math.sin(p.t * 11)) * 3 : 0), up: k === 1 };
+        }
+        return g;
+    }
+    const partyCarried = () => !!engine.party && ['carried', 'last', 'credits'].includes(engine.party.phase);
+    const guestArt = (id) => art(PARTY[id].file) || art(id === 'rani' ? 'poppy-2' : 'dani-2');
+    function guestSize(id) {
+        const img = guestArt(id), k = 0.5 * (art(PARTY[id].file) ? 1 : id === 'rani' ? 0.5 : 0.9);
+        return img ? { w: img.width / 5 * k, h: img.height * k } : { w: 50, h: 140 };
+    }
+    function partyBox(id) {
+        const at = partySpot(id), { w, h } = guestSize(id), front = at.y > 320;
+        return { x: at.x - w * 0.38, y: at.y - h + 2, w: w * 0.76, h, walkTo: front ? { x: Math.max(20, at.x - 40), y: 318 } : { x: Math.max(24, at.x - 36), y: 308 } };
+    }
+    function partyMouth(id) {
+        if (id === 'everybody') return { x: 320, y: 128 };
+        if (!PARTY[id]) return null;
+        const at = partySpot(id);
+        return { x: at.x, y: at.y - guestSize(id).h };
+    }
+    function drawGuest(id, time) {
+        const img = guestArt(id), at = partySpot(id);
+        if (!img || (id === 'rani' && partyCarried())) return;
+        const { w, h } = guestSize(id), n = Object.keys(PARTY).indexOf(id), beat = (time + n * 1.37) % 5.1;
+        const talking = engine.dialogueTimer > 0 && (engine.dialogueSpeaker === id || engine.dialogueSpeaker === 'everybody');
+        const i = id === 'rani' ? (at.up || (talking && engine.dialogueSpeaker === 'rani') ? 4 : beat > 4.95 ? 2 : beat > 3.4 ? 3 : (time + n) % 3 > 1.5 ? 1 : 0)
+            : talking ? 3 + Math.floor(time * 7 + n) % 2 : beat > 4.95 ? 2 : (time + n * 0.6) % 3 > 1.6 ? 1 : 0;
+        // Once the evening is over, nobody stands quite still.
+        const dance = flags.gameComplete && !['tal', 'yuval'].includes(id) ? Math.abs(Math.sin(time * 5.2 + (n % 3) * 0.5)) * (at.y > 320 ? 5 : 2) : 0;
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.32)';
+        ctx.beginPath(); ctx.ellipse(at.x, at.y + 1, w * 0.36, 4, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.drawImage(img, i * img.width / 5, 0, img.width / 5, img.height, at.x - w / 2, at.y - h * 0.9861 - dance, w, h);
+    }
+    function drawPartyTable() {
+        const x = partyTableX(), y = partyTableY(), up = engine.party && engine.party.phase === 'carry' ? 5 * Math.min(1, partyCarry() * 12, (1 - partyCarry()) * 12) : 0, img = art('party-table');
+        if (img) { const h = PARTY_TABLE.w * img.height / img.width; ctx.drawImage(img, x - PARTY_TABLE.w / 2, y - h - up, PARTY_TABLE.w, h); }
+    }
+    function drawParty(time, front) {
+        const line = engine.player.y, items = Object.keys(PARTY).map(id => ({ y: partySpot(id).y, draw: () => drawGuest(id, time) }));
+        items.push({ y: partyTableY(), draw: drawPartyTable });
+        if (!front) {
+            if (art('party-rug')) ctx.drawImage(art('party-rug'), 196, 300, 230, 230 * art('party-rug').height / art('party-rug').width);
+            if (art('party-banner')) ctx.drawImage(art('party-banner'), 140, 88 + Math.sin(time * 0.8) * 0.6, 230, 230 * art('party-banner').height / art('party-banner').width);
+        }
+        const drinks = art('party-drinks'), speaker = art('party-speaker');
+        if (drinks) items.push({ y: 281, draw: () => ctx.drawImage(drinks, 117, 284 - 28 * drinks.height / drinks.width, 28, 28 * drinks.height / drinks.width) });
+        if (speaker) items.push({ y: 356, draw: () => { const w = speaker.width / 2, i = Math.floor(time * 3.5) % 2; ctx.drawImage(speaker, i * w, 0, w, speaker.height, 16, 356 - 40 * speaker.height / w, 40, 40 * speaker.height / w); } });
+        items.filter(i => (i.y > line) === front).sort((a, b) => a.y - b.y).forEach(i => i.draw());
+        if (!front) return;
+        const p = engine.party, k = playerScale(), head = engine.player.y - 112 * k;
+        if (partyCarried()) {
+            const img = art('party-c-carried'), rise = Math.min(1, p.t / 0.5), up = 1 - (1 - rise) ** 2;
+            if (img) { const w = img.width / 4, h = img.height / 2; ctx.drawImage(img, (Math.floor(time * 2) % 2) * img.width / 2, 0, img.width / 2, img.height, engine.player.x - w / 2, head + 22 - h + (1 - up) * 40, w, h); }
+            const y = head - 66;
+            glow(engine.player.x, y, 30, '255, 236, 170', (0.5 + 0.12 * Math.sin(time * 2)) * up);
+            ctx.fillStyle = `rgba(255, 252, 235, ${up})`;
+            ctx.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, q = i % 2 ? 1.5 : 6; ctx.lineTo(engine.player.x + Math.sin(a) * q, y - Math.cos(a) * q); } ctx.fill();
+        }
+        if (p && p.phase === 'dust') for (let i = 0; i < 16; i++) { // the dust on his sleeves, which stays where it is
+            const q = (time * 0.7 + i * 0.21) % 1;
+            blob(engine.player.x - 18 + (i * 13) % 36, head + 46 * k + q * 26, 0.7, 0.7, `rgba(255, 244, 214, ${0.7 * (1 - q)})`);
+        }
+    }
+    function drawPartyDark() {
+        const k = engine.currentRoomId === 'party' ? partyFade() : 0;
+        if (k <= 0) return;
+        ctx.fillStyle = `rgba(4, 6, 18, ${k})`; ctx.fillRect(0, 0, 640, 360);
+    }
+    function updateParty(dt) {
+        const p = engine.party;
+        p.t += dt;
+        if (p.phase === 'gather' && p.t > 0.45) {
+            engine.party = { phase: 'carry', t: 0 };
+            engine.player.waypoints = [];
+            Object.assign(engine.player, world.party.offstage(PARTY_TABLE.from + 88, 300), { facing: -1 });
+            world.party.setSolid(false);
+        } else if (p.phase === 'carry') {
+            const x = partyTableX() + 88, y = Math.max(300, partyTableY() + 4);
+            Object.assign(engine.player, world.party.move(x - engine.player.x, y - engine.player.y));
+            if (p.t > 4) {
+                flags.partyTable = true;
+                world.party.setSolid(true);
+                Object.assign(engine.player, world.party.place(413, 342), { facing: 1 });
+                endOfTheEvening();
+                engine.party = null;
+            }
+        } else if (p.phase === 'dust' && p.t > 2.2) raniComes();
+        else if (p.phase === 'last' && p.t > 3) { engine.party = { phase: 'credits', t: 0 }; startCredits(); }
+    }
+
     // Early light over Ma'ayan Baruch once the star is on its way home.
     function drawDawn(time) {
         if (!flags.starTaken || !['yard', 'studio'].includes(engine.currentRoomId)) return;
@@ -8798,6 +9200,8 @@
         ['PROGRAMMED WITH', 'CLAUDE CODE'],
         ['ON THE ENGINE', 'ADVENTURER'],
         ['WITH', 'HAZEL, ARTHUR, DANI, POPPY AND REUT'],
+        ['AT THE TABLE', 'TAL, YUVAL, IDAN, NOA, ORI AND MAYA'],
+        ['AND', 'ITAMAR, NAOMI, RAZ AND RANI'],
         ['THE KEY WAS KEPT WARM BY', 'SPINOZA'],
         ['NO DOLPHINS WERE', 'LEFT WITHOUT LUNCH'],
         ['AND FOR', 'THE WHOLE FINE FAMILY'],
@@ -8818,10 +9222,8 @@
         flags.gameComplete = true;
         document.getElementById('scumm-frame').classList.remove('intro');
         theme.stop(2);
-        sayLines([
-            [null, "I think I'll stay a while. There's a lot of dust in here, and I'd like some on my sleeves."],
-            [null, "And then home, to Reut. I've got rather a lot to tell her."]
-        ], () => { engine.ending = false; });
+        engine.ending = false; // the party goes on, and he can go anywhere
+        engine.party = null;
     }
 
     function updateCredits(dt) {
@@ -9094,7 +9496,8 @@
     function drawSpeech(headY) {
         if (engine.dialogueTimer <= 0 || !engine.dialogueText) return;
         const spk = engine.dialogueSpeaker && SPEAKERS[engine.dialogueSpeaker];
-        ui.speech(engine.dialogueText, spk ? spk.x : engine.player.x, spk ? spk.y : headY, spk ? spk.color : '#fde68a');
+        const at = (spk && engine.currentRoomId === 'party' && partyMouth(engine.dialogueSpeaker)) || spk;
+        ui.speech(engine.dialogueText, spk ? at.x : engine.player.x, spk ? at.y : headY, spk ? spk.color : '#fde68a');
     }
 
     function drawBanner() {
@@ -9130,10 +9533,10 @@
                 spinoza: !flags.catMoved && time % 9 > 7.5 ? 'awake' : 'idle'
             },
             replace: { 'fine:player': drawHeroAction, crate_1948: (r) => drawCrate(r, time) },
-            before: { spinoza: () => { if (!flags.keyFound && !flags.catMoved) drawCatKey(260, 270); }, 'fine:player': () => { drawNight(); ctx.globalAlpha = engine.intro ? engine.intro.seen : 1; if (!hidden) drawPlayerShadow(scale); } },
+            before: { spinoza: () => { if (!flags.keyFound && !flags.catMoved) drawCatKey(260, 270); }, 'fine:player': () => { drawNight(); if (room.id === 'party') drawParty(time, false); ctx.globalAlpha = engine.intro ? engine.intro.seen : 1; if (!hidden) drawPlayerShadow(scale); } },
             after: {
                 sceneArt: () => { drawRoomFx(room, time); if (room.id === 'yard') drawCrateShadow(); if (room.id === 'underground') drawArrivals(time); if (room.id === 'kilkennystreet' && !flags.lemonTaken) drawLemon(); },
-                'fine:player': () => { ctx.globalAlpha = 1; drawPiecesInFront(); if (CAB_PLACES[room.id]) drawCab(time); },
+                'fine:player': () => { ctx.globalAlpha = 1; drawPiecesInFront(); if (room.id === 'party') drawParty(time, true); if (CAB_PLACES[room.id]) drawCab(time); },
                 crate_1948: (r) => { drawCrateState(r); drawCraneLeg(); },
                 spinoza: () => { if (!flags.keyFound && flags.catMoved) drawCatKey(246, 279); },
                 basalt_figure: (r) => drawFigureState(r, time)
@@ -9141,6 +9544,8 @@
         });
 
         drawDawn(time);
+        drawPartyDark();
+        if (engine.egg) drawEgg(time);
 
         // His path, for testing only
         if (engine.showPhysicsDebug && engine.player.waypoints.length > 0 && !engine.intro) {
@@ -9396,7 +9801,7 @@
 
     // Ways out: a plain click always goes there. Anything else is looked at first, and used from the second click on.
     const WAYS_OUT = new Set(['studioDoorSpot', 'courtyardExitSpot', 'kRoad', 'kDoor', 'jhbDoor', 'farmRoad', 'train', 'wayOut', 'homeDoor', 'trainsStairs', 'staffDoor', 'vExit', 'egyptExit',
-        'sDoor', 'sCanalWay', 'cOut', 'nStairs', 'dDoor', 'aDoor', 'fExit', 'yDoor', 'yRoad', 'lHall', 'tDoor', 'pDoor', 'jArch', 'rBike', 'mBus', 'ePath', 'eBus', 'oStairs', 'workshopSpot', 'wExit', 'bDoor', 'bPath']);
+        'sDoor', 'sCanalWay', 'cOut', 'nStairs', 'dDoor', 'aDoor', 'fExit', 'yDoor', 'yRoad', 'lHall', 'lFront', 'tDoor', 'pDoor', 'jArch', 'rBike', 'mBus', 'ePath', 'eBus', 'oStairs', 'workshopSpot', 'wExit', 'bDoor', 'bPath']);
     // Which way the arrow points over a way out: off the edge of the picture, towards the player, or in through a door.
     function wayFrom(spot) {
         if (!spot || !(WAYS_OUT.has(spot.id) || spot.id === 'taxi' || (spot.id === 'sStop' && flags.schoolOpen))) return '';
@@ -10392,8 +10797,8 @@
         showPaper(`
             <div class="bday-front">FOR JOHN PROCTOR</div>
             <p data-by="narrator">If the curtain opened, you got the lights right. I never doubted it.</p>
-            <p data-by="narrator">Now come to New York. I am closing the experimental film festival with an old film of all of us. I have restored the picture. The sound I don't have. Somebody in this family used to record <strong>everything</strong>, and it wasn't me.</p>
-            <p data-by="narrator">There is a pass for you at my place. I am my father's son, so you will have to look for it.</p>
+            <p data-by="narrator">Now come to New York. Do you remember the lion we made up, you and I? I have finally made him into a film. The premiere is at my festival, and I am running in every direction at once. I can't do it without you. I never could.</p>
+            <p data-by="narrator">There is a pass for you at my place. I put it somewhere sensible.</p>
             <p data-by="narrator">And after that, Boston. Aunt Poppy has the charts out on the table already.</p>
             <p class="bday-sign" data-by="narrator">Bring the script. I want to read that last page again.<br>Your uncle, Dani</p>
         `, 'Fold the letter', flags.act3Complete ? null : () => {
@@ -10409,6 +10814,7 @@
         showPaper(`
             <div class="bday-front">HEATHCOTE SCHOOL</div>
             <p data-by="narrator"><strong>Class photo.</strong> Three rows. Everybody is squinting, one shoe is untied, and somebody in the back row is holding a sandwich.</p>
+            <p data-by="narrator"><strong>Soccer, the travel team.</strong> A whole row of muddy knees. Noam is the one looking at the ball and not at the camera.</p>
             <p data-by="narrator"><strong>Our class project: The Sky Over Home.</strong> A chart with every star joined to the next in wobbly crayon, and one line in the corner: <em>if you go far enough you can see it from the other side.</em></p>
         `, 'Close the yearbook', null, '#eef0dc');
     }
@@ -10429,7 +10835,7 @@
         `, 'Roll up the chart', flags.act4Complete ? null : () => {
             flags.act4Complete = true;
             showActEnd('ACT IV COMPLETE: THE AMERICAN PASSAGE', [
-                'One record, one reel, one box with a bus on it and four papers on one chart.',
+                'One book, one lion, one box with a bus on it and four papers on one chart.',
                 'All the places he left a piece of the story join up into one figure, with its arms in the air.'
             ], 'The journey continues in Act V: The Southern Finale.', 'Continue to Jerusalem', 'porch', 'jerusalem');
         });
@@ -10444,10 +10850,12 @@
             <p data-by="narrator">You're forty. Good. That's about the age when a person starts to have something worth carrying. Don't do it by yourself.</p>
             <p data-by="narrator">Happy birthday.</p>
             <p class="bday-sign" data-by="narrator">Saba</p>
-        `, 'Fold the letter', flags.gameComplete ? null : () => sayLines([
+        `, 'Fold the letter', flags.partyStarted || flags.gameComplete ? null : () => sayLines([
             [null, "The last things he made were horses. We found them when we opened his studio, with one leg in the air, ready to go."],
-            [null, "Maybe he was setting us on a journey."]
-        ], startCredits));
+            [null, "Maybe he was setting us on a journey."],
+            [null, "I think I'll stay a while. There's a lot of dust in here, and I'd like some on my sleeves."],
+            [null, "And then home, to Reut. I've got rather a lot to tell her."]
+        ], () => enterRoom('party')));
     }
 
     // The box at the end of an act, with a button that draws the line on the map.
@@ -10972,6 +11380,7 @@
             if (id === 'kilkennystreet') prepareJohannesburg();
             if (id === 'liliesleaf') prepareLiliesleaf();
             if (LONDON_ROOMS.includes(id) || id === 'egypt') prepareLondon(id);
+            if (id === 'party') { prepareParty(); return; }
             if (id === 'observatory' || LATER_STAGES.some(s => s.room === id)) prepareLater(id);
             travelTo(id);
         });
@@ -11551,7 +11960,7 @@
         newyork: { rooms: ['dani', 'festival', 'club'], loop: 43.6364, level: 0.3 },
         autumn: { rooms: ['scarsdale', 'livingroom', 'study', 'porch', 'poppy', 'library'], loop: 48, level: 0.3 },
         jerusalem: { rooms: ['jerusalem'], loop: 53.3333, level: 0.3 },
-        rishpon: { rooms: ['rishpon'], loop: 34.2857, level: 0.28 },
+        rishpon: { rooms: ['rishpon', 'party'], loop: 34.2857, level: 0.28 },
         eilat: { rooms: ['eilat'], loop: 38.9189, level: 0.3 },
         stars: { rooms: ['observatory', 'ramon'], loop: 49.6552, level: 0.3 },
         travel: { rooms: [], loop: 30.4762, level: 0.42, quick: true } // the old map, and the red line across it
@@ -11560,7 +11969,7 @@
         enabled: true, name: null, gain: null, source: null, low: false, tunes: {},
         // Every frame: the right piece for the room, softer while somebody speaks or reads.
         update() {
-            const quiet = !this.enabled || engine.intro || engine.credits;
+            const quiet = !this.enabled || engine.intro || engine.credits || engine.egg;
             const travelling = (engine.journey && engine.journey.curve) || (engine.modalOpen && !!modalBox.querySelector('.map-wrap'));
             const name = quiet ? null : travelling ? 'travel' : Object.keys(SCORE).find(k => SCORE[k].rooms.includes(engine.currentRoomId)) || null;
             if (name !== this.name) this.change(name);
@@ -11661,6 +12070,6 @@
     }
 })();
 </script>
-<script src="ui.js?v=1254"></script>
+<script src="ui.js?v=1258"></script>
 </body>
 </html>
