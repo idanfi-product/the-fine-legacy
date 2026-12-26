@@ -204,6 +204,7 @@
         passFound: false,       // Dani: 'Dust on My Sleeves'; the festival opens
         passShown: false,       // Festival: the doorkeeper has seen the pass
         reelTaken: false,       // Festival: round tin from under the popcorn machine
+        boothOpen: false,       // Festival: the booth's door stands open, and the machine shows
         reelIn: false,          // Festival: picture in the booth's machine
         tapeIn: false,          // Festival: sound in the booth's machine
         reelGiven: false,       // Festival: reel with sound handed over; Scarsdale opens
@@ -3222,7 +3223,7 @@
                 {
                     id: 'fBooth', name: 'Projection Booth',
                     x: 36, y: 90, w: 64, h: 164, walkTo: { x: 72, y: 286 }, defaultVerb: 'Open',
-                    verbs: { 'Look at': "PROJECTION. PASS HOLDERS ONLY.", 'Open': () => useBooth(), 'Use': () => useBooth() },
+                    verbs: { 'Look at': () => flags.boothOpen ? useBooth() : "PROJECTION. PASS HOLDERS ONLY.", 'Open': () => useBooth(), 'Use': () => useBooth() },
                     onItem: { cassette: () => useBooth('cassette'), filmReel: () => useBooth('filmReel'), guestPass: () => useBooth() }
                 },
                 {
@@ -6626,6 +6627,7 @@
     // The picture and the sound go in one at a time, in either order.
     function useBooth(item) {
         if (!flags.passShown) { sayLines([['doorkeeper', 'Pass holders only, please. Let me see it first.']]); return null; }
+        flags.boothOpen = true;
         if (flags.reelGiven || engine.inventory.includes('soundReel')) return "The machine's job is done. It's purring.";
         if (!item) return flags.reelIn ? "The picture is in. It's very quiet." : flags.tapeIn ? "The sound is in. There's nothing to look at." : 'An old machine with two empty places, left and right. It hums, as if it has forgotten the words.';
         removeItem(item);
@@ -7119,7 +7121,7 @@
         { room: 'noamroom', key: 'schoolOpen', set: { noamroomVisited: true, timetableTaken: true, scriptTaken: true, cassetteTaken: true, diaryRead: true, schoolOpen: true }, add: ['timetable', 'script', 'cassette'] },
         { room: 'school', key: 'act3Complete', set: { schoolVisited: true, scriptOrdered: true, curtainOpen: true, stageLight: 3, daniLetterTaken: true, act3Complete: true }, add: ['daniLetter'] },
         { room: 'dani', key: 'passFound', set: { daniVisited: true, fridgeRead: true, passFound: true }, add: ['guestPass'] },
-        { room: 'festival', key: 'reelGiven', set: { festivalVisited: true, passShown: true, reelTaken: true, reelGiven: true }, add: ['contacts'], drop: ['cassette', 'filmReel', 'soundReel'] },
+        { room: 'festival', key: 'reelGiven', set: { festivalVisited: true, passShown: true, boothOpen: true, reelTaken: true, reelIn: true, tapeIn: true, reelGiven: true }, add: ['contacts'], drop: ['cassette', 'filmReel', 'soundReel'] },
         { room: 'scarsdale', key: 'schoolBoxFound', set: { scarsdaleVisited: true, livingroomVisited: true, studyVisited: true, mailRead: true, schoolBoxFound: true }, add: ['badge', 'yearbook'] },
         { room: 'poppy', key: 'act4Complete', set: { porchVisited: true, poppyVisited: true, laidPlan: true, laidNotes: true, laidScript: true, laidYearbook: true, chartJoined: true, act4Complete: true }, add: ['starChart'] },
         { room: 'jerusalem', key: 'toolsTraded', set: { jerusalemVisited: true, toolsTraded: true }, add: ['tools'] },
@@ -8537,6 +8539,19 @@
         },
         festival(time) {
             shakeArt(sinceIt('popcorn', flags.reelTaken, time), 1.2, 418, 108, 96, 152);
+            // The projection booth, once its door is open: the machine, and whatever he has put in it
+            const booth = ['open', 'reel', 'tape', 'lit'].map(n => art('festival-booth-' + n, 'webp'));
+            const both = flags.reelIn && flags.tapeIn, layer = im => { if (im) ctx.drawImage(im, 33, 90, 67, 165); };
+            if (flags.boothOpen || flags.reelIn || flags.tapeIn || flags.reelGiven) {
+                layer(booth[0]);
+                if (flags.reelIn && !flags.reelGiven && booth[1]) {
+                    ctx.save();
+                    if (both && !ui.calm()) { ctx.translate(56.65, 165.35); ctx.rotate(time * 1.6); ctx.translate(-56.65, -165.35); }
+                    layer(booth[1]); ctx.restore();
+                }
+                if (flags.tapeIn || flags.reelGiven) layer(booth[2]);
+                if (both || flags.reelGiven) layer(booth[3]);
+            }
             if (!flags.reelTaken) { prop('film-tin', 458.5, 187.0, 31.0, 14.0); }
             else { prop('popcorn-box', 459.0, 193.0, 24.0, 7.0); }
             for (let i = 0; i < 12; i++) { const p = (time * 1.1 + i * 0.29) % 1; px(432 + (i * 11) % 28, 186 - Math.sin(p * Math.PI) * (12 + (i * 7) % 14), 2.6, 2.6, i % 3 ? '#fef3c7' : '#fde68a'); }
