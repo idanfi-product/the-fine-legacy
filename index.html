@@ -3573,12 +3573,12 @@
                     }
                 },
                 {
-                    id: 'tRolls', name: "Rolls of Paper",
+                    id: 'tRolls', name: "Dad's Plans",
                     x: 136, y: 136, w: 70, h: 28, walkTo: { x: 250, y: 318 }, defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': "Big plans, rolled up with a rubber band. The rubber band has given up, and the plans haven't noticed.",
-                        'Open': "I unroll one. It rolls itself up again, with my hand in it.",
-                        'Pull': "One comes out, and all the others want to come too."
+                        'Look at': "Dad's plans, all rolled up, with every edge exactly even. He could find any one of them in the dark.",
+                        'Open': "I unroll one. A whole building, and not one line in the wrong place. I roll it up again, much more carefully.",
+                        'Pull': "I put it back exactly where it was. He'd know."
                     }
                 },
                 {
@@ -3610,7 +3610,7 @@
                 {
                     id: 'tShelves', name: 'Pine Shelves',
                     x: 134, y: 130, w: 236, h: 172, walkTo: { x: 310, y: 318 }, defaultVerb: 'Look at',
-                    verbs: { 'Look at': 'A printer, a telephone, three phone books and some very long rolls of paper. Everything you need to run the world in 1998.', 'Open': 'The phone books fall open at pizza.' }
+                    verbs: { 'Look at': "A printer, a telephone, three phone books and Dad's plans, each in its own place. Everything you need to run the world in 1998.", 'Open': 'The phone books fall open at pizza.' }
                 },
                 {
                     id: 'tLamp', name: 'Tall Lamp',
@@ -3639,7 +3639,7 @@
                 {
                     id: 'tDesk', name: 'Desk',
                     x: 369, y: 217, w: 222, h: 86, walkTo: { x: 556, y: 322 }, defaultVerb: 'Look at',
-                    verbs: { 'Look at': 'A good wooden desk. Under the edge somebody has scratched a very small star.', 'Open': 'Pencils, rubber bands, and the keys to things that no longer exist.' }
+                    verbs: { 'Look at': 'A good wooden desk. Under the edge somebody has scratched a very small star.', 'Open': "Pencils, all sharp, and all pointing the same way. That's my dad." }
                 },
                 {
                     id: 'tWindow', name: 'Blinds',
@@ -3647,9 +3647,22 @@
                     verbs: { 'Look at': 'The afternoon comes in, in slices.', 'Pull': 'One side goes up, the other side goes down. Blinds are the same in every country.' }
                 },
                 {
-                    id: 'tDrafting', name: 'Drafting Table',
+                    id: 'tDrafting', name: "Dad's Tracing Table",
                     x: 0, y: 38, w: 88, h: 280, walkTo: { x: 96, y: 330 }, defaultVerb: 'Look at',
-                    verbs: { 'Look at': 'A table that tilts. Every pencil ever put on it is on the floor behind it.', 'Use': 'I straighten the lamp. It bends back. We both had to try.' }
+                    verbs: { 
+                        'Look at': () => {
+                            if (turns.dadsTable) return "Dad's tracing table. There isn't a mark on it that he didn't mean to make.";
+                            turns.dadsTable = 1;
+                            sayLines([
+                                [null, "Dad's tracing table. He loved this table. Everything he designed began right here."],
+                                [null, "He studied architecture at Parsons, and he used to take us to stand under skyscrapers and look up."],
+                                [null, "He's also the one who showed us Indiana Jones. I'm not saying it changed me. But look at what I'm wearing."]
+                            ]);
+                            return null;
+                        },
+                        'Use': "I straighten the lamp. It was already straight. Dad's lamp always is.",
+                        'Push': "It tilts exactly as far as he wanted it to, and not a bit further."
+                    }
                 },
                 {
                     id: 'tDoor', name: 'Door to the Living Room',
