@@ -3082,18 +3082,19 @@
                     }
                 },
                 {
+                    id: 'aSupper', name: "Supper Table",
+                    x: 14, y: 262, w: 138, h: 82, walkTo: { x: 150, y: 288 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "A yellow table, laid for more people than live here. In this family that's called being ready.", 'Use': "It smells wonderful. After the premiere, he says. I have never wanted a film to be over so much.", 'Pick up': "One spoonful, from the big orange pot. Dani doesn't turn round. 'After,' he says." }
+                },
+                {
                     id: 'aFridge', name: 'Fridge',
                     x: 40, y: 90, w: 84, h: 174, walkTo: { x: 132, y: 284 }, defaultVerb: 'Look at',
                     verbs: { 'Look at': () => readFridge(), 'Open': 'Everything in its place, and eleven kinds of mustard. New York.', 'Use': () => readFridge(), 'Pick up': () => readFridge() }
                 },
                 {
-                    id: 'aTurntable', name: "Turntable",
-                    x: 430, y: 162, w: 50, h: 20, walkTo: { x: 490, y: 286 }, defaultVerb: 'Look at',
-                    verbs: {
-                        'Look at': "A turntable. The needle is parked, and the arm is as straight as everything else in here.",
-                        'Use': "I turn it with one finger. It plays the sound of one finger.",
-                        'Pick up': "I'd have to put it back in exactly the same place. I couldn't."
-                    }
+                    id: 'aTurntable', name: "Open Book",
+                    x: 432, y: 162, w: 50, h: 19, walkTo: { x: 490, y: 288 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "Open at a pair of hands, with a magnifying glass on top. Somebody has been looking very closely.", 'Use': "Through the glass I can see the brush strokes. Then I can see the dots. Then I step back, and it's hands again.", 'Pick up': "It's open at that page for a reason. I leave it." }
                 },
                 {
                     id: 'aLamp', name: "Little Lamp",
@@ -3114,18 +3115,28 @@
                     verbs: { 'Look at': "A small stone sculpture, up where it can see the whole room. I don't have to ask who made it." }
                 },
                 {
-                    id: 'aPosters', name: 'Framed Posters', far: true,
-                    x: 442, y: 36, w: 104, h: 95, walkTo: { x: 520, y: 290 }, defaultVerb: 'Look at',
-                    verbs: { 'Look at': 'Festival posters, framed, and perfectly straight. I check with one eye shut. Perfectly.' }
+                    id: 'aPosters', name: "Six Dark Pictures", far: true,
+                    x: 437, y: 46, w: 52, h: 37, walkTo: { x: 490, y: 288 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "Six little pictures, almost completely black. I look for a whole minute, and then they start to be six different blacks." }
                 },
                 {
-                    id: 'aMonitors', name: 'Three Screens',
-                    x: 138, y: 68, w: 62, h: 92, walkTo: { x: 172, y: 284 }, far: true, defaultVerb: 'Look at',
-                    verbs: { 'Look at': "Three screens, each one thinking its own slow colour. Blue, orange, pink. After a minute I'm thinking in colours too.", 'Talk to': "They don't answer. They go slightly more orange." }
+                    id: 'aOchre', name: "Small Yellow Picture", far: true,
+                    x: 499, y: 51, w: 39, h: 35, walkTo: { x: 520, y: 288 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "A yellow evening over a town I don't know. It's the warmest thing on the wall." }
+                },
+                {
+                    id: 'aLioness', name: "Pencil Drawing", far: true,
+                    x: 545, y: 48, w: 59, h: 36, walkTo: { x: 588, y: 288 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "A lioness, in pencil. So this is where our lion began. He's been thinking about it for longer than he told me." }
+                },
+                {
+                    id: 'aMonitors', name: "Three Paintings", far: true,
+                    x: 129, y: 59, w: 71, h: 115, walkTo: { x: 172, y: 288 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "The same figure by the same sea. Morning, evening, night. She never moves. It's the light that does all the travelling." }
                 },
                 {
                     id: 'aProjector', name: 'Film Projector',
-                    x: 137, y: 163, w: 40, h: 52, walkTo: { x: 184, y: 284 }, defaultVerb: 'Look at',
+                    x: 135, y: 167, w: 42, h: 52, walkTo: { x: 184, y: 284 }, defaultVerb: 'Look at',
                     verbs: { 'Look at': 'A film projector on a tripod, running without a film. Just the light, being light.', 'Use': "I put my hand in the beam and make a dog. Dani says it's a strong debut.", 'Push': 'And that is how you make an uncle nervous. No.' }
                 },
                 {
@@ -3157,12 +3168,19 @@
                     verbs: { 'Look at': 'Every one of us has slept on that sofa. It remembers.', 'Use': "If I sit down, it's tomorrow." }
                 },
                 {
-                    id: 'aFireEscape', name: "Fire Escape", far: true,
-                    x: 246, y: 58, w: 20, h: 106, walkTo: { x: 262, y: 284 }, defaultVerb: 'Look at',
-                    verbs: {
-                        'Look at': "In films, somebody is always running down one of those. In life they're mostly for plants.",
-                        'Use': "It's four floors down, and there's a door."
-                    }
+                    id: 'aPlant', name: "Big Plant",
+                    x: 204, y: 104, w: 60, h: 102, walkTo: { x: 230, y: 288 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "It's been climbing towards that window for years. It's going to need a bigger window.", 'Talk to': "I tell it that it's doing very well. One of the leaves moves. That was me, breathing." }
+                },
+                {
+                    id: 'aRadiator', name: "Radiator",
+                    x: 262, y: 178, w: 78, h: 12, walkTo: { x: 300, y: 288 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "A New York radiator. It bangs all night, like somebody trying to get out." }
+                },
+                {
+                    id: 'aPuppets', name: "Paper Puppets", far: true,
+                    x: 392, y: 48, w: 34, h: 113, walkTo: { x: 420, y: 288 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "A bird, a dancer and a horse, painted on paper and hung on strings. They turn when the door opens. They never quite look at you.", 'Push': "The dancer turns round, once, and stops exactly where she was." }
                 },
                 {
                     id: 'aWindow', name: 'Window',
@@ -3171,11 +3189,8 @@
                 },
                 {
                     id: 'aSwitch', name: "Light Switch",
-                    x: 541, y: 145, w: 15, h: 17, walkTo: { x: 544, y: 288 }, defaultVerb: 'Look at',
-                    verbs: {
-                        'Look at': "One switch. The label says 'ON', on both sides.",
-                        'Use': "Off. New York comes in through the window. On again."
-                    }
+                    x: 534, y: 145, w: 16, h: 18, walkTo: { x: 540, y: 288 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "One switch, and a hundred years of paint around it.", 'Use': "Off. New York comes in through the window. On again." }
                 },
                 {
                     id: 'aDoor', name: 'Front Door',
@@ -3791,7 +3806,7 @@
                 {
                     id: 'pPoppy', name: 'Poppy',
                     x: 450, y: 142, w: 56, h: 146, walkTo: { x: 418, y: 304 }, defaultVerb: 'Talk to',
-                    verbs: { 'Look at': "My great-aunt Poppy, with a smile that gets to the door before she does.", 'Talk to': () => talkToPoppy(), 'Push': 'Absolutely not.' },
+                    verbs: { 'Look at': "My great-aunt Poppy. She was a doctor. She can still tell from across a room whether you've eaten.", 'Talk to': () => talkToPoppy(), 'Push': 'Absolutely not.' },
                     onItem: {
                         escapePlan: () => layDocument('escapePlan'), transitNotes: () => layDocument('transitNotes'),
                         script: () => layDocument('script'), yearbook: () => layDocument('yearbook'),
@@ -3863,7 +3878,7 @@
                     id: 'pSeaMap', name: "Old Sea Map",
                     x: 330, y: 36, w: 68, h: 74, walkTo: { x: 360, y: 290 }, defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': "A coast that's mostly corners. There's a small cross in the water, and next to it: 'Bad sandwich.'"
+                        'Look at': "The coast of Greece, where Poppy comes from. It's mostly corners. There's a small cross in the water, and next to it: 'Bad sandwich.'"
                     }
                 },
                 {
@@ -5586,7 +5601,7 @@
         'hazelNote+pTable': "Hazel's note has a place in it, but it's a secret one. I don't think it wants to be on a chart.",
         'lastLetter+pTable': "Poppy sees whose handwriting it is, and pushes it back to me with one finger.",
         'cassette+aProjector': "Wrong machine. This one only does light.",
-        'cassette+aTurntable': "It's flat, but it isn't round. It would be a very short concert.",
+        'cassette+aTurntable': "A whole script, and it's thinner than one of these pages.",
         'filmReel+aProjector': "I hold it up. Dani shakes his head. Not here, and not without the words.",
         'soundReel+aProjector': "He wants to see it with a full room. I can wait for one train.",
         'script+aRecords': "It would fit between the painters. But it isn't mine to give away. It belongs to the theatre, by Friday.",
@@ -6096,7 +6111,7 @@
             [null, "This is how it looks today. He walked down those steps with one stone, and now somebody has come back up."]
         ],
         porch: [
-            [null, "My great-aunt Poppy's house. She was married to Basil, Saba David's little brother."],
+            [null, "My great-aunt Poppy's house. She was married to Basil, Saba David's little brother. They were both doctors."],
             [null, "The whole autumn has landed on her steps."]
         ],
         poppy: [['poppy', "There you are! In, in, out of the cold. I want to hear all of it, and I want to hear it in the right order."]],
@@ -6921,6 +6936,12 @@
         opts.push({ text: 'What was Saba David like?', pick: () => sayLines([
             ['poppy', "As a brother-in-law? Clever, stubborn, and I never got one straight answer out of him."],
             ['poppy', "I gave as good as I got. I was very fond of him."]
+        ], poppyMenu) });
+        opts.push({ text: 'Since when do you look at stars?', pick: () => sayLines([
+            ['poppy', "Since I retired. Basil and I were doctors. For all those years, the only thing I ever looked up was a dose."],
+            ['poppy', "Now I keep going home to Greece. No patients, no telephone, no street lights. One night I looked up and thought: who left all of those on?"],
+            [null, "And now you have a telescope in the living room."],
+            ['poppy', "I know. It's not like me at all. I've examined myself, and I can't find anything wrong."]
         ], poppyMenu) });
         opts.push({ text: "I'll look around.", pick: () => sayLines([['poppy', "Look at anything you like. If it falls on you, it was going to anyway."]]) });
         talk(opts);
@@ -8849,13 +8870,15 @@
             for (let i = 0; i < 12; i++) { const p = (time * 0.05 + i * 0.29) % 1; px(70 + (i * 97) % 500 + Math.sin(p * 8 + i) * 6, 60 + p * 190, 1, 1, `rgba(255, 240, 200, ${0.6 * Math.sin(p * Math.PI)})`); }
         },
         dani(time) {
-            for (let i = 0; i < 26; i++) if (Math.sin(time * 0.7 + i * 2.4) > 0.2) px(266 + (i * 47) % 118, 104 + (i * 29) % 46, 2, 2.4, 'rgba(255, 226, 140, 0.9)');
-            if (time % 2 < 1) { px(333, 63, 3, 3, '#ef4444'); glow(334.5, 64.5, 9, '239, 68, 68', 0.6); }
+            for (let i = 0; i < 26; i++) if (Math.sin(time * 0.7 + i * 2.4) > 0.2) px(286 + (i * 47) % 90, 108 + (i * 29) % 48, 2, 2.4, 'rgba(255, 226, 140, 0.9)');
+            if (time % 2 < 1) { px(333.5, 83, 3, 3, '#ef4444'); glow(335, 84.5, 9, '239, 68, 68', 0.6); }
             const fly = (time * 0.045) % 1; // a plane going into one of the airports
-            if (fly < 0.9) { const x = 262 + fly * 135, y = 62 + fly * 16; if (x < 386) { px(x, y, 3, 1.6, '#fef3c7'); if (time % 0.8 < 0.3) px(x - 2, y, 2, 2, '#f87171'); } }
+            if (fly < 0.9) { const x = 266 + fly * 122, y = 86 + fly * 7; px(x, y, 3, 1.6, '#fef3c7'); if (time % 0.8 < 0.3) px(x - 2, y, 2, 2, '#f87171'); }
+            glow(302, 14, 90, '255, 214, 140', 0.12 + 0.02 * Math.sin(time * 1.4));
             for (let i = 0; i < 9; i++) { const q = (time * 0.3 + i / 9) % 1; blob(215 + Math.sin(q * 6 + i) * 4, 215 - q * 34, 2 + q * 4, 2 + q * 3, `rgba(255, 245, 230, ${0.3 * (1 - q)})`); }
         },
         festival(time) {
+            if (art('festival-poster-lion')) ctx.drawImage(art('festival-poster-lion'), 182.5, 79, 40, 58);
             shakeArt(sinceIt('popcorn', flags.reelTaken, time), 1.2, 418, 108, 96, 152);
             // The projection booth, once its door is open: the machine, and whatever he has put in it
             const booth = ['open', 'reel', 'tape', 'lit'].map(n => art('festival-booth-' + n, 'webp'));

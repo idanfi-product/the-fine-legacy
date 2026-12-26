@@ -128,6 +128,29 @@
           1.6
         ]
       }
+    },
+    "supper": {
+      "name": "Supper table",
+      "location": [
+        4.15,
+        17.1
+      ],
+      "sprite": {
+        "resource": "dani:table",
+        "scale": [
+          1.85,
+          1.85
+        ]
+      },
+      "collision": {
+        "shape": {
+          "box": [
+            6.3,
+            0.8
+          ]
+        },
+        "group": "obstacle"
+      }
     }
   }
 }
