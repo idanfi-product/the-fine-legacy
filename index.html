@@ -3087,9 +3087,12 @@
                     verbs: { 'Look at': "A yellow table, laid for more people than live here. In this family that's called being ready.", 'Use': "It smells wonderful. After the premiere, he says. I have never wanted a film to be over so much.", 'Pick up': "One spoonful, from the big orange pot. Dani doesn't turn round. 'After,' he says." }
                 },
                 {
-                    id: 'aFridge', name: 'Fridge',
-                    x: 40, y: 90, w: 84, h: 174, walkTo: { x: 132, y: 284 }, defaultVerb: 'Look at',
-                    verbs: { 'Look at': () => readFridge(), 'Open': 'Everything in its place, and eleven kinds of mustard. New York.', 'Use': () => readFridge(), 'Pick up': () => readFridge() }
+                    id: 'aFridge', name: 'Studio Door',
+                    x: 34, y: 88, w: 77, h: 173, walkTo: { x: 132, y: 284 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': () => readStudioNotes(), 'Pick up': () => readStudioNotes(),
+                        'Open': () => openStudio(), 'Use': () => openStudio(), 'Push': () => openStudio(), 'Pull': () => openStudio()
+                    }
                 },
                 {
                     id: 'aTurntable', name: "Open Book",
@@ -3130,9 +3133,12 @@
                     verbs: { 'Look at': "A lioness, in pencil. So this is where our lion began. He's been thinking about it for longer than he told me." }
                 },
                 {
-                    id: 'aMonitors', name: "Three Paintings", far: true,
-                    x: 129, y: 59, w: 71, h: 115, walkTo: { x: 172, y: 288 }, defaultVerb: 'Look at',
-                    verbs: { 'Look at': "The same figure by the same sea. Morning, evening, night. She never moves. It's the light that does all the travelling." }
+                    id: 'aMonitors', name: 'Olympia', far: true,
+                    x: 114, y: 77, w: 99, h: 88, walkTo: { x: 172, y: 288 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "Manet's Olympia. Everybody in Paris came to stare at her, and she stared right back.",
+                        'Talk to': "She looks at me as if I'm the one on the wall."
+                    }
                 },
                 {
                     id: 'aProjector', name: 'Film Projector',
@@ -4623,7 +4629,7 @@
                 },
                 {
                     id: 'oWheel', name: "Iron Wheel",
-                    x: 300, y: 220, w: 30, h: 36, walkTo: { x: 290, y: 304 }, defaultVerb: 'Look at',
+                    x: 300, y: 220, w: 30, h: 36, walkTo: { x: 262, y: 302 }, defaultVerb: 'Look at',
                     verbs: {
                         'Look at': "An iron wheel with a worn handle. Somebody has turned this for a great many nights.",
                         'Use': "It goes round, and nothing else does. Something is still asleep.",
@@ -4655,27 +4661,27 @@
                     verbs: { 'Look at': () => flags.cabinetOpen ? (flags.starTaken ? 'An empty cabinet, with a star-shaped place in the dust.' : 'The cabinet is open, and something is in it.') : "No lock and no handle, only a glass eye in the middle, and the words: 'BRING ME THE LIGHT IT HOLDS UP.'", 'Open': () => flags.cabinetOpen ? "It's open." : "It won't open by hand.", 'Pull': () => flags.cabinetOpen ? "It's open." : "It won't open by hand." }
                 },
                 {
-                    id: 'oPulley', name: "Chains and Pulleys",
+                    id: 'oPulley', name: "Ropes and Pulleys",
                     x: 418, y: 122, w: 34, h: 76, walkTo: { x: 436, y: 298 }, defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': "Chains and pulleys, to turn the roof. A whole roof, with one arm.",
+                        'Look at': "Ropes and pulleys, to turn the roof. A whole roof, with one arm.",
                         'Pull': "Clank. The sky moves a finger's width to the left. I put it back.",
                         'Use': "Clank. The sky moves a finger's width to the left. I put it back."
                     }
                 },
                 {
-                    id: 'oDome', name: "Wooden Dome", far: true,
+                    id: 'oDome', name: "Straw Roof", far: true,
                     x: 20, y: 0, w: 190, h: 110, walkTo: { x: 146, y: 296 }, defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': "Wooden ribs, like being inside a boat that somebody turned over to keep the rain off.",
+                        'Look at': "Straw and driftwood, tied together with rope. It's like being inside a very big hat.",
                         'Talk to': "I say 'hello', and the dome says it back, a bit deeper. It suits it."
                     }
                 },
                 {
-                    id: 'oBrace', name: "Iron Frame",
+                    id: 'oBrace', name: "Driftwood Posts",
                     x: 2, y: 150, w: 58, h: 116, walkTo: { x: 80, y: 300 }, defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': "An iron X, holding up its side of the sky. There's an identical one opposite. They've never met.",
+                        'Look at': "Two pieces of driftwood, tied in an X. The sea brought them here, and now they hold up the sky.",
                         'Push': "It doesn't notice me. It has bigger things on."
                     }
                 },
@@ -5606,9 +5612,9 @@
         'soundReel+aProjector': "He wants to see it with a full room. I can wait for one train.",
         'script+aRecords': "It would fit between the painters. But it isn't mine to give away. It belongs to the theatre, by Friday.",
         'brush+aRecords': "I dust the top of the Rodin. It feels right.",
-        'glasses+aFridge': "With his glasses on, I can see that one of the magnets is a very small hot dog.",
-        'lemon+aFridge': "It would be the only thing in there that isn't mustard.",
-        'daniLetter+aFridge': "I hold his letter next to the notes. The same very clear hand. The same mustard.",
+        'glasses+aFridge': "With his glasses on, the notes are bigger, but Dani's handwriting was never the problem.",
+        'lemon+aFridge': "Every studio needs something to draw. He'd say it's too yellow.",
+        'daniLetter+aFridge': "I hold his letter next to the notes. The same very clear hand.",
         'brush+aSculpture': "It's the only thing in here with dust on it. I think that's on purpose too.",
         'hairpin+fBooth': "I'm within ten metres of a professional. I put the hairpin away.",
         'hairpin+fRope': "There's no lock on a velvet rope. That's what makes it so strong.",
@@ -6700,12 +6706,22 @@
         talk(opts);
     }
 
-    // There are other notes on it. His own comes last.
-    function readFridge() {
+    // The notes on the studio door. The one about his speech comes last.
+    function readStudioNotes() {
         const seen = turns.fridge || 0;
-        if (!flags.fridgeRead && seen < 2) { turns.fridge = seen + 1; return seen ? "The next one says: 'You HAVE mustard.' There are more under that." : "Notes, all over it. The top one says: 'Buy mustard.'"; }
+        if (!flags.fridgeRead && seen < 2) { turns.fridge = seen + 1; return seen ? "The next one says: 'Is it finished? Look again tomorrow.' There's one more under that." : "The door to Dani's studio, with notes on it. The top one says: 'Knock. Then wait. I'm looking at something.'"; }
         flags.fridgeRead = true;
-        return "And one in Dani's hand: 'SPEECH TONIGHT. Start with the man who said the figure is already inside the stone. Like Dad.'";
+        return "And one more, in Dani's hand: 'SPEECH TONIGHT. Start with the man who said the figure is already inside the stone. Like Dad.'";
+    }
+
+    function openStudio() {
+        if (engine.studioOpen) { engine.studioOpen = false; return "I close it again, very quietly. The picture isn't finished."; }
+        engine.studioOpen = true;
+        sayLines([
+            [null, "An easel with a cloth over it, brushes in jars, and a roll of film. I know this room. I've held the other end of a lot of things in here."],
+            ['dani', "Not the one under the cloth. That one's for next year."]
+        ]);
+        return null;
     }
 
     const BOOKS = [
@@ -8667,7 +8683,7 @@
         { room: 'museum', when: () => flags.vaultOpen, file: 'museum-staff-frames', fw: 126, fh: 318, fps: 6, seq: [0, 1, 2, 3], end: 3, x: 547, y: 98, w: 63, h: 159 },
         { room: 'street', when: () => flags.doorOpened, file: 'street-door-2-frames', fw: 72, fh: 324, fps: 7, seq: [0, 1, 2, 3, 4], end: 4, x: 269, y: 206, w: 12, h: 54 },
         { room: 'scarsdale', when: () => flags.garageOpen, file: 'scarsdale-garage-frames', fw: 139, fh: 152, fps: 6, seq: [0, 1, 2, 3, 4, 5], end: 5, back: true, x: 498, y: 187.5, w: 69.5, h: 76 },
-        { room: 'observatory', when: () => flags.cabinetOpen, file: 'observatory-cabinet-frames', fw: 259, fh: 370, fps: 6, seq: [0, 1, 2, 3], end: 3, start: 0, x: 442.5, y: 88, w: 129.5, h: 185 }
+        { room: 'observatory', when: () => flags.cabinetOpen, file: 'observatory-cabinet-frames-2', fw: 259, fh: 370, fps: 6, seq: [0, 1, 2, 3], end: 3, start: 0, x: 442.5, y: 88, w: 129.5, h: 185 }
     ];
 
     // Painted things that stand in front of anybody walking behind them: [where its foot is, outline].
@@ -8870,6 +8886,7 @@
             for (let i = 0; i < 12; i++) { const p = (time * 0.05 + i * 0.29) % 1; px(70 + (i * 97) % 500 + Math.sin(p * 8 + i) * 6, 60 + p * 190, 1, 1, `rgba(255, 240, 200, ${0.6 * Math.sin(p * Math.PI)})`); }
         },
         dani(time) {
+            if (engine.studioOpen && art('dani-studio-open', 'webp')) ctx.drawImage(art('dani-studio-open', 'webp'), 0, 0, 640, 360);
             for (let i = 0; i < 26; i++) if (Math.sin(time * 0.7 + i * 2.4) > 0.2) px(286 + (i * 47) % 90, 108 + (i * 29) % 48, 2, 2.4, 'rgba(255, 226, 140, 0.9)');
             if (time % 2 < 1) { px(333.5, 83, 3, 3, '#ef4444'); glow(335, 84.5, 9, '239, 68, 68', 0.6); }
             const fly = (time * 0.045) % 1; // a plane going into one of the airports
@@ -9077,7 +9094,7 @@
             if (woke < 4) { const k = Math.sin(woke / 4 * Math.PI); glow(364, 80, 30 + 50 * k, '190, 220, 255', 0.9 * k); glow(364, 80, 12, '255, 255, 255', k); }
             else if (flags.deskCalibrated) glow(364, 80, 22, '190, 220, 255', 0.3 + 0.08 * Math.sin(time * 1.6));
             if (flags.cabinetOpen) {
-                const lit = Math.min(1, sinceIt('observatory-cabinet-frames', true, time) / 1.2);
+                const lit = Math.min(1, sinceIt('observatory-cabinet-frames-2', true, time) / 1.2);
                 ctx.save(); ctx.globalCompositeOperation = 'screen';
                 const light = (0.34 + 0.05 * Math.sin(time * 2)) * lit;
                 ctx.fillStyle = `rgba(190, 215, 255, ${light})`;
@@ -12106,6 +12123,6 @@
     }
 })();
 </script>
-<script src="ui.js?v=1258"></script>
+<script src="ui.js?v=1259"></script>
 </body>
 </html>

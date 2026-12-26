@@ -4,7 +4,7 @@
   "resources": {
     "background": {
       "type": "background",
-      "image": "../../assets/dani-room-3.webp"
+      "image": "../../assets/dani-room-4.webp"
     },
     "dani": {
       "type": "animation",
