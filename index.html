@@ -9184,6 +9184,16 @@
         const at = partySpot(id);
         return { x: at.x, y: at.y - guestSize(id).h };
     }
+    // Left to themselves they talk in twos. (Every guest is painted looking left.)
+    const PARTY_FACING = { yuval: 1, tal: -1, dani: 1, reut: -1, noa: 1, idan: -1, maya: 1, ori: -1, poppy: -1, itamar: 1, naomi: -1, rani: 1, raz: -1 };
+    function guestFacing(id, at) {
+        const p = engine.party, me = engine.player, dx = me.x - at.x, toHim = Math.abs(dx) < 10 ? 0 : Math.sign(dx);
+        if (p && p.phase === 'carry') return Math.sign(partyTableX() - at.x) || PARTY_FACING[id];
+        if (p && p.phase !== 'dark' && p.phase !== 'lights') return toHim || PARTY_FACING[id]; // the end of the evening: everybody is looking at Noam
+        const talking = engine.dialogueTimer > 0 || engine.lineQueue.length || document.querySelector('.choice-btn');
+        if (engine.dialogueSpeaker === id && engine.dialogueTimer > 0 || talking && Math.abs(dx) < 62 && Math.abs(me.y - at.y) < 46) return toHim || PARTY_FACING[id];
+        return PARTY_FACING[id];
+    }
     function drawGuest(id, time) {
         const img = guestArt(id), at = partySpot(id);
         if (!img || (id === 'rani' && partyCarried())) return;
@@ -9195,7 +9205,10 @@
         const dance = flags.gameComplete && !['tal', 'yuval'].includes(id) ? Math.abs(Math.sin(time * 5.2 + (n % 3) * 0.5)) * (at.y > 320 ? 5 : 2) : 0;
         ctx.fillStyle = 'rgba(0, 0, 0, 0.32)';
         ctx.beginPath(); ctx.ellipse(at.x, at.y + 1, w * 0.36, 4, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.drawImage(img, i * img.width / 5, 0, img.width / 5, img.height, at.x - w / 2, at.y - h * 0.9861 - dance, w, h);
+        ctx.save(); ctx.translate(at.x, 0);
+        if (guestFacing(id, at) > 0) ctx.scale(-1, 1);
+        ctx.drawImage(img, i * img.width / 5, 0, img.width / 5, img.height, -w / 2, at.y - h * 0.9861 - dance, w, h);
+        ctx.restore();
     }
     function drawPartyTable() {
         const x = partyTableX(), y = partyTableY(), up = engine.party && engine.party.phase === 'carry' ? 5 * Math.min(1, partyCarry() * 12, (1 - partyCarry()) * 12) : 0, img = art('party-table');
