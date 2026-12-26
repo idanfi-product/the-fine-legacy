@@ -3113,9 +3113,18 @@
                     verbs: { 'Look at': () => flags.passFound ? 'Four hundred art books, and only one of them had my pass in it.' : "Art books, from the floor up. Painting, sculpture, photography. The big ones are at the bottom, or the wall would come down.", 'Use': () => searchBooks(), 'Pick up': () => searchBooks(), 'Pull': () => searchBooks(), 'Open': () => searchBooks() }
                 },
                 {
-                    id: 'aSculpture', name: 'Small Sculpture', far: true,
-                    x: 435, y: 76, w: 36, h: 29, walkTo: { x: 490, y: 290 }, defaultVerb: 'Look at',
-                    verbs: { 'Look at': "A small stone sculpture, up where it can see the whole room. I don't have to ask who made it." }
+                    id: 'aBronze', name: 'Bronze Horse',
+                    x: 173, y: 209, w: 33, h: 28, walkTo: { x: 184, y: 284 }, defaultVerb: 'Look at',
+                    verbs: {
+                        'Look at': "One of Saba's bronze horses, going green. It's standing on a book: 'David Fine, Sculpture'. Right where it belongs.",
+                        'Pick up': "It's small, and it weighs as much as a big one. I put it back on Saba's name.",
+                        'Push': "It doesn't move. None of his horses ever did anything they didn't want to."
+                    }
+                },
+                {
+                    id: 'aSculpture', name: 'Two Horses', far: true,
+                    x: 426, y: 69, w: 90, h: 37, walkTo: { x: 490, y: 290 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "The same horse, twice. Once in clay, and once in black. In the clay one you can still see where the fingers were." }
                 },
                 {
                     id: 'aPosters', name: "Six Dark Pictures", far: true,
@@ -3157,7 +3166,7 @@
                 {
                     id: 'aTable', name: 'Coffee Table',
                     x: 130, y: 206, w: 100, h: 58, walkTo: { x: 184, y: 284 }, defaultVerb: 'Look at',
-                    verbs: { 'Look at': "Two film cans, a coffee, and a black notebook. On the cover, in a very clear hand: 'Dan Fine, Director. Closing night.'", 'Pick up': "It's his closing night. I leave everything exactly where he put it." }
+                    verbs: { 'Look at': "Two film cans, a coffee, and a bronze horse on a book. The label on the cans says: 'Dan Fine, Director. Closing night.'", 'Pick up': "It's his closing night. I leave everything exactly where he put it." }
                 },
                 {
                     id: 'aThrow', name: "Blanket",
@@ -5615,7 +5624,7 @@
         'glasses+aFridge': "With his glasses on, the notes are bigger, but Dani's handwriting was never the problem.",
         'lemon+aFridge': "Every studio needs something to draw. He'd say it's too yellow.",
         'daniLetter+aFridge': "I hold his letter next to the notes. The same very clear hand.",
-        'brush+aSculpture': "It's the only thing in here with dust on it. I think that's on purpose too.",
+        'brush+aSculpture': "I look for some dust to brush off. Dani was here first.",
         'hairpin+fBooth': "I'm within ten metres of a professional. I put the hairpin away.",
         'hairpin+fRope': "There's no lock on a velvet rope. That's what makes it so strong.",
         'lemon+fPopcorn': "Lemon popcorn. It's an experimental festival. Somebody would give it a prize.",
