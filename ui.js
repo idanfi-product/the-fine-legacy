@@ -38,8 +38,8 @@
         { done: f => f.journalRead, needs: (f, bag) => bag.includes('journal'), near: ['journal', 'oldMap', 'crate1948Spot'], room: 'yard', say: ['You are carrying a book you have not read.', 'The family journal says where Saba left his things.', 'Open the Family Journal in your bag.'] },
         { done: f => f.kilkennystreetVisited || f.kilkennyVisited, needs: f => f.journalRead, near: ['journal', 'oldMap'], room: 'studio', say: ['The journal names a place far to the south.', 'There is an old map in your bag, and it has a mark on it.', 'Open the Old Map and choose Johannesburg.'] },
         { done: f => f.kilkennyVisited, needs: f => f.journalRead && f.ironstonePlaced, near: ['kDoor', 'flatKey', 'basaltFigure'], room: 'kilkennystreet', say: ['You have a door key now. Which door was locked?', "The journal calls it his mother's key, and she lived at Kilkenny Court.", 'In Johannesburg, use the Flat Key on the Entrance.'] },
-        { done: f => f.hazelNoteFound, needs: f => f.kilkennyVisited, near: ['familyPhoto'], room: 'kilkenny', say: ['Something in the flat does not hang quite right.', 'Pictures on a wall can have things behind them.', 'Pull the Photograph.'] },
-        { done: f => f.blankPageFound, needs: f => f.kilkennyVisited, near: ['deskJhb', 'hazelNote'], room: 'kilkenny', say: ['Where would you keep a letter?', 'The drawer of the writing desk is open a crack.', 'Open the Writing Desk.'] },
+        { done: f => f.hazelNoteFound || f.planFound, needs: f => f.kilkennyVisited, near: ['familyPhoto'], room: 'kilkenny', say: ['Something in the flat does not hang quite right.', 'Pictures on a wall can have things behind them.', 'In the flat in Johannesburg, pull the Photograph.'] },
+        { done: f => f.blankPageFound, needs: f => f.kilkennyVisited, near: ['deskJhb', 'hazelNote'], room: 'kilkenny', say: ['Where would you keep a letter?', 'The drawer of the writing desk is open a crack.', 'In the flat in Johannesburg, open the Writing Desk.'] },
         { done: f => f.liliesleafOpen, needs: f => f.blankPageFound, near: ['blankPage', 'deskJhb', 'deskLampJhb', 'jhbBooks', 'hazelNote', 'lemon'], room: 'kilkenny', say: ["A blank page isn't always blank. Look at what Arthur liked to read.", 'Some inks only show when they get hot. Hazel nearly lost the curtains that way.', 'Use the Desk Lamp to switch it on. Then use the Blank Page on the Desk Lamp.'] },
         { done: f => f.liliesleafVisited, needs: f => f.liliesleafOpen, near: ['arthurLetter', 'taxi', 'cabDriver', 'oldMap'], room: 'kilkennystreet', say: ["Arthur's letter tells you where to go next.", 'It is not on the map, and it is too far to walk. Somebody down in the street knows the roads.', "Read Arthur's Letter. Then open the Taxi outside Kilkenny Court and say: Liliesleaf."] },
         { done: f => f.shedOpened, needs: f => f.liliesleafVisited, near: ['shedDoor', 'arthurLetter'], room: 'liliesleaf', say: ["The shed wants four numbers. Arthur's letter is about a year.", 'Which year did David and Arthur sail? It is painted on the crate at home.', 'Open the Shed Door. Turn the wheels to 1, 9, 4, 8, then choose Pull.'] },
@@ -81,7 +81,7 @@
         // Act IV
         { act: 4, done: f => f.daniVisited, needs: f => f.act3Complete, near: ['daniLetter', 'oldMap'], room: 'school', say: ["Dani's letter came from across the ocean.", 'New York is on your map.', 'Open the Old Map and choose New York.'] },
         { act: 4, done: f => f.fridgeRead || f.passFound, needs: f => f.daniVisited, near: ['aDani', 'aFridge', 'aRecords', 'aTurntable', 'fDoorkeeper'], room: 'dani', say: ['Your uncle Dani has a festival pass for you, and he wants you to look for it.', 'He left you one line in writing. There are a lot of notes in his kitchen.', "In Dani's apartment, look at the Fridge until you find his own note."] },
-        { act: 4, done: f => f.passFound, needs: f => f.fridgeRead, near: ['aDani', 'aFridge', 'aRecords', 'aTurntable', 'fDoorkeeper'], room: 'dani', say: ["The pass is filed under what was always on Saba's sleeves.", 'Ask Dani about Saba David, and listen for what he left on everybody he hugged.', "In Dani's apartment, use the Record Shelf and choose 'Dust on My Sleeves'."] },
+        { act: 4, done: f => f.passFound, needs: f => f.fridgeRead, near: ['aDani', 'aFridge', 'aRecords', 'aTurntable', 'fDoorkeeper'], room: 'dani', say: ["The pass is filed under what Saba left on everybody he hugged.", 'Ask Dani about Saba David, and listen for what you wore home afterwards.', "In Dani's apartment, use the Record Shelf and choose 'Dust on My Sleeves'."] },
         { act: 4, done: f => f.festivalVisited, needs: f => f.passFound, near: ['guestPass', 'aDoor'], room: 'dani', say: ['You have a pass. Where does it let you in?', "The film festival is a subway ride from Dani's front door.", "Open Dani's Front Door and choose the film festival."] },
         { act: 4, done: f => f.passShown, needs: f => f.passFound && f.festivalVisited, near: ['guestPass', 'fDoorkeeper', 'fRope', 'fCurtain'], room: 'festival', say: ['Somebody at the festival decides who gets past the rope.', 'The doorkeeper asked to see a pass, and you have one.', 'At the festival, give the Festival Pass to the Doorkeeper.'] },
         { act: 4, done: f => f.reelTaken, needs: f => f.passShown, near: ['fPopcorn', 'fReel', 'fDoorkeeper', 'fSnacks'], room: 'festival', say: ['The film came in a round tin, and somebody at the festival tidied it away.', 'The popcorn stand wobbles. What is it standing on?', 'At the festival, pick up the Popcorn Machine Leg.'] },
@@ -839,10 +839,11 @@
 
         let known = null; // what was in the bag last time it was drawn
         function inventoryDrawn() {
-            if (known && started) engine.inventory.forEach((id, i) => {
+            if (known && started) engine.inventory.forEach(id => {
                 if (known.has(id)) return;
-                grid.children[i].classList.add('fresh');
-                grid.children[i].scrollIntoView({ block: 'nearest' });
+                const slot = grid.querySelector(`[data-item="${id}"]`);
+                slot.classList.add('fresh');
+                slot.scrollIntoView({ block: 'nearest' });
             });
             known = new Set(engine.inventory);
             updateArrows();

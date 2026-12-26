@@ -200,7 +200,7 @@
         act3Complete: false,    // New York and Boston open
 
         // ACT IV: THE AMERICAN PASSAGE
-        fridgeRead: false,      // Dani: the pass is filed under what was on Saba's sleeves
+        fridgeRead: false,      // Dani: the pass is filed under what Saba left on everybody he hugged
         passFound: false,       // Dani: 'Dust on My Sleeves'; the festival opens
         passShown: false,       // Festival: the doorkeeper has seen the pass
         reelTaken: false,       // Festival: round tin from under the popcorn machine
@@ -983,10 +983,10 @@
                         'Look at': () => flags.starPlaced
                             ? 'The basalt figure holds up the stone, and the stone holds up the star. Nobody in this family carries anything alone.'
                             : flags.ironstonePlaced
-                            ? 'The basalt figure holds the ironstone high above its head. It looks finished at last.'
+                            ? 'The basalt figure holds the ironstone high above its head, as if it had only gone out for a minute.'
                             : 'A squat basalt figure with both arms raised over its head, holding up nothing.',
                         'Pick up': 'Solid basalt, from the fields around here. Not a chance.',
-                        'Use': () => flags.ironstonePlaced ? 'It already holds the stone.' : 'Its hands are empty.',
+                        'Use': () => flags.starPlaced ? 'It has everything it needs.' : flags.ironstonePlaced ? 'It already holds the stone.' : 'Its hands are empty.',
                         'Push': 'It does not budge.'
                     },
                     onItem: {
@@ -2035,7 +2035,7 @@
                     x: 262, y: 50, w: 96, h: 74, walkTo: { x: 390, y: 288 }, defaultVerb: 'Look at',
                     verbs: {
                         'Look at': "The London side of the family. Nobody is smiling, but the little one is clearly about to.",
-                        'Pull': 'After Johannesburg I check behind every picture. Wallpaper.', 'Pick up': 'After Johannesburg I check behind every picture. Wallpaper.'
+                        'Pull': () => flags.hazelNoteFound ? 'After Johannesburg I check behind every picture. Wallpaper.' : 'I look behind it. Wallpaper.', 'Pick up': () => flags.hazelNoteFound ? 'After Johannesburg I check behind every picture. Wallpaper.' : 'I look behind it. Wallpaper.'
                     }
                 },
                 {
@@ -2051,7 +2051,7 @@
                     id: 'homeMirror', name: 'Mirror',
                     x: 34, y: 58, w: 88, h: 120, walkTo: { x: 138, y: 290 }, defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': "I look like someone who's been to four countries in one jacket. Behind me, the clock on the mantelpiece runs backwards.",
+                        'Look at': "I look like someone who's going round the world in one jacket. Behind me, the clock on the mantelpiece has stopped to look.",
                         'Use': 'I fix my hair. It unfixes itself.'
                     },
                     onItem: {
@@ -2480,6 +2480,16 @@
             fx: {},
             hotspots: [
                 {
+                    id: 'sStop', name: 'Shuttle Stop',
+                    x: 200, y: 212, w: 20, h: 90, also: { x: 187, y: 212, w: 46, h: 44 }, walkTo: { x: 226, y: 304 }, defaultVerb: 'Use',
+                    verbs: {
+                        'Look at': "An iron post with a small worn plate: 'SCHOOL SHUTTLE'. I must have leaned on this post a thousand times.",
+                        'Use': () => waitForShuttle(), 'Talk to': 'It never did answer. It was always early in the morning.',
+                        'Push': 'Solid iron. It has survived forty years of schoolbags.', 'Pull': 'It stays. It has a job to do.'
+                    },
+                    onItem: { timetable: () => waitForShuttle() }
+                },
+                {
                     id: 'sSaddle', name: 'Bicycle Saddle', gone: () => flags.saddleTaken,
                     x: 124, y: 284, w: 34, h: 18, walkTo: { x: 164, y: 297 }, defaultVerb: 'Look at',
                     verbs: {
@@ -2510,16 +2520,6 @@
                         flatKey: 'That one is for Johannesburg. It has come a long way to not fit.',
                         lastLetter: "'Down the steps, to the room under the house.' This is it."
                     }
-                },
-                {
-                    id: 'sStop', name: 'Shuttle Stop',
-                    x: 200, y: 268, w: 20, h: 34, walkTo: { x: 226, y: 304 }, defaultVerb: 'Use',
-                    verbs: {
-                        'Look at': "An iron post with a small worn plate: 'SCHOOL SHUTTLE'. I must have leaned on this post a thousand times.",
-                        'Use': () => waitForShuttle(), 'Talk to': 'It never did answer. It was always early in the morning.',
-                        'Push': 'Solid iron. It has survived forty years of schoolbags.', 'Pull': 'It stays. It has a job to do.'
-                    },
-                    onItem: { timetable: () => waitForShuttle() }
                 },
                 {
                     id: 'sWindows', name: 'Souterrain Windows',
@@ -2793,7 +2793,7 @@
                 {
                     id: 'nTimetable', name: 'School Shuttle Timetable', gone: () => flags.timetableTaken,
                     x: 184, y: 137, w: 28, h: 32, walkTo: { x: 252, y: 290 }, lean: true, defaultVerb: 'Pick up',
-                    verbs: { 'Look at': "A sheet of paper on a nail: 'SCHOOL SHUTTLE'. The nail has outlived three wallpapers.", 'Pick up': () => takeTimetable(), 'Pull': () => takeTimetable() }
+                    verbs: { 'Look at': "A sheet of paper on a nail: 'SCHOOL SHUTTLE'. The nail has outlived everything else in here.", 'Pick up': () => takeTimetable(), 'Pull': () => takeTimetable() }
                 },
                 {
                     id: 'nFloppy', name: "Floppy Disk",
@@ -3549,7 +3549,7 @@
                     x: 206, y: 132, w: 54, h: 32, walkTo: { x: 262, y: 318 }, defaultVerb: 'Look at',
                     verbs: {
                         'Look at': "A bag that has been to a great many meetings, and never once enjoyed itself.",
-                        'Open': "One paper clip, and a very old toffee. I leave them together.",
+                        'Open': () => { turns.clip = 1; return "One paper clip, and a very old toffee. I leave them together."; },
                         'Pick up': "It's lighter than it looks. All the worry has gone out of it."
                     }
                 },
@@ -3613,7 +3613,7 @@
                     x: 506, y: 205, w: 54, h: 16, walkTo: { x: 556, y: 322 }, defaultVerb: 'Look at',
                     verbs: {
                         'Look at': "A flat black case with two little number locks. Very official.",
-                        'Open': "I try 000. It opens. Inside there's another paper clip. They must be breeding.",
+                        'Open': () => turns.clip ? "I try 000. It opens. Inside there's another paper clip. They must be breeding." : "I try 000. It opens. Inside there's one paper clip. It must have been a very important one.",
                         'Pick up': "Something slides from one end to the other. Something very small."
                     }
                 },
@@ -4037,6 +4037,7 @@
                     onItem: {
                         tools: () => { sayLines([['reut', "Oh, the good tools! No, not on my lock. I've tried tools. It just gets offended."]]); },
                         starChart: () => { sayLines([['reut', "So that's your day, all joined up. Look at those arms! That's you, trying to carry the shopping in one go."]]); },
+                        stoneStar: () => { sayLines([['reut', "Oh, that's beautiful. But it isn't for me. Look at the back. Whose hands are full?"]]); },
                         birthdayCard: () => { sayLines([['reut', "One card, and off he goes round the world. Next year I'm giving you socks."]]); }
                     }
                 },
@@ -4207,7 +4208,9 @@
                 },
                 {
                     id: 'mWindow', name: 'The Window', far: true,
-                    x: 270, y: 124, w: 74, h: 80, walkTo: { x: 330, y: 300 }, defaultVerb: 'Look at',
+                    x: 270, y: 124, w: 74, h: 80, defaultVerb: 'Look at',
+                    // Once he has found the right stone, he goes back to it
+                    get walkTo() { return flags.windowStar ? { x: 450, y: 325 } : { x: 330, y: 300 }; },
                     verbs: {
                         'Look at': () => lookThroughWindow(),
                         'Open': "It has been open since 1986.", 'Close': "I wouldn't dare.", 'Use': () => lookThroughWindow(),
@@ -4283,6 +4286,11 @@
             perspective: { minY: 300, maxY: 352, minScale: 1.12, maxScale: 1.34 },
             fx: {},
             hotspots: [
+                {
+                    id: 'eBus', name: 'Bus Stop',
+                    x: 0, y: 246, w: 38, h: 104, walkTo: { x: 34, y: 326 }, defaultVerb: 'Use',
+                    verbs: { 'Look at': 'The bus north. Four hours of desert and one very good coffee.', 'Use': () => takeBus(), 'Open': () => takeBus() }
+                },
                 {
                     id: 'eWhistle', name: 'Whistle', gone: () => flags.whistleTaken,
                     x: 163, y: 172, w: 19, h: 34, walkTo: { x: 178, y: 312 }, lean: true, defaultVerb: 'Pick up',
@@ -4426,11 +4434,6 @@
                         'Pick up': "There's going to be sand in this bag until I'm fifty.",
                         'Use': "I write 'NOAM WAS HERE'. A wave comes up and corrects it."
                     }
-                },
-                {
-                    id: 'eBus', name: 'Bus Stop',
-                    x: 0, y: 246, w: 38, h: 104, walkTo: { x: 34, y: 326 }, defaultVerb: 'Use',
-                    verbs: { 'Look at': 'The bus north. Four hours of desert and one very good coffee.', 'Use': () => takeBus(), 'Open': () => takeBus() }
                 }
             ],
             exits: []
@@ -5446,6 +5449,8 @@
         'brush+rWindows': "I clean one corner of the glass. Now I can see a very tidy shelf, and Reut can see me looking.",
         'whistle+rReut': "I blow the whistle, very softly. 'I'm right here,' says Reut.",
         'starChart+mSky': "I hold the chart up against the sky. It's all there. It's just that nobody up there has drawn the lines.",
+        'starChart+mMilky': "I hold the chart up against the sky. It's all there. It's just that nobody up there has drawn the lines.",
+        'brassPart+oScope': "The teeth don't fit anything up here. But something in this room wants teeth. I can hear it.",
         'starChart+mWindow': "I hold the chart next to the window. One dot on the paper. In the window there's room for exactly one.",
         'glasses+mSky': "With his glasses on there are more stars, and all of them have a small friend.",
         'glasses+mWindow': "I put on his glasses to look through his window. It seems only polite.",
@@ -5733,7 +5738,7 @@
     }
 
     function openDesk() {
-        if (flags.blankPageFound) return 'Only a dried-up lemon left in there. Odd thing to keep in a desk.';
+        if (flags.blankPageFound) return 'A few envelopes, a red tin, and a dried-up lemon. Odd thing to keep in a desk.';
         flags.blankPageFound = true;
         addItem('blankPage');
         return "In the drawer: a dried-up lemon, and an envelope marked 'David. From Arthur.' The page inside is completely blank.";
@@ -5993,7 +5998,7 @@
         ],
         rishpon: [
             [null, "My wife, Reut. I've been halfway round the world today, and this is my favourite stop."],
-            ['reut', "There he is! Other people get a cake on their birthday. You had to get four countries."],
+            ['reut', "There he is! Other people get a cake on their birthday. You had to get the whole world."],
             ['reut', "Come here. You've got dust on your sleeves. It suits you."]
         ],
         ramon: [
@@ -6509,12 +6514,13 @@
         const places = [
             { text: "Dani's apartment.", id: 'dani', open: true },
             { text: 'The experimental film festival.', id: 'festival', open: true },
-            { text: 'Scarsdale, Wynmore Road.', id: 'scarsdale', open: true },
-            { text: "Boston, Poppy's house.", id: 'porch', open: flags.act3Complete }
+            { text: 'Scarsdale, our old house on Wynmore Road.', id: 'scarsdale', open: true },
+            { text: "Boston, Poppy's house.", id: 'porch', open: flags.act3Complete },
+            { text: 'The airport. Jerusalem.', id: 'jerusalem', open: flags.act4Complete }
         ].filter(p => p.open && p.id !== here);
         say('Where to?');
         showChoices([
-            ...places.map(p => ({ text: p.text, pick: () => enterRoom(p.id) })),
+            ...places.map(p => ({ text: p.text, pick: () => p.id === 'jerusalem' ? showMap() : enterRoom(p.id) })),
             { text: 'Stay here.', pick: () => say('One more minute.') }
         ]);
         return null;
@@ -6536,7 +6542,11 @@
         else if (!flags.reelGiven) opts.push({ text: 'What do they need at the festival?', pick: () => sayLines([
             ['dani', "My closing film. It's an old one, of all of us, and I've restored the picture. Then somebody over there put the reel away a little too well."],
             ['dani', flags.cassetteTaken ? "And you have the sound. A picture shows you a face. It's the sound that tells you who else is in the room."
-                : "And it needs its sound. People forgive a bad picture. Nobody forgives bad sound. Now, who in this family used to record everything?"]
+                : "And it needs its sound. People forgive a bad picture. Nobody forgives bad sound. Now, who in this family used to record everything?"],
+            ...(flags.cassetteTaken ? [] : [[null, "That would be me."], ['dani', "Then it's wherever you left it. How old were you? Start there."]])
+        ], daniMenu) });
+        if (flags.scarsdaleVisited && !flags.reelGiven) opts.push({ text: 'Who has the key to the study in Scarsdale?', pick: () => sayLines([
+            ['dani', "The man at the rope, at the festival. He'll give it to whoever brings him my film. With the sound, please."]
         ], daniMenu) });
         opts.push({ text: 'So this festival is all yours?', pick: () => sayLines([
             ['dani', "I started it in 2010, and I still choose the films. The experimental kind, where you have to do some of the work yourself."],
@@ -6555,7 +6565,7 @@
         const seen = turns.fridge || 0;
         if (!flags.fridgeRead && seen < 2) { turns.fridge = seen + 1; return seen ? "The next one says: 'You HAVE mustard.' There are more under that." : "Notes, all over it. The top one says: 'Buy mustard.'"; }
         flags.fridgeRead = true;
-        return "One line, in a very clear hand: 'Your pass is filed under what was always on your grandfather's sleeves. Dani.'";
+        return "One line, in a very clear hand: 'Your pass is filed under what my father left on everybody he hugged. Dani.'";
     }
 
     const RECORDS = [
@@ -6662,7 +6672,7 @@
     // --- Scarsdale ---
     function readMail() {
         flags.mailRead = true;
-        return "One card, in family handwriting: 'School things are in the study, in the box with the picture of what stopped here every morning. The door is open. It sticks.'";
+        return "One card, in family handwriting: 'School things are in the study, in the box with the picture of what stopped here every morning. The front door is open. It sticks.'";
     }
 
     function scarsdaleHall() {
@@ -6735,8 +6745,13 @@
     function poppyMenu() {
         const opts = [];
         if (!flags.chartJoined) opts.push({ text: 'Which papers do you need?', pick: () => sayLines([
-            ['poppy', "Four. One for every time somebody in this story had to pack a bag."],
-            ['poppy', "If it has a place and a night in it, I want it on my chart. I'll do the pencil work."]
+            ...(laidCount() ? [['poppy', !flags.laidPlan ? "I still don't know how it began. Somebody had to leave before they could arrive."
+                : !flags.laidNotes ? "There's nothing on my chart between Africa and the rest of you. How did you all get across?"
+                : !flags.laidScript ? "It's very empty over Holland. And you lived there. Were you quiet as a boy? I don't believe it."
+                : "Only America now. Where did you go to school, when you lived over here?"]] : [
+                ['poppy', "Four. One for every time somebody in this story had to pack a bag."],
+                ['poppy', "If it has a place and a night in it, I want it on my chart. I'll do the pencil work."]
+            ])
         ], poppyMenu) });
         opts.push({ text: 'Why stars?', pick: () => sayLines([
             ['poppy', "Because everybody in this story keeps moving. If you want to find your way, you need one thing that doesn't."],
@@ -6886,7 +6901,7 @@
             ['reut', 'Your grandfather built it into the wall, with gears from an old tractor. Three dials. I can fix anything, and that thing just looks at me.'],
             ['reut', "But today you've been everywhere he ever was. So go on, impress me."]
         ], reutMenu) });
-        else opts.push({ text: 'What is this brass part for?', pick: () => sayLines([
+        else if (engine.inventory.includes('brassPart')) opts.push({ text: 'What is this brass part for?', pick: () => sayLines([
             ['reut', "Those teeth? No idea. But he once told me he'd made a door with no handle, for a place with no roof. I thought it was a riddle. With him it was usually a door."]
         ], reutMenu) });
         opts.push({ text: 'Why a container?', pick: () => sayLines([['reut', "Your grandfather told me his whole life came in one crate. So I got a bigger crate."]], reutMenu) });
@@ -7013,6 +7028,7 @@
     function lookThroughWindow() {
         const x = windowStarX();
         if (x > 276 && x < 338) return standAt('right');
+        if (flags.windowStar) return "From here it's only a hole. From the worn stone it's a window.";
         return "The crater, going down into the dark, and a piece of sky with nothing in it. From here, anyway.";
     }
 
@@ -7103,6 +7119,7 @@
     function placeStar() {
         if (!flags.ironstonePlaced) return 'Its hands are empty.';
         flags.starPlaced = true;
+        engine.ending = true; // no stray click walks into it, until the credits are over
         removeItem('stoneStar');
         sayLines([
             [null, "There's a small hollow in the top of the ironstone. I never noticed it. Nobody would, unless they had the piece that goes in it."],
@@ -7871,6 +7888,7 @@
     }
 
     function loadRoom(roomId, customSpawn = null) {
+        engine.ending = false; // a loaded game starts with free hands
         const room = ROOMS[roomId];
         if (!room) return;
         engine.currentRoomId = roomId;
@@ -8803,7 +8821,7 @@
         sayLines([
             [null, "I think I'll stay a while. There's a lot of dust in here, and I'd like some on my sleeves."],
             [null, "And then home, to Reut. I've got rather a lot to tell her."]
-        ]);
+        ], () => { engine.ending = false; });
     }
 
     function updateCredits(dt) {
@@ -9359,7 +9377,7 @@
     // 10. POINT-AND-CLICK, VERBS & INVENTORY
     // =========================================================================
     canvas.addEventListener('click', (e) => {
-        if (engine.editMode || engine.modalOpen) return;
+        if (engine.editMode || engine.modalOpen || engine.ending) return;
         ui.hideSpots();
         const pt = getCanvasLogicalPos(e);
         const spot = findHotspotAt(pt);
@@ -9535,7 +9553,7 @@
     }
 
     function onInventoryClick(itemId) {
-        if (engine.modalOpen || engine.editMode) return;
+        if (engine.modalOpen || engine.editMode || engine.ending) return;
         if (engine.selectedSpot) {
             say(refuseSpots(engine.selectedSpot));
             clearSelection();
@@ -9552,6 +9570,8 @@
             return;
         }
         const verb = engine.selectedVerb;
+        // The map and the birthday card open at the first click; the verbs still use them on things.
+        if (!verb && ['oldMap', 'birthdayCard'].includes(itemId)) { runItemVerb(itemId, 'Open'); return; }
         if (!verb || verb === 'Use' || verb === 'Give') {
             // Select item: "Use [Item] on ..." / "Give [Item] to ..."
             engine.selectedItem = itemId;
@@ -10022,21 +10042,37 @@
         if (img.naturalWidth) paint(); else img.addEventListener('load', paint, { once: true });
     }
 
+    // What has done its work goes to the end of the bag; the map is always first.
+    const USED_UP = {
+        satchel: f => f.journalRead, birthdayCard: f => f.act1Complete, journal: f => f.act1Complete, hoistKey: f => f.crateOpened, ironBar: f => f.crateOpened,
+        flatKey: f => f.kilkennyVisited, hazelNote: f => f.planFound, blankPage: f => f.liliesleafOpen, lemon: f => f.liliesleafOpen, arthurLetter: f => f.shedOpened,
+        hairpin: f => f.act1Complete, trowel: f => f.planFound, brush: f => f.act1Complete, escapePlan: f => f.laidPlan, transitNotes: f => f.laidNotes, ticket: f => f.museumOpen,
+        glasses: f => f.shelfRead, collar: f => f.familyProven, lastLetter: f => f.streetVisited, sandGlobe: f => f.passageComplete, timetable: f => f.schoolOpen,
+        script: f => f.laidScript, daniLetter: f => f.poppyVisited, guestPass: f => f.passShown, contacts: f => f.studyVisited, badge: () => true, yearbook: f => f.laidYearbook,
+        starChart: f => f.cabinetOpen, whistle: f => f.lensFound
+    };
+    function bagOrder() {
+        const rank = id => id === 'oldMap' ? 0 : USED_UP[id] && USED_UP[id](flags) ? 2 : 1;
+        return engine.inventory.map((id, i) => [rank(id), i, id]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
+    }
+
     function renderInventory() {
         const grid = document.getElementById('inventory-grid');
         if (!grid) return;
         engine.hoveredItem = null; // the slot under the mouse is replaced and can't report it
         grid.innerHTML = '';
         // Two rows; further rows scroll.
-        const slots = Math.max(10, Math.ceil(engine.inventory.length / 5) * 5);
+        const bag = bagOrder();
+        const slots = Math.max(10, Math.ceil(bag.length / 5) * 5);
         for (let i = 0; i < slots; i++) {
-            const id = engine.inventory[i];
+            const id = bag[i];
             const slot = document.createElement(id ? 'button' : 'div');
             slot.className = 'inv-slot';
             if (id) {
                 const item = ITEMS[id];
                 slot.classList.add('filled');
                 if (engine.selectedItem === id) slot.classList.add('selected');
+                slot.dataset.item = id;
                 slot.setAttribute('aria-label', item.name); // the sentence line shows it
 
                 const c = document.createElement('canvas');
@@ -10291,7 +10327,7 @@
         showPaper(`
             <div class="bday-front">THE WAY OUT</div>
             <p data-by="narrator"><em>In Arthur's hand:</em> Go at night. Travel light. Wear something nobody will question. I have painted costumes for a whole theatre. I will think of something.</p>
-            <p data-by="narrator"><em>In Saba David's:</em> Over the border, then north, then <strong>London</strong>. Go to the family's house first. They will feed you before they ask you anything.</p>
+            <p data-by="narrator"><em>In Saba David's:</em> Over the border, then north, then London. Go to the family's house first. They will feed you before they ask you anything.</p>
             <p data-by="narrator"><em>And at the bottom, David again:</em> What I can't keep at home I have left at the Museum, under our name. If I never get to fetch it, somebody in the family will.</p>
         `, 'Fold the plan', flags.act1Complete ? null : showActComplete);
     }
@@ -10312,7 +10348,7 @@
             <p data-by="narrator"><em>To whichever one of you it is,</em></p>
             <p data-by="narrator">If you are reading this you looked under the stamp, so you are one of us. If you went to Egypt first, you are <strong>definitely</strong> one of us.</p>
             <p data-by="narrator">I left Johannesburg with one stone, and I have been leaving pieces of the story behind me ever since. A thing like that is too heavy to carry alone.</p>
-            <p data-by="narrator">The next piece isn't mine. It belongs to your side of the family. Go to <strong>Amsterdam</strong>, to <strong>Van Bree Straat</strong>, down the steps, to the room under the house.</p>
+            <p data-by="narrator">The next piece isn't mine. It belongs to your side of the family. Go to Amsterdam, to Van Bree Straat, down the steps, to the room under the house.</p>
             <p data-by="narrator">Keep going.</p>
             <p class="bday-sign" data-by="narrator">Saba David</p>
         `, 'Fold the letter', flags.passageComplete ? null : showPassageComplete);
@@ -10356,9 +10392,9 @@
         showPaper(`
             <div class="bday-front">FOR JOHN PROCTOR</div>
             <p data-by="narrator">If the curtain opened, you got the lights right. I never doubted it.</p>
-            <p data-by="narrator">Now come to <strong>New York</strong>. I am closing the experimental film festival with an old film of all of us. I have restored the picture. The sound I don't have. Somebody in this family used to record <strong>everything</strong>, and it wasn't me.</p>
+            <p data-by="narrator">Now come to New York. I am closing the experimental film festival with an old film of all of us. I have restored the picture. The sound I don't have. Somebody in this family used to record <strong>everything</strong>, and it wasn't me.</p>
             <p data-by="narrator">There is a pass for you at my place. I am my father's son, so you will have to look for it.</p>
-            <p data-by="narrator">And after that, <strong>Boston</strong>. Aunt Poppy has the charts out on the table already.</p>
+            <p data-by="narrator">And after that, Boston. Aunt Poppy has the charts out on the table already.</p>
             <p class="bday-sign" data-by="narrator">Bring the script. I want to read that last page again.<br>Your uncle, Dani</p>
         `, 'Fold the letter', flags.act3Complete ? null : () => {
             flags.act3Complete = true;
@@ -11625,6 +11661,6 @@
     }
 })();
 </script>
-<script src="ui.js?v=1253"></script>
+<script src="ui.js?v=1254"></script>
 </body>
 </html>
