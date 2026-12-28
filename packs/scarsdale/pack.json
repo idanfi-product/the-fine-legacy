@@ -1,0 +1,10 @@
+{
+  "version": "1",
+  "namespace": "scarsdale",
+  "resources": {
+    "background": {
+      "type": "background",
+      "image": "../../assets/scarsdale-2.webp"
+    }
+  }
+}

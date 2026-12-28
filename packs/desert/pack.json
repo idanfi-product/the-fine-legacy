@@ -1,0 +1,10 @@
+{
+  "version": "1",
+  "namespace": "desert",
+  "resources": {
+    "background": {
+      "type": "background",
+      "image": "../../assets/desert.webp"
+    }
+  }
+}

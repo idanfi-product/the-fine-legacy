@@ -1,0 +1,10 @@
+{
+  "version": "1",
+  "namespace": "shop",
+  "resources": {
+    "background": {
+      "type": "background",
+      "image": "../../assets/amsterdam-shop.jpg"
+    }
+  }
+}

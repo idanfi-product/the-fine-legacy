@@ -1,0 +1,211 @@
+{
+  "metadata": {
+    "format": {
+      "version": "1"
+    },
+    "scene": {
+      "id": "scarsdale",
+      "name": "Scarsdale - Wynmore Road"
+    }
+  },
+  "packs": {
+    "manifests": [
+      "packs/fine/pack.json",
+      "packs/scarsdale/pack.json"
+    ]
+  },
+  "layers": {
+    "art": {
+      "resource": "scarsdale:background",
+      "area": {
+        "x": 0,
+        "y": 0,
+        "width": 32,
+        "height": 18
+      }
+    }
+  },
+  "camera": {
+    "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 32,
+      "height": 18
+    },
+    "view": {
+      "location": [
+        16,
+        9
+      ],
+      "verticalTiles": 18
+    }
+  },
+  "spawnPoints": {
+    "start": {
+      "location": [
+        23.5,
+        16.1
+      ],
+      "facing": "w",
+      "default": true
+    }
+  },
+  "entities": {
+    "floor_north": {
+      "name": "Floor edge, north",
+      "location": [
+        16.0,
+        7.05
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            32.0,
+            14.1
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "floor_south": {
+      "name": "Floor edge, south",
+      "location": [
+        16.0,
+        17.6
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            32.0,
+            1.0
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "floor_west": {
+      "name": "Floor edge, west",
+      "location": [
+        -8.8,
+        9.0
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            20.0,
+            20.0
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "floor_east": {
+      "name": "Floor edge, east",
+      "location": [
+        41.1,
+        9.0
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            20.0,
+            20.0
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "tree_left": {
+      "name": "Roots, left",
+      "location": [
+        2.9,
+        13.7
+      ],
+      "sprite": {
+        "resource": "fine:blocker",
+        "scale": [
+          5.8,
+          1.2
+        ]
+      },
+      "collision": {
+        "shape": {
+          "box": [
+            5.8,
+            1.2
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "tree_right": {
+      "name": "Roots, right",
+      "location": [
+        30.0,
+        13.9
+      ],
+      "sprite": {
+        "resource": "fine:blocker",
+        "scale": [
+          4.0,
+          1.6
+        ]
+      },
+      "collision": {
+        "shape": {
+          "box": [
+            4.0,
+            1.6
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "mailbox": {
+      "name": "Mailbox post",
+      "location": [
+        18.15,
+        16.7
+      ],
+      "sprite": {
+        "resource": "fine:blocker",
+        "scale": [
+          0.7,
+          0.3
+        ]
+      },
+      "collision": {
+        "shape": {
+          "box": [
+            0.7,
+            0.3
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "bus_sign": {
+      "name": "Bus sign post",
+      "location": [
+        8.75,
+        16.65
+      ],
+      "sprite": {
+        "resource": "fine:blocker",
+        "scale": [
+          0.6,
+          0.3
+        ]
+      },
+      "collision": {
+        "shape": {
+          "box": [
+            0.6,
+            0.3
+          ]
+        },
+        "group": "obstacle"
+      }
+    }
+  }
+}

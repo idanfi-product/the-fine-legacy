@@ -1,0 +1,267 @@
+{
+  "version": "1",
+  "namespace": "fine",
+  "resources": {
+    "courtyard": {
+      "type": "background",
+      "image": "../../assets/courtyard-bare.webp"
+    },
+    "crate": {
+      "type": "static",
+      "image": "../../assets/crate-clean.png",
+      "anchor": [
+        0.5,
+        0.706
+      ]
+    },
+    "figure": {
+      "type": "static",
+      "image": "../../assets/figure.png",
+      "anchor": [
+        0.5,
+        0.9423
+      ]
+    },
+    "figure-whole": {
+      "type": "static",
+      "image": "../../assets/figure-whole.png",
+      "anchor": [
+        0.5,
+        0.9423
+      ]
+    },
+    "blocker": {
+      "type": "static",
+      "image": "../../assets/blocker.png",
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "hero": {
+      "type": "animation",
+      "image": "../../assets/hero-sheet-2.png",
+      "frame": [
+        165,
+        300
+      ],
+      "fps": 10,
+      "animations": {
+        "idle_e": {
+          "frames": [
+            [
+              0,
+              0
+            ]
+          ],
+          "loop": true
+        },
+        "walk_e": {
+          "frames": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              10
+            ]
+          ],
+          "loop": true
+        },
+        "reach_e": {
+          "frames": [
+            [
+              0,
+              2
+            ]
+          ],
+          "loop": true
+        },
+        "talk_e": {
+          "frames": [
+            [
+              0,
+              11
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              12
+            ],
+            [
+              0,
+              12
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              11
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "loop": true
+        },
+        "blink_e": {
+          "frames": [
+            [
+              0,
+              13
+            ]
+          ],
+          "loop": true
+        },
+        "idle_w": {
+          "frames": [
+            [
+              1,
+              0
+            ]
+          ],
+          "loop": true
+        },
+        "walk_w": {
+          "frames": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              1,
+              9
+            ],
+            [
+              1,
+              10
+            ]
+          ],
+          "loop": true
+        },
+        "reach_w": {
+          "frames": [
+            [
+              1,
+              2
+            ]
+          ],
+          "loop": true
+        },
+        "talk_w": {
+          "frames": [
+            [
+              1,
+              11
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              12
+            ],
+            [
+              1,
+              12
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              11
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "loop": true
+        },
+        "blink_w": {
+          "frames": [
+            [
+              1,
+              13
+            ]
+          ],
+          "loop": true
+        }
+      },
+      "anchor": [
+        0.5,
+        0.965
+      ]
+    },
+    "crate-open": {
+      "type": "static",
+      "image": "../../assets/yard-crate-open.png",
+      "anchor": [
+        0.5,
+        0.7678
+      ]
+    }
+  }
+}

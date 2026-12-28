@@ -1,0 +1,119 @@
+{
+  "metadata": {
+    "format": {
+      "version": "1"
+    },
+    "scene": {
+      "id": "kilkennystreet",
+      "name": "Johannesburg - Outside Kilkenny Court"
+    }
+  },
+  "packs": {
+    "manifests": [
+      "packs/fine/pack.json",
+      "packs/kilkennystreet/pack.json"
+    ]
+  },
+  "layers": {
+    "art": {
+      "resource": "kilkennystreet:background",
+      "area": {
+        "x": 0,
+        "y": 0,
+        "width": 32,
+        "height": 18
+      }
+    }
+  },
+  "camera": {
+    "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 32,
+      "height": 18
+    },
+    "view": {
+      "location": [
+        16,
+        9
+      ],
+      "verticalTiles": 18
+    }
+  },
+  "spawnPoints": {
+    "start": {
+      "location": [
+        26.5,
+        17.1
+      ],
+      "facing": "w",
+      "default": true
+    }
+  },
+  "entities": {
+    "floor_north": {
+      "name": "Floor edge, north",
+      "location": [
+        16.0,
+        8.15
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            32.0,
+            16.3
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "floor_south": {
+      "name": "Floor edge, south",
+      "location": [
+        16.0,
+        18.25
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            32.0,
+            1.0
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "floor_west": {
+      "name": "Floor edge, west",
+      "location": [
+        -8.8,
+        9.0
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            20.0,
+            20.0
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "floor_east": {
+      "name": "Floor edge, east",
+      "location": [
+        41.2,
+        9.0
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            20.0,
+            20.0
+          ]
+        },
+        "group": "obstacle"
+      }
+    }
+  }
+}

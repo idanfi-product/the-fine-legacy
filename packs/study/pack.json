@@ -1,0 +1,10 @@
+{
+  "version": "1",
+  "namespace": "study",
+  "resources": {
+    "background": {
+      "type": "background",
+      "image": "../../assets/study.webp"
+    }
+  }
+}

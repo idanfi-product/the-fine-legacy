@@ -1,0 +1,10 @@
+{
+  "version": "1",
+  "namespace": "court",
+  "resources": {
+    "background": {
+      "type": "background",
+      "image": "../../assets/court.webp"
+    }
+  }
+}

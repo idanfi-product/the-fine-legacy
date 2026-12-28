@@ -1,0 +1,10 @@
+{
+  "version": "1",
+  "namespace": "underground",
+  "resources": {
+    "background": {
+      "type": "background",
+      "image": "../../assets/underground.webp"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "version": "1",
+  "namespace": "liliesleaf",
+  "resources": {
+    "background": {
+      "type": "background",
+      "image": "../../assets/liliesleaf-2.webp"
+    }
+  }
+}

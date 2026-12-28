@@ -1,0 +1,10 @@
+{
+  "version": "1",
+  "namespace": "bezalel",
+  "resources": {
+    "background": {
+      "type": "background",
+      "image": "../../assets/bezalel-inside.webp"
+    }
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "metadata": {
+    "format": {
+      "version": "1"
+    },
+    "scene": {
+      "id": "club",
+      "name": "New York - The Iron Lily Jazz Club"
+    }
+  },
+  "packs": {
+    "manifests": [
+      "packs/fine/pack.json",
+      "packs/club/pack.json"
+    ]
+  },
+  "layers": {
+    "art": {
+      "resource": "club:background",
+      "area": {
+        "x": 0,
+        "y": 0,
+        "width": 32,
+        "height": 18
+      }
+    }
+  },
+  "camera": {
+    "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 32,
+      "height": 18
+    },
+    "view": {
+      "location": [
+        16,
+        9
+      ],
+      "verticalTiles": 18
+    }
+  },
+  "spawnPoints": {
+    "start": {
+      "location": [
+        19.1,
+        14.2
+      ],
+      "facing": "e",
+      "default": true
+    }
+  },
+  "entities": {
+    "floor_north": {
+      "name": "Floor edge, north",
+      "location": [
+        16,
+        6.55
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            32,
+            13.1
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "floor_south": {
+      "name": "Floor edge, south",
+      "location": [
+        16,
+        17.5
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            32,
+            1
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "floor_west": {
+      "name": "Floor edge, west",
+      "location": [
+        3.7,
+        9
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            9.4,
+            20
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "floor_east": {
+      "name": "Floor edge, east",
+      "location": [
+        30.65,
+        9
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            4.7,
+            20
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "front_center_table": {
+      "name": "Front Tables",
+      "location": [
+        16.05,
+        16.65
+      ],
+      "sprite": {
+        "resource": "fine:blocker",
+        "scale": [
+          9.3,
+          1.5
+        ]
+      },
+      "collision": {
+        "shape": {
+          "box": [
+            9.3,
+            1.5
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "front_right_table": {
+      "name": "Right Table",
+      "location": [
+        24.7,
+        16.65
+      ],
+      "sprite": {
+        "resource": "fine:blocker",
+        "scale": [
+          4.2,
+          1.3
+        ]
+      },
+      "collision": {
+        "shape": {
+          "box": [
+            4.2,
+            1.3
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "bar_foot": {
+      "name": "Bar Counter",
+      "location": [
+        25.55,
+        13.625
+      ],
+      "sprite": {
+        "resource": "fine:blocker",
+        "scale": [
+          2.5,
+          1.45
+        ]
+      },
+      "collision": {
+        "shape": {
+          "box": [
+            2.5,
+            1.45
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "middle_table": {
+      "name": "Middle Table",
+      "location": [
+        15.1,
+        13.925
+      ],
+      "sprite": {
+        "resource": "fine:blocker",
+        "scale": [
+          5.4,
+          2.05
+        ]
+      },
+      "collision": {
+        "shape": {
+          "box": [
+            5.4,
+            2.05
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "stage_back": {
+      "name": "Stage, back",
+      "location": [
+        9.95,
+        13.55
+      ],
+      "sprite": {
+        "resource": "fine:blocker",
+        "scale": [
+          3.3,
+          1.3
+        ]
+      },
+      "collision": {
+        "shape": {
+          "box": [
+            3.3,
+            1.3
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "stage_front": {
+      "name": "Stage, front",
+      "location": [
+        9.5,
+        14.025
+      ],
+      "sprite": {
+        "resource": "fine:blocker",
+        "scale": [
+          2.4,
+          2.25
+        ]
+      },
+      "collision": {
+        "shape": {
+          "box": [
+            2.4,
+            2.25
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "bar_corner": {
+      "name": "Man at the Bar",
+      "location": [
+        22.5,
+        13.675
+      ],
+      "sprite": {
+        "resource": "fine:blocker",
+        "scale": [
+          3.6,
+          1.55
+        ]
+      },
+      "collision": {
+        "shape": {
+          "box": [
+            3.6,
+            1.55
+          ]
+        },
+        "group": "obstacle"
+      }
+    }
+  }
+}

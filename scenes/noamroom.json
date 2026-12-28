@@ -1,0 +1,211 @@
+{
+  "metadata": {
+    "format": {
+      "version": "1"
+    },
+    "scene": {
+      "id": "noamroom",
+      "name": "Amsterdam - The Souterrain"
+    }
+  },
+  "packs": {
+    "manifests": [
+      "packs/fine/pack.json",
+      "packs/noamroom/pack.json"
+    ]
+  },
+  "layers": {
+    "art": {
+      "resource": "noamroom:background",
+      "area": {
+        "x": 0,
+        "y": 0,
+        "width": 32,
+        "height": 18
+      }
+    }
+  },
+  "camera": {
+    "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 32,
+      "height": 18
+    },
+    "view": {
+      "location": [
+        16,
+        9
+      ],
+      "verticalTiles": 18
+    }
+  },
+  "spawnPoints": {
+    "start": {
+      "location": [
+        17.0,
+        16.75
+      ],
+      "facing": "w",
+      "default": true
+    }
+  },
+  "entities": {
+    "floor_north": {
+      "name": "Floor edge, north",
+      "location": [
+        16.0,
+        6.7
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            32.0,
+            13.4
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "floor_south": {
+      "name": "Floor edge, south",
+      "location": [
+        16.0,
+        18.3
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            32.0,
+            1.0
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "floor_west": {
+      "name": "Floor edge, west",
+      "location": [
+        -3.5,
+        9.0
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            20.0,
+            20.0
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "floor_east": {
+      "name": "Floor edge, east",
+      "location": [
+        37.0,
+        9.0
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            20.0,
+            20.0
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "box": {
+      "name": "Cardboard box",
+      "location": [
+        26.2,
+        15.4
+      ],
+      "sprite": {
+        "resource": "fine:blocker",
+        "scale": [
+          3.0,
+          2.4
+        ]
+      },
+      "collision": {
+        "shape": {
+          "box": [
+            3.0,
+            2.4
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "risk": {
+      "name": "Game of Risk",
+      "location": [
+        21.5,
+        13.4
+      ],
+      "sprite": {
+        "resource": "fine:blocker",
+        "scale": [
+          6.4,
+          1.6
+        ]
+      },
+      "collision": {
+        "shape": {
+          "box": [
+            6.4,
+            1.6
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "desk": {
+      "name": "Desk",
+      "location": [
+        6.9,
+        15.5
+      ],
+      "sprite": {
+        "resource": "fine:blocker",
+        "scale": [
+          3.8,
+          4.8
+        ]
+      },
+      "collision": {
+        "shape": {
+          "box": [
+            3.8,
+            4.8
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "chair": {
+      "name": "Desk chair",
+      "location": [
+        10.55,
+        14.05
+      ],
+      "sprite": {
+        "resource": "fine:blocker",
+        "scale": [
+          2.9,
+          1.9
+        ]
+      },
+      "collision": {
+        "shape": {
+          "box": [
+            2.9,
+            1.9
+          ]
+        },
+        "group": "obstacle"
+      }
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "metadata": {
+    "format": {
+      "version": "1"
+    },
+    "scene": {
+      "id": "court",
+      "name": "London - The Great Court"
+    }
+  },
+  "packs": {
+    "manifests": [
+      "packs/fine/pack.json",
+      "packs/court/pack.json"
+    ]
+  },
+  "layers": {
+    "art": {
+      "resource": "court:background",
+      "area": {
+        "x": 0,
+        "y": 0,
+        "width": 32,
+        "height": 18
+      }
+    }
+  },
+  "camera": {
+    "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 32,
+      "height": 18
+    },
+    "view": {
+      "location": [
+        16,
+        9
+      ],
+      "verticalTiles": 18
+    }
+  },
+  "spawnPoints": {
+    "start": {
+      "location": [
+        3.0,
+        13.6
+      ],
+      "facing": "e",
+      "default": true
+    }
+  },
+  "entities": {
+    "floor_north": {
+      "name": "Floor edge, north",
+      "location": [
+        16.0,
+        6.55
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            32.0,
+            13.1
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "floor_south": {
+      "name": "Floor edge, south",
+      "location": [
+        16.0,
+        18.2
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            32.0,
+            1.0
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "floor_west": {
+      "name": "Floor edge, west",
+      "location": [
+        -0.25,
+        9.0
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            1.5,
+            20.0
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "floor_east": {
+      "name": "Floor edge, east",
+      "location": [
+        32.25,
+        9.0
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            1.5,
+            20.0
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "desk": {
+      "name": "Information desk",
+      "location": [
+        7.25,
+        13.5
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            4.5,
+            2.0
+          ]
+        },
+        "group": "obstacle"
+      }
+    },
+    "lion": {
+      "name": "Stone lion",
+      "location": [
+        24.7,
+        13.5
+      ],
+      "collision": {
+        "shape": {
+          "box": [
+            4.8,
+            2.0
+          ]
+        },
+        "group": "obstacle"
+      }
+    }
+  }
+}

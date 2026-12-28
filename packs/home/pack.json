@@ -1,0 +1,10 @@
+{
+  "version": "1",
+  "namespace": "home",
+  "resources": {
+    "background": {
+      "type": "background",
+      "image": "../../assets/london-home.webp"
+    }
+  }
+}
