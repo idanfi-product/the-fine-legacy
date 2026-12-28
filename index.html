@@ -713,6 +713,10 @@
             name: 'Intercom', x: 590, y: 134, color: '#8ee7d8',
             voice: { names: ['Daniel', 'Reed (English (UK))', 'Google UK English Male'], pitch: 0.75, rate: 0.85 }
         },
+        lion: {
+            name: 'The Lion', x: 320, y: 326, color: '#fff4d6',
+            voice: { names: ['Daniel', 'Reed (English (UK))', 'Google UK English Male'], pitch: 0.85, rate: 1 }
+        },
         camel: {
             name: 'Camel', x: 560, y: 150, color: '#fdba74',
             voice: { names: ['Daniel'], pitch: 0.1, rate: 0.5 }
@@ -3622,7 +3626,7 @@
                     id: 'fCurtain', name: 'Cinema Entrance',
                     x: 238, y: 78, w: 150, h: 178, walkTo: { x: 310, y: 292 }, defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': () => flags.reelGiven ? 'Behind the curtain a whole room is laughing at the right moments.' : "The big screen is behind that curtain. Everybody's sitting in there, waiting for a film.",
+                        'Look at': () => flags.reelGiven ? "They're showing it again, and the house is full again. I could go in and see my favourite part." : "The big screen is behind that curtain. Everybody's sitting in there, waiting for a film.",
                         'Open': () => enterCinema(), 'Use': () => enterCinema()
                     },
                     onItem: { soundReel: () => { sayLines([['doorkeeper', 'Ah, ah. Anything round and shiny goes through me first.']]); } }
@@ -7037,7 +7041,7 @@
         }
     }
     // How far up he is: 0 on the floor, 1 at the top, where he is smaller and out of the light.
-    const climbed = () => !engine.climb ? 0 : engine.climb.phase === 'away' ? 1 : Math.max(0, Math.min(1, engine.currentRoomId === 'jerusalem' ? (318 - engine.player.y) / 50 : (254 - engine.player.y) / (engine.currentRoomId === 'court' ? 64 : 82)));
+    const climbed = () => !engine.climb ? 0 : engine.climb.phase === 'away' ? 1 : Math.max(0, Math.min(1, engine.currentRoomId === 'jerusalem' ? (318 - engine.player.y) / 50 : engine.currentRoomId === 'festival' ? (284 - engine.player.y) / 28 : (254 - engine.player.y) / (engine.currentRoomId === 'court' ? 64 : 82)));
 
     // --- The Reading Room: every card sends you to another card ---
     const BELL_LINES = {
@@ -7942,42 +7946,93 @@
         sayLines([
             [null, 'Pictures and words. All in one piece.'],
             ['doorkeeper', "You're a hero. Quiet, everybody! Roll it!"]
-        ], () => showFilm(() => sayLines([
+        ], () => watchFilm(() => sayLines([
             ['doorkeeper', "And this is yours, from the director. There's a key in it, and a note: 'Scarsdale, the study. Turn it twice. Your old school things are in there, and Poppy needs a page of them.'"]
         ])));
         return null;
     }
 
-    // The whole screen, for as long as he looks at it
-    function showFilm(then = null) {
-        engine.ending = true;
-        engine.film = { t: 0 };
-        sayLines([[null, "I put my head in. There's a lion as big as a house, thinking my sentences, and two hundred people are holding their breath with him."]], () => {
-            engine.ending = false;
-            engine.film = null;
+    // The curtain opens, he goes in, and there is a piece of the film. Then he is back in the lobby.
+    function watchFilm(then = null) {
+        engine.ending = true; // no stray clicks on the way
+        world.festival.setSolid(false);
+        engine.climb = { phase: 'up', t: 0, then: () => showFilm(() => {
+            Object.assign(engine.player, world.festival.place(320, 292), { waypoints: [] });
             if (then) then();
-        });
+        }) };
+        engine.player.waypoints = [{ x: 319, y: 290 }, { x: 320, y: 256 }];
         return null;
     }
+    function showFilm(then) {
+        const cut = shot => { engine.film.shot = shot; engine.film.since = 0; };
+        engine.ending = true;
+        engine.film = { t: 0, shot: 'face', since: 0 };
+        sayLines([
+            [null, "I find an empty seat. Two hundred people, and nobody is even touching their popcorn."],
+            ['lion', "To survive in the jungle, you need three things. Water, shelter, and a magnificent head of hair."]
+        ], () => { cut('jeep'); sayLines([
+            ['lion', "Rule number one: always know where you are. This, for example, is not a jungle. It's grass."],
+            ['lion', "Rule number two: if you meet a group of tourists, stay calm. They're far more frightened of you than you are of them."]
+        ], () => { cut('night'); sayLines([
+            ['lion', "And rule number three comes from my grandfather. If you're lost, keep walking, until the grass stops and the water begins."]
+        ], () => { cut('sea'); sayLines([
+            ['lion', "And there it is, the sea. My grandfather never told me how big it was. I think it's looking back at me."],
+            [null, "I wrote that when I was a teenager. I'd forgotten that the lion had a grandfather too."]
+        ], () => {
+            engine.ending = false;
+            engine.film = null;
+            then();
+        }); }); }); });
+        return null;
+    }
+    // The big screen is 384 by 216, at 128, 40.
     function drawFilm(time) {
-        const reel = art('cinema', 'webp'), t = engine.film.t;
+        const hall = art('film-hall', 'webp'), face = art('cinema', 'webp'), shots = art('film-shots', 'webp'), { t, shot, since } = engine.film, calm = ui.calm();
         px(0, 0, 640, 360, '#0b0709');
-        if (!reel) return;
+        if (!hall || !face) return;
         const shut = t < 1.4 || t % 5.2 < 0.16; // he opens his eyes, and blinks now and then
         ctx.save();
         ctx.imageSmoothingEnabled = false;
         ctx.globalAlpha = Math.min(1, t / 0.6);
-        ctx.drawImage(reel, shut ? 640 : 0, 0, 640, 360, 0, 0, 640, 360);
+        ctx.drawImage(hall, 0, 0, 640, 360);
+        if (shot === 'face') ctx.drawImage(face, 128 + (shut ? 640 : 0), 40, 384, 216, 128, 40, 384, 216);
+        if (shot !== 'face' && shots) {
+            ctx.save();
+            ctx.beginPath(); ctx.rect(128, 40, 384, 216); ctx.clip();
+            ctx.drawImage(shots, 384 * ['jeep', 'night', 'sea'].indexOf(shot), 0, 384, 216, 128, 40, 384, 216);
+            if (shot === 'jeep') {
+                // The cameras go off, one after another; and we are behind his eyelids
+                [[145, 59], [175, 46], [200, 54], [226, 63]].forEach(([x, y], i) => {
+                    const f = (since * 0.55 + i * 0.37) % 1;
+                    if (since > 0.8 && f < 0.07) { px(128 + x - 3, 40 + y - 1, 8, 4, '#fffbe6'); px(128 + x - 1, 40 + y - 3, 4, 8, '#fffbe6'); glow(129 + x, 41 + y, 16, '255, 250, 220', calm ? 0.3 : 0.7); }
+                });
+                const b = since < 0.7 ? 1 - since / 0.7 : Math.max(0, 1 - Math.abs(since % 4.4 - 4.2) / 0.14), lid = 116 * b;
+                if (b > 0) for (let x = 0; x < 384; x += 4) { const bend = 26 * b * Math.sin(Math.PI * x / 384); px(128 + x, 40, 4, Math.max(0, lid - bend), '#1a0d0a'); px(128 + x, 256 - Math.max(0, lid - bend), 4, 130, '#1a0d0a'); }
+            } else if (shot === 'night') {
+                for (let i = 0; i < 26; i++) if (Math.sin(time * 1.3 + i * 2.1) > 0.55) px(134 + (i * 97) % 372, 44 + (i * 53) % 118, 1, 1, '#ffffff');
+                const lion = art('film-lion'), step = Math.floor(since * 5) % 4;
+                if (lion) ctx.drawImage(lion, step * 76, 0, 76, 46, Math.round(150 + since * 17), 194, 76, 46);
+            } else {
+                // The sun on the water, and the edge of the last wave coming and going
+                for (let i = 0; i < 22; i++) { const y = 149 + (i * 5) % 42; if (Math.sin(time * 2.1 + i * 1.7) > 0.1) px(260 + ((i * 29) % 34) - (y - 149) * 0.15, y, 5 + i % 4, 1, 'rgba(255, 236, 178, 0.75)'); }
+                const wash = Math.sin(time * 0.9);
+                for (let x = 0; x < 384; x += 2) { const y = 199 + wash * 2 + Math.sin(x * 0.06) * 1.6 + Math.sin(x * 0.017 + 1) * 2; if (x < 164 || x > 220) px(128 + x, Math.round(y), 2, 1, 'rgba(255, 246, 232, 0.8)'); }
+            }
+            if (since < 0.35) px(128, 40, 384, 216, `rgba(8, 5, 7, ${1 - since / 0.35})`);
+            ctx.restore();
+            // What the screen throws into the room is blue at night and pink by the sea
+            if (shot !== 'jeep') {
+                ctx.save(); ctx.beginPath(); ctx.rect(0, 0, 640, 360); ctx.rect(128, 40, 384, 216); ctx.clip('evenodd');
+                ctx.globalCompositeOperation = shot === 'night' ? 'multiply' : 'soft-light';
+                ctx.fillStyle = shot === 'night' ? '#5a6cb8' : 'rgba(255, 170, 190, 0.5)'; ctx.fillRect(0, 0, 640, 360); ctx.restore();
+            }
+        }
         ctx.restore();
-        // What he is thinking, one line at a time, too far away to read
-        const line = Math.floor(t / 2.4), n = 7 + (line * 5) % 5;
-        if (t > 1.6 && t % 2.4 < 2.1) for (let i = 0, x = 320 - n * 9; i < n; i++) { const w = 6 + (i * 7 + line * 3) % 12; px(x, 240, w, 3, 'rgba(255, 244, 214, 0.92)'); x += w + 5; }
-        glow(320, 150, 250, '255, 170, 90', ui.calm() ? 0.06 : 0.06 + 0.03 * Math.sin(time * 17) * Math.sin(time * 5));
+        glow(320, 150, 250, shot === 'night' ? '90, 130, 255' : '255, 170, 90', calm ? 0.05 : 0.05 + 0.025 * Math.sin(time * 17) * Math.sin(time * 5));
     }
-
     function enterCinema() {
         if (!flags.reelGiven) { sayLines([['doorkeeper', "Not yet. A lion with nothing on his mind is only a cat."]]); return null; }
-        return showFilm();
+        return watchFilm();
     }
 
     // --- Scarsdale ---
@@ -9636,7 +9691,8 @@
         if (engine.party) updateParty(dt);
         if (engine.climb) updateClimb(dt);
         if (engine.egg) updateEgg(dt);
-        if (engine.film) engine.film.t += dt;
+        if (engine.film) { engine.film.t += dt; engine.film.since += dt; }
+        engine.curtain = engine.currentRoomId === 'festival' ? Math.max(0, Math.min(1, (engine.curtain || 0) + (engine.climb || engine.film ? dt : -dt) / 0.8)) : 0;
         world[engine.currentRoomId].frame(dt);
         if (engine.dialogueTimer > 0) {
             // Hold the line on screen while the voice is still talking (up to 20s).
@@ -10520,13 +10576,14 @@
                 ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x - 4, 40); ctx.lineTo(x + 4, 40); ctx.lineTo(to + 26, 246); ctx.lineTo(to - 26, 246); ctx.fill();
                 blob(to, 246, 26, 6, `rgba(${c}, 0.16)`); ctx.restore();
             }
-            if (flags.reelGiven) {
-                ctx.save(); ctx.globalCompositeOperation = 'screen';
-                const f = 0.22 + 0.08 * Math.sin(time * 17) * Math.sin(time * 5);
-                glow(314, 200, 80, '190, 215, 255', f + 0.15);
-                const g = ctx.createLinearGradient(314, 170, 314, 330);
-                g.addColorStop(0, `rgba(190, 215, 255, ${f})`); g.addColorStop(1, 'rgba(190, 215, 255, 0)');
-                ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(300, 170); ctx.lineTo(328, 170); ctx.lineTo(390, 330); ctx.lineTo(240, 330); ctx.fill(); ctx.restore();
+            // The curtain, drawn back from the middle while he goes in, and the film far away behind it
+            const k = engine.curtain || 0, way = art('festival-curtain-open', 'webp');
+            if (k > 0 && way) {
+                const wide = 84 * (1 - (1 - k) * (1 - k));
+                ctx.save(); ctx.beginPath(); ctx.rect(320 - wide, 76, wide * 2, 187); ctx.clip();
+                ctx.drawImage(way, 236, 76, 156, 187);
+                glow(320, 186, 26, '255, 176, 96', k * (0.2 + 0.08 * Math.sin(time * 17) * Math.sin(time * 5)));
+                ctx.restore();
             }
         },
         scarsdale(time) {
@@ -11470,7 +11527,7 @@
     function playerScale(y = engine.player.y) {
         const persp = getCurrentRoom().perspective;
         const t = Math.max(0, Math.min(1, (y - persp.minY) / Math.max(1, persp.maxY - persp.minY)));
-        return (persp.minScale + (persp.maxScale - persp.minScale) * t) * (1 - (engine.currentRoomId === 'jerusalem' ? 0.48 : 0.38) * climbed());
+        return (persp.minScale + (persp.maxScale - persp.minScale) * t) * (1 - ({ jerusalem: 0.48, festival: 0.18 }[engine.currentRoomId] || 0.38) * climbed());
     }
 
     // Bigger in the picture means longer strides.
@@ -11506,7 +11563,7 @@
         if (engine.dialogueTimer <= 0 || !engine.dialogueText) return;
         const spk = engine.dialogueSpeaker && SPEAKERS[engine.dialogueSpeaker];
         const at = (spk && engine.currentRoomId === 'party' && partyMouth(engine.dialogueSpeaker)) || spk;
-        if (engine.film) { ui.speech(engine.dialogueText, 320, 326, '#fde68a'); return; } // under the screen, not over the lion
+        if (engine.film) { ui.speech(engine.dialogueText, 320, 358, spk ? spk.color : '#fde68a'); return; } // under the screen, not over the lion
         ui.speech(engine.dialogueText, spk ? at.x : engine.player.x, spk ? at.y : headY, spk ? spk.color : '#fde68a');
     }
 
@@ -13811,19 +13868,28 @@
         nightRoom.getContext('2d').drawImage(canvas, 0, 0);
     }
 
-    // The door swings open out of sight, and the day comes in across the floor.
+    // The door swings open out of sight, and the day comes in across the floor: narrow at the
+    // doorway, wider and weaker further in. The stone at the edge of the picture stands in its way.
     function drawDoorLight(open) {
         ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, 640, 360);
+        IN_FRONT.studio[2][1].forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+        ctx.closePath();
+        ctx.clip('evenodd');
         ctx.globalCompositeOperation = 'lighter';
-        const beam = ctx.createLinearGradient(640, 0, 430, 0);
-        beam.addColorStop(0, `rgba(255, 226, 170, ${0.6 * open})`);
+        const beam = ctx.createLinearGradient(640, 0, 385, 0);
+        beam.addColorStop(0, `rgba(255, 226, 170, ${0.17 * open})`);
+        beam.addColorStop(0.45, `rgba(255, 216, 152, ${0.11 * open})`);
         beam.addColorStop(1, 'rgba(255, 200, 130, 0)');
         ctx.fillStyle = beam;
-        ctx.beginPath();
-        ctx.moveTo(640, 304 - 26 * open); ctx.lineTo(430, 304 - 8 * open);
-        ctx.lineTo(430, 304 + 20 * open); ctx.lineTo(640, 304 + 34 * open);
-        ctx.closePath();
-        ctx.fill();
+        for (let k = 0; k < 4; k++) { // four, one inside the other: a softer edge the further it has come
+            ctx.beginPath();
+            ctx.moveTo(640, 298 - (11 - k * 0.5) * open); ctx.lineTo(385, 304 - (26 - k * 4) * open);
+            ctx.lineTo(385, 304 + (50 - k * 5) * open); ctx.lineTo(640, 298 + (11 - k * 0.5) * open);
+            ctx.closePath();
+            ctx.fill();
+        }
         ctx.restore();
     }
 
@@ -14141,7 +14207,7 @@
         for (const id of Object.keys(ROOMS)) Object.assign(ROOMS[id], world[id].geometry);
         // Everything that moves, fetched quietly now so that nothing pops in at its first use
         for (const name of new Set([HERO_ACTIONS.file, 'hero-crisp', 'hero-actions-crisp', 'hero-sheet-2', 'studio-rider-front', 'studio-bar-gone', 'workshop-bar-pipe', 'yard-slab', 'hoist-motor', 'hoist-hook', 'hoist-chain-1', 'hoist-chain-2', CRATE_LID.file, 'kilkenny-2-photo-frames', 'study-carton-open', 'study-carton-gone', 'study-fish', 'scarsdale-mailbox', 'scarsdale-mailbox-open', 'desk-no-disk', 'dolphin', 'stone-star', ...RESULT_ART.map(a => a.file)])) art(name);
-        art('cinema', 'webp');
+        art('cinema', 'webp'); art('film-shots', 'webp'); art('film-hall', 'webp'); art('festival-curtain-open', 'webp'); art('film-lion');
         const { x, y, facing } = getCurrentRoom().spawn;
         Object.assign(engine.player, world[engine.currentRoomId].place(x, y), { facing });
         preloadDefaultAssets();
