@@ -9692,6 +9692,9 @@
         if (engine.climb) updateClimb(dt);
         if (engine.egg) updateEgg(dt);
         if (engine.film) { engine.film.t += dt; engine.film.since += dt; }
+        // The play is ready but nobody opened the curtain (he was interrupted, or the game was saved just then)
+        if (engine.currentRoomId === 'school' && flags.scriptOrdered && flags.stageLight >= 3 && !flags.curtainOpen
+            && engine.dialogueTimer <= 0 && !engine.lineQueue.length && !engine.afterLines && !engine.choicesOpen && !engine.modalOpen) curtainUp();
         engine.curtain = engine.currentRoomId === 'festival' ? Math.max(0, Math.min(1, (engine.curtain || 0) + (engine.climb || engine.film ? dt : -dt) / 0.8)) : 0;
         world[engine.currentRoomId].frame(dt);
         if (engine.dialogueTimer > 0) {
@@ -10530,7 +10533,7 @@
             // The way out: a lit sign over the door
             glow(15, 66, 26, '90, 255, 150', 0.3);
             prop('exit-sign', 1, 57.5, 28.0, 14.0); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-            const slide = engine.curtain = Math.max(0, Math.min(1, (engine.curtain || 0) + (flags.curtainOpen ? 0.012 : -1)));
+            const slide = engine.schoolCurtain = Math.max(0, Math.min(1, (engine.schoolCurtain || 0) + (flags.curtainOpen ? 0.012 : -1))); // not engine.curtain: that one is the festival's
             const lit = flags.curtainOpen ? 4 : flags.stageLight;
             const stage = art('theatre-curtain', 'webp');
             if (slide > 0 && stage) ctx.drawImage(stage, 464 * Math.min(4, Math.floor(slide * 4.999)), 0, 464, 326, 204, 62, 232, 163);
