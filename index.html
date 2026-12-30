@@ -247,7 +247,7 @@
         dialsSet: 0,            // Rishpon: how many dials he has turned so far
         dialPicks: '',          // and to what
         dialsSolved: false,     // Rishpon: 1948, 40, 3
-        boardRead: false,       // Eilat: how to call the dolphin
+        boardRead: false,       // Eilat: Ad and Ram said that he comes to his own name (it used to be on a board)
         whistleTaken: false,    // Eilat: whistle from the hut; it makes no sound
         whistleFixed: false,    // Rishpon: Reut got the seed out of it
         lensFound: false,       // Eilat: two short, one long
@@ -267,6 +267,7 @@
         starPlaced: false,      // Studio: star in the figure's hands
         partyStarted: false,    // Rishpon by night: he came home, and everybody was there
         partyTable: false,      // The table stands under the lights
+        lateGuests: false,      // Ron, Nina, Sharon, Ad, Ram and Daphna have arrived
         gameComplete: false,    // The credits have run
 
         // OLD STORY: THE NEW WORLD
@@ -748,6 +749,15 @@
         // The people of Johannesburg, Rivonia and Giza (see LOCALS)
         nomvula: { name: 'Nomvula', x: 290, y: 160, color: '#fde047', voice: { names: ['Samantha', 'Karen', 'Google US English'], pitch: 0.85, rate: 0.92 } },
         lerato: { name: 'Lerato', x: 158, y: 198, color: '#fda4af', voice: { names: ['Samantha', 'Karen', 'Google US English'], pitch: 1.1, rate: 1.05 } },
+        ad: { name: 'Ad', x: 204, y: 188, color: '#7dd3fc', voice: { names: ['Reed (English (US))', 'Daniel', 'Google US English'], pitch: 0.95, rate: 1 } },
+        daphna: { name: 'Daphna', x: 320, y: 140, color: '#93c5fd', voice: { names: ['Samantha', 'Karen', 'Google US English'], pitch: 1, rate: 1 } },
+        ron: { name: 'Ron', x: 320, y: 140, color: '#cbd5e1', voice: { names: ['Reed (English (US))', 'Daniel', 'Google US English'], pitch: 0.82, rate: 0.97 } },
+        nina: { name: 'Nina', x: 320, y: 140, color: '#f9a8d4', voice: { names: ['Karen', 'Samantha', 'Google US English'], pitch: 1, rate: 1 } },
+        sharon: { name: 'Sharon', x: 320, y: 140, color: '#fde68a', voice: { names: ['Samantha', 'Karen', 'Google US English'], pitch: 1.1, rate: 1.04 } },
+        meri: { name: 'Meri', x: 186, y: 166, color: '#bbf7d0', voice: { names: ['Karen', 'Samantha', 'Google US English'], pitch: 0.95, rate: 1 } },
+        jonathan: { name: 'Jonathan', x: 126, y: 142, color: '#93c5fd', voice: { names: ['Reed (English (US))', 'Daniel', 'Google US English'], pitch: 1, rate: 1.02 } },
+        taljr: { name: 'Tal', x: 530, y: 142, color: '#fde68a', voice: { names: ['Eddy (English (US))', 'Daniel', 'Google US English'], pitch: 1.2, rate: 1.05 } },
+        ram: { name: 'Ram', x: 270, y: 188, color: '#fdba74', voice: { names: ['Eddy (English (US))', 'Daniel', 'Google US English'], pitch: 1.05, rate: 1.03 } },
         salma: { name: 'Dr. Salma', x: 236, y: 208, color: '#a7f3d0', voice: { names: ['Karen', 'Samantha', 'Google UK English Female'], pitch: 0.9, rate: 0.95 } },
         librarian: { name: 'Mrs. Rao', x: 262, y: 182, color: '#fcd34d', voice: { names: ['Karen', 'Samantha', 'Google UK English Female'], pitch: 0.85, rate: 0.9 } },
         visitor: { name: 'Museum Visitor', x: 216, y: 160, color: '#fde68a', voice: { names: ['Daniel', 'Arthur', 'Google UK English Male'], pitch: 0.85, rate: 0.9 } },
@@ -2113,10 +2123,10 @@
                     verbs: { 'Look at': 'Three o\'clock. It has been three o\'clock in here for years.' }
                 },
                 {
-                    id: 'portrait', name: 'Family Portrait',
+                    id: 'portrait', name: 'Family Photograph',
                     x: 262, y: 50, w: 96, h: 74, walkTo: { x: 390, y: 288 }, defaultVerb: 'Look at',
                     verbs: {
-                        'Look at': "The London side of the family. Nobody is smiling, but the little one is clearly about to.",
+                        'Look at': "Saba David, with his brother Basil and his sister Miriam. He has his arm round Basil, and as usual he's in the middle of a sentence.",
                         'Pull': () => flags.hazelNoteFound ? 'After Johannesburg I check behind every picture. Wallpaper.' : 'I look behind it. Wallpaper.', 'Pick up': () => flags.hazelNoteFound ? 'After Johannesburg I check behind every picture. Wallpaper.' : 'I look behind it. Wallpaper.'
                     }
                 },
@@ -3564,6 +3574,11 @@
             fx: {},
             hotspots: [
                 {
+                    id: 'fSign', name: 'Festival Sign', far: true,
+                    x: 262, y: 38, w: 116, h: 40, walkTo: { x: 320, y: 296 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': "The Video Art and Experimental Film Festival. Dani started it, and it's a family business. That means everybody works, and everybody has an opinion." }
+                },
+                {
                     id: 'fDoorkeeper', name: 'Doorkeeper',
                     x: 374, y: 136, w: 58, h: 150, walkTo: { x: 346, y: 304 }, defaultVerb: 'Talk to',
                     verbs: { 'Look at': 'A velvet rope, a clipboard, and the calm of somebody who has said no to film stars.', 'Talk to': () => talkToDoorkeeper(), 'Push': "I've seen how that ends. In films." },
@@ -3900,6 +3915,11 @@
                         'Look at': "Two dried gourds with long necks, leaning towards each other. They stop talking when I come close.",
                         'Pick up': "It rattles. The seeds are still in there, waiting for good news."
                     }
+                },
+                {
+                    id: 'lLunch', name: 'Framed Photo',
+                    x: 364, y: 96, w: 34, h: 28, walkTo: { x: 360, y: 300 }, far: true, defaultVerb: 'Look at',
+                    verbs: { 'Look at': () => showLunchPhoto(), 'Pick up': "It lives here. I'll take the picture of it in my head." }
                 },
                 {
                     id: 'lMantel', name: 'Mantelpiece',
@@ -4834,9 +4854,15 @@
                     ['idan', "Idan", "My brother. He looks very pleased with himself.", () => talkToIdan()],
                     ['maya', "Maya", "Maya. She dressed for a party. I dressed for a desert.", () => talkToOriAndMaya()],
                     ['ori', "Ori", "Ori, my little brother. He stopped being little a long time ago.", () => talkToOriAndMaya()],
+                    ['daphna', "Daphna", "Daphna, Dad's youngest sister. She has a hug for everybody, and she's working her way along the line.", () => talkToDaphna()],
+                    ['sharon', "Sharon", "My cousin Sharon. She sat between those two all the way here. She's very calm about it.", () => talkToSharon()],
+                    ['nina', "Nina", "Nina. She knows where the car keys are. She always knows.", () => talkToNina()],
+                    ['ron', "Ron", "Ron, Dad's brother. Put him next to Dad, and it's the same laugh twice.", () => talkToRon()],
+                    ['ram', "Ram", "Ram. There's a small lake around his feet.", () => talkToTheDivers()],
+                    ['ad', "Ad", "Ad, dressed for the sea. We're four hours from the sea.", () => talkToTheDivers()],
                     ['poppy', "Poppy", "Poppy, looking up. She'd miss her own birthday for a clear sky.", () => talkToPoppyHere()]
                 ].map(([id, name, look, meet]) => ({
-                    id, name, defaultVerb: 'Talk to', guest: id,
+                    id, name, defaultVerb: 'Talk to', guest: id, gone: () => !isHere(id),
                     get x() { return partyBox(id).x; }, get y() { return partyBox(id).y; }, get w() { return partyBox(id).w; }, get h() { return partyBox(id).h; },
                     get walkTo() { return partyBox(id).walkTo; },
                     verbs: { 'Look at': look, 'Talk to': () => { flags['met_' + id] = true; return meet(); } }
@@ -5028,11 +5054,6 @@
                     id: 'eWax', name: 'Pale Block', gone: () => flags.waxTaken,
                     x: 438, y: 269, w: 22, h: 16, walkTo: { x: 424, y: 314 }, defaultVerb: 'Pick up',
                     verbs: { 'Look at': "Something pale, on the end of the lounger. It's a block of wax, for a surfboard. Somebody had big plans for this sea.", 'Pick up': () => takeWax(), 'Use': () => takeWax(), 'Pull': () => takeWax(), 'Push': "It slides to the edge as if it had been waiting for somebody to ask." }
-                },
-                {
-                    id: 'eBoard', name: 'Beach Board',
-                    x: 186, y: 250, w: 43, h: 47, walkTo: { x: 246, y: 318 }, defaultVerb: 'Look at',
-                    verbs: { 'Look at': () => readBeachBoard(), 'Use': () => readBeachBoard(), 'Open': () => readBeachBoard() }
                 },
                 {
                     id: 'ePath', name: 'Observatory Door',
@@ -6519,6 +6540,12 @@
             { who: ['lerato'], file: 'lerato-2', x: 158, y: 334, h: 130, right: true }
         ],
         egypt: [{ who: ['salma'], file: 'salma-2', x: 236, y: 330, h: 121.5 }],
+        festival: [
+            { who: ['jonathan'], file: 'jonathan', x: 126, y: 297, h: 141, right: true },
+            { who: ['meri'], file: 'meri', x: 186, y: 312, h: 137, right: true },
+            { who: ['taljr'], file: 'young-tal', x: 530, y: 298, h: 143 }
+        ],
+        eilat: [{ who: ['ad'], file: 'ad', x: 204, y: 308, h: 116, right: true }, { who: ['ram'], file: 'ram', x: 270, y: 309, h: 115 }],
         jerusalem: [{ who: ['caretaker'], file: 'caretaker', x: 505, y: 326, h: 93.5 }],
         readingroom: [{ who: ['librarian'], file: 'librarian', x: 262, y: 268, h: 75.5, right: true, frames: 8 }]
     };
@@ -6661,10 +6688,17 @@
             ['lerato', 'Lerato, the Student', 132, 206, 54, 128, { x: 214, y: 340 }, 'lerato-2', "A student with a sketchbook. She's drawing our building, and every line is where it should be.", () => talkToLerato()],
             ['balconyLady', 'Woman on the Balcony', 104, 37, 60, 56, { x: 230, y: 338 }, 'jhb-balcony-2', "She's watering her plants, and a little bit of the pavement. She waves. I wave. That's a whole conversation.", "She's watering her plants, and a little bit of the pavement. She waves. I wave. That's a whole conversation."]
         ],
+        festival: [
+            ['meri', 'Meri', 160, 176, 58, 136, { x: 244, y: 322 }, 'meri', 'Meri, in the middle of a festival, and the only person here who isn\'t running.', () => talkToMeri()],
+            ['jonathan', 'Jonathan', 100, 157, 52, 140, { x: 92, y: 318 }, 'jonathan', 'My cousin Jonathan, with a cable. He holds it as if it might be needed any second.', () => talkToJonathan()],
+            ['taljr', 'Tal', 508, 156, 48, 142, { x: 482, y: 316 }, 'young-tal', 'My cousin Tal, guarding the popcorn. From everybody except Tal.', () => talkToYoungTal()]
+        ],
+        eilat: [['divers', 'Ad and Ram', 183, 194, 119, 116, { x: 326, y: 318 }, 'ad', "Two divers, dripping on the sand. I'd know those two anywhere, even soaking wet.", () => talkToDivers()]],
         egypt: [['salma', 'Dr. Salma', 208, 214, 56, 116, { x: 276, y: 334 }, 'salma-2', 'An archaeologist with a clipboard. There is sand on everything except the clipboard.', () => talkToSalma()]]
     })) for (const [id, name, x, y, w, h, walkTo, file, look, talks] of spots.reverse()) ROOMS[room].hotspots.unshift({
         id, name, x, y, w, h, walkTo, far: true, defaultVerb: 'Talk to', gone: () => !art(file), verbs: { 'Look at': look, 'Talk to': talks }
     });
+    ROOMS.eilat.hotspots.find(h => h.id === 'divers').onItem = { whistle: () => whistleAtDivers() };
 
     const CAB_LINES = {
         'Look at': "An old cream-coloured car, polished until the rust gave up. The little light on the roof says TAXI.",
@@ -8623,6 +8657,61 @@
         ], () => { engine.ending = false; engine.party = null; partyClock.home = partyClock.now; });
     }
 
+    // Ron's family and Daphna come when the table is already laid.
+    function lateArrival() {
+        engine.ending = true;
+        engine.party = { phase: 'waiting', t: 0 };
+        sayLines([
+            ['ron', "Are we late? Don't start without us!"]
+        ], () => { engine.party = { phase: 'arriving', t: 0 }; });
+    }
+    function theyAreHere() {
+        engine.party = { phase: 'arrived', t: 0 };
+        sayLines([
+            [null, "Ron! Nina! Sharon! Daphna! You all came!"],
+            ['nina', "Happy birthday, Noam! We'd have been here an hour ago, but somebody couldn't find the car keys."],
+            ['ron', "They were in my hand."],
+            ['ad', "And we came straight from the sea!"],
+            ['sharon', "They sat next to me. All the way from Eilat."],
+            ['ram', "She's only a little wet."],
+            ['daphna', "Come here, birthday boy! Raz, you forgot your coat."],
+            [null, "Now it's everybody."],
+            ['reut', "Then come and sit down."]
+        ], () => { engine.ending = false; engine.party = null; partyClock.home = partyClock.now; });
+    }
+    function talkToRon() {
+        sayLines([
+            ['ron', "Forty! I remember when you were as big as that bread you didn't bring."],
+            [null, "Who told you about the bread?"],
+            ['ron', "Everybody."]
+        ]);
+    }
+    function talkToNina() {
+        sayLines([['nina', "Let me look at you! Round the whole world, and home in time for cake. There's a plate for you. I've already filled it."]]);
+    }
+    function talkToSharon() {
+        sayLines([
+            ['sharon', "Happy birthday! Don't hug me. I'm wet, and I wasn't even in the sea."],
+            [null, "I'm hugging you."]
+        ]);
+    }
+    function talkToDaphna() {
+        sayLines([
+            ['daphna', "Happy birthday, my dear! I walked past his studio this morning. The door was open, and the light was on."],
+            [null, "That was me."],
+            ['daphna', "I know. It was good to see it, all the same."]
+        ]);
+    }
+    function talkToTheDivers() {
+        flags.met_ad = flags.met_ram = true;
+        sayLines([
+            ['ad', "The dolphin says happy birthday."],
+            ['ram', "He didn't. He said 'lunch'."],
+            ['ad', "It's the same whistle!"],
+            [null, "And the fish? Did you count them?"],
+            ['ram', "A hundred and twelve. Then one of them looked at me, and I lost my place."]
+        ]);
+    }
     function talkToTal() {
         sayLines([
             ['tal', "My boy! Forty! Come here, let me hug you. Did you eat anything, on this whole journey?"],
@@ -8708,18 +8797,26 @@
     }
     function talkToReutHere() {
         if (flags.gameComplete) sayLines([['reut', "Stay a while. The cake isn't going to eat itself."]]);
-        else if (Object.keys(PARTY).every(id => id === 'reut' || flags['met_' + id])) sayLines([['reut', "That's everybody. Now you're all mine. Come on, the table."]]);
+        else if (flags.partyTable) sayLines([['reut', "Come and sit down. It's your birthday, and I'm not carrying that table back."]], () => { if (flags.lateGuests) sitDown(); else lateArrival(); });
+        else if (guestsHere().every(id => id === 'reut' || flags['met_' + id])) sayLines([['reut', "That's everybody. Now you're all mine. Come on, the table."]]);
         else sayLines([['reut', "Say hello to everybody. Then help me with that table."]]);
     }
 
     function helpWithTable() {
         if (flags.gameComplete) return "In the middle of everybody, exactly where it should be.";
-        if (flags.partyTable) { endOfTheEvening(); return null; }
+        if (flags.partyTable) { if (flags.lateGuests) sitDown(); else lateArrival(); return null; }
         showChoices([
             { text: 'Help move the table.', pick: () => liftTable() },
             { text: "Not yet. I haven't said hello to everybody.", pick: () => {} }
         ]);
         return null;
+    }
+    // Nothing after this but the end of the story: always ask first.
+    function sitDown() {
+        showChoices([
+            { text: 'Sit down to supper, with everybody.', pick: () => endOfTheEvening() },
+            { text: "Not yet. I haven't said hello to everybody.", pick: () => {} }
+        ]);
     }
     function liftTable() {
         engine.ending = true;
@@ -8733,8 +8830,8 @@
     function endOfTheEvening() {
         engine.ending = true;
         sayLines([
-            [null, "There's a chair too many."],
-            ['naomi', "No there isn't. Count again."]
+            [null, "We haven't got enough chairs."],
+            ['naomi', "We never do. We sit on each other."]
         ], () => { engine.party = { phase: 'dust', t: 0 }; });
     }
     function raniComes() {
@@ -8753,7 +8850,7 @@
     }
     function prepareParty() {
         prepareLater('observatory');
-        Object.assign(flags, { partFitted: true, lensFitted: true, deskCalibrated: true, scopeAimed: true, cabinetOpen: true, starTaken: true, homeAgain: true, starPlaced: true, partyStarted: false, partyTable: false, gameComplete: false });
+        Object.assign(flags, { partFitted: true, lensFitted: true, deskCalibrated: true, scopeAimed: true, cabinetOpen: true, starTaken: true, homeAgain: true, starPlaced: true, partyStarted: false, partyTable: false, lateGuests: false, gameComplete: false });
         addItem('finalLetter');
         enterRoom('party');
     }
@@ -8800,10 +8897,139 @@
         return null;
     }
 
+    // --- The family at the festival: Meri, Jonathan and Tal. They help, but nobody says where the tin is. ---
+    function talkToMeri() {
+        const met = turns.meri; turns.meri = 1;
+        if (flags.reelGiven && !turns.meriAfter) {
+            turns.meriAfter = 1;
+            sayLines([['meri', 'You did it! I cried at the lion. I have seen every film in this festival, and I cried at a lion.']], meriMenu);
+            return null;
+        }
+        if (met) { sayLines([nextOf('meriAgain', [['meri', "There you are again. Have you eaten?"], ['meri', "If anybody asks, everything is under control."]])], meriMenu); return null; }
+        sayLines([
+            ['meri', 'Noam! You came! Come here, let me look at you.'],
+            [null, 'Meri! Dani dreams up the festival. Meri makes sure that it has chairs.']
+        ], meriMenu);
+        return null;
+    }
+    function meriMenu() {
+        talk([
+            { text: 'How is Dani?', pick: () => sayLines([['meri', "Very calm. He has called four times to tell me so."]], meriMenu) },
+            ...(flags.passShown && !flags.reelTaken ? [{ text: 'I heard you lost a film.', pick: () => sayLines([
+                ['meri', "It isn't lost. It's in this room somewhere. A round tin, about this big. I put it down for one minute."],
+                ['meri', "One minute is a very long time at a festival. Everybody was tidying up."]
+            ], meriMenu) }] : []),
+            { text: 'Is the whole family working tonight?', pick: () => sayLines([
+                ['meri', "Jonathan is on the machine, and Tal is on the popcorn. I'm on everything else."]
+            ], meriMenu) },
+            flags.reelGiven
+                ? { text: 'See you soon, Meri.', pick: () => sayLines([['meri', "Soon, please. And eat something on the way!"]]) }
+                : { text: 'See you inside.', pick: () => sayLines([['meri', "Front row. I kept you a seat, and I told people it was broken."]]) }
+        ]);
+    }
+    function talkToJonathan() {
+        const met = turns.jonathan; turns.jonathan = 1;
+        if (flags.reelGiven && !turns.jonathanAfter) {
+            turns.jonathanAfter = 1;
+            sayLines([['jonathan', 'Listen to that. A full house, and nobody is coughing. You know how rare that is?']], jonathanMenu);
+            return null;
+        }
+        if (met) { sayLines([nextOf('jonathanAgain', [['jonathan', "I haven't touched anything. That's most of the job."], ['jonathan', 'Still here. Still holding a cable.']])], jonathanMenu); return null; }
+        sayLines([
+            ['jonathan', 'Noam! At last. The man who wrote a lion!'],
+            [null, "Jonathan! He makes films, and he shows them here. Real ones. With people whispering 'what does it mean?'"]
+        ], jonathanMenu);
+        return null;
+    }
+    function jonathanMenu() {
+        talk([
+            ...(!flags.reelGiven && !engine.inventory.includes('soundReel') ? [{ text: 'How does that machine work?', pick: () => sayLines([
+                ['jonathan', "It has two places. The picture goes in one, and the words go in the other. It doesn't mind which comes first."],
+                ['jonathan', "It minds if you hit it. I learned that this morning."]
+            ], jonathanMenu) }] : []),
+            { text: 'Is one of your films on tonight?', pick: () => sayLines([
+                ['jonathan', 'It was on at four. Eleven minutes of rain on a window.'],
+                [null, 'And what happens?'],
+                ['jonathan', 'It stops. You should have heard them gasp.']
+            ], jonathanMenu) },
+            { text: "I'll leave you to it.", pick: () => sayLines([['jonathan', flags.reelGiven ? "Go and write the next one. I'll keep the machine warm." : "Bring me something with a lion in it."]]) }
+        ]);
+    }
+    function talkToYoungTal() {
+        const met = turns.taljr; turns.taljr = 1;
+        if (flags.reelGiven && !turns.talAfter) {
+            turns.talAfter = 1;
+            sayLines([['taljr', "They went in with full bags, and they came out with full bags. Nobody ate! That's a good film."]], taljrMenu);
+            return null;
+        }
+        if (met) { sayLines([nextOf('talAgain', [['taljr', 'More popcorn?'], ['taljr', "Don't lean on the machine. It leans back."]])], taljrMenu); return null; }
+        sayLines([
+            ['taljr', "Noam! Popcorn? It's on the house. Dad is the house."],
+            [null, "Tal! Look at you. You've grown. Does everybody say that?"],
+            ['taljr', 'Every single person. In that voice.']
+        ], taljrMenu);
+        return null;
+    }
+    function taljrMenu() {
+        talk([
+            { text: 'One popcorn, please.', pick: () => sayLines([
+                ['taljr', 'Small, medium, or bucket?'],
+                [null, 'What would you take?'],
+                ['taljr', 'The popcorn is my job, so I take a handful every time I walk past.']
+            ], taljrMenu) },
+            ...(!flags.reelTaken ? [{ text: 'Is that machine all right?', pick: () => sayLines([
+                ['taljr', "It wobbled all morning. Then it stopped. I don't ask questions."]
+            ], taljrMenu) }] : []),
+            { text: 'Do you make films too?', pick: () => sayLines([['taljr', 'Somebody in this family has to watch them.']], taljrMenu) },
+            { text: 'Keep some for me.', pick: () => sayLines([['taljr', "I'll try. I can't promise. It's very good popcorn."]]) }
+        ]);
+    }
+
     // --- Eilat ---
-    function readBeachBoard() {
-        flags.boardRead = true;
-        return "'THE DOLPHIN COMES IF YOU CALL HIM BY HIS NAME. HE WILL TELL YOU WHAT IT IS. P.S. Three short means lunch. Do NOT do three short.'";
+    // Ad and Ram, Noam's cousins, who are marine biologists. They know everything about dolphins, except the same thing.
+    function talkToDivers() {
+        const met = turns.divers; turns.divers = 1;
+        if (flags.lensFound && !turns.diversLens) {
+            turns.diversLens = 1;
+            sayLines([['ad', 'He gave you a telescope lens?'], ['ram', 'He gave me a flip-flop once. Only one.']], diversMenu);
+            return null;
+        }
+        if (met) { sayLines([nextOf('diversAgain', [['ram', "You're still dry. We can fix that."], ['ad', 'Come in, the water is lovely. It always is. We checked.']])], diversMenu); return null; }
+        sayLines([
+            [null, "Is that Ad and Ram, in those suits?"],
+            ['ad', "Noam! Come here! ...No, wait, don't. I'm soaking."],
+            ['ram', "Too late. He's hugging me."],
+            [null, 'My cousins! They are marine biologists. Other people have a desk.']
+        ], diversMenu);
+        return null;
+    }
+    function diversMenu() {
+        talk([
+            { text: 'How do you call a dolphin?', pick: () => { flags.boardRead = true; sayLines([
+                ['ad', "You can't call just any dolphin. Every one of them has a whistle of his own. It's like a name."],
+                ['ram', 'But that one only comes to his own.'],
+                [null, 'So what is it?'],
+                ['ad', 'One long, two short.'],
+                ['ram', "No, no. It's one short, one long, one short."],
+                ['ad', "That's his sister!"],
+                ['ram', 'It is NOT his sister.'],
+                ['ad', 'Then ask him yourself. He tells everybody, all day long.']
+            ], diversMenu); } },
+            { text: "Is there anything I shouldn't do?", pick: () => sayLines([
+                ['ram', 'Three short. Three short means lunch.'],
+                ['ad', 'Somebody did it last summer. They lost a sandwich and a flipper.']
+            ], diversMenu) },
+            { text: 'What are you two doing down there?', pick: () => sayLines([
+                ['ad', 'We are counting fish.'],
+                ['ram', 'This is our third try. They keep moving.']
+            ], diversMenu) },
+            { text: 'You look good. Wet, but good.', pick: () => sayLines([['ram', 'You too. Dry, but good.']]) }
+        ]);
+    }
+    function whistleAtDivers() {
+        if (whistleWorks()) sayLines([['ram', 'Not at us! At him!']]);
+        else sayLines([[null, 'I blow the whistle at them. Pfff. Only air.'], ['ad', "There's something stuck in there."], ['ram', "We do fish. We don't do whistles."]]);
+        return null;
     }
 
     function takeWhistle() {
@@ -8830,7 +9056,8 @@
         showChoices([
             { text: 'One long.', pick: () => say('A ferry answers. It sounds confused.') },
             { text: 'Three short.', pick: () => sayLines([['dolphin', 'Eee! Eee! Eee!'], [null, 'He looks at my hands. No fish. He looks at my face. He is very disappointed in me.']]) },
-            { text: 'One short, two long.', pick: () => say('A fin stops, listens, and swims on. I think I called somebody else.') },
+            { text: 'One long, two short.', pick: () => say('A fin stops, listens, and swims on. I think I called somebody else.') },
+            { text: 'Short, long, short.', pick: () => say("A smaller fin comes up, turns round, and goes away again. All right. That was his sister.") },
             { text: 'Two short, one long.', pick: () => {
                 flags.lensFound = true;
                 flags.dolphinJump = (flags.dolphinJump || 0) + 1;
@@ -8841,7 +9068,7 @@
                     [null, "Up he goes, right out of the water, and drops something shiny at my feet. A telescope lens! Not a scratch on it."]
                 ]);
             } },
-            { text: 'Not at all.', pick: () => say('Probably wise. There were rules about this.') }
+            { text: 'Not at all.', pick: () => say('Probably wise. I like my sandwiches.') }
         ]);
         return null;
     }
@@ -10013,7 +10240,7 @@
         const img = art('prop-' + name);
         if (img) ctx.drawImage(img, ...place);
     }
-    for (const name of 'cat-key light-pull arrivals-board reef-door-open-2 peacock-frames peacock-fan beach-rules bus-stop clay-horse desk-bare desk-gear desk-lamp desk-lens dial dial-needle dolphin-fin egypt-box-sand envelope exit-sign film-tin hatch-green hoist-control kilkenny-door-shut kilkenny-hole lemon nail newspaper photo-frame pigeon popcorn-box sheet-notes sheet-plan sheet-script sheet-yearbook shelf-40 shelf-40-taken station-wall sticker sticky-note street-note tape-player tape-player-open timetable whistle wax ramon-marks rishpon-plates'.split(' ')) art('prop-' + name);
+    for (const name of 'cat-key light-pull arrivals-board reef-door-open-2 peacock-frames peacock-fan bus-stop clay-horse desk-bare desk-gear desk-lamp desk-lens dial dial-needle dolphin-fin egypt-box-sand envelope exit-sign film-tin hatch-green hoist-control kilkenny-door-shut kilkenny-hole lemon nail newspaper photo-frame pigeon popcorn-box sheet-notes sheet-plan sheet-script sheet-yearbook shelf-40 shelf-40-taken station-wall sticker sticky-note street-note tape-player tape-player-open timetable whistle wax ramon-marks rishpon-plates'.split(' ')) art('prop-' + name);
 
     // OBJECT ANIMATION. Everything here only looks at flags, never sets them, so no puzzle or save
     // can depend on it. Someone who arrives later, or loads a save, sees only the end.
@@ -10549,7 +10776,9 @@
             if (fly < 0.9) { const x = 266 + fly * 122, y = 86 + fly * 7; px(x, y, 3, 1.6, '#fef3c7'); if (time % 0.8 < 0.3) px(x - 2, y, 2, 2, '#f87171'); }
             glow(302, 14, 90, '255, 214, 140', 0.12 + 0.02 * Math.sin(time * 1.4));
         },
+        home() { if (art('london-family')) ctx.drawImage(art('london-family'), 269, 58, 82, 60); }, // David, Basil and Miriam, in the frame over the fire
         festival(time) {
+            if (art('festival-sign')) ctx.drawImage(art('festival-sign'), 262, 30, 116, 48);
             if (art('festival-poster-lion')) ctx.drawImage(art('festival-poster-lion'), 182.5, 79, 40, 58);
             // The popcorn machine stands on the tin, and later on a popcorn box: the painted one, a little higher
             const pop = sinceIt('popcorn', flags.reelTaken, time), sway = pop < 1.2 && !ui.calm() ? Math.sin(pop * 46) * 2 * (1 - pop / 1.2) : 0;
@@ -10742,8 +10971,8 @@
             if (flags.domeOpen) { prop('reef-door-open-2', 108, 185, 43.5, 88); glow(142, 200, 16, '255, 205, 110', 0.35 + 0.06 * Math.sin(time * 4)); }
             if (!flags.whistleTaken) { prop('whistle', 168.25, 175.5, 8.5, 28.0); }
             if (!flags.waxTaken) { prop('wax', 441, 272.5, 16, 11); }
-            // The beach rules, and the bus stop
-            prop('beach-rules', 186, 250.0, 43.0, 47.0); prop('bus-stop', 6.5, 246.0, 24.0, 95.0);
+            // The bus stop
+            prop('bus-stop', 6.5, 246.0, 24.0, 95.0);
             if (engine.player.y >= 324) drawReefPeacock();
             // He jumps every time flags.dolphinJump goes up
             const jumps = flags.dolphinJump || 0, d = engine.dolphin || (engine.dolphin = { seen: jumps, at: -9 });
@@ -10861,8 +11090,13 @@
         dani: { x: 496, y: 292, file: 'dani-2' }, yuval: { x: 542, y: 295, file: 'party-e-2' }, tal: { x: 592, y: 297, file: 'party-d-2' },
         raz: { x: 468, y: 343, file: 'party-j-2' }, itamar: { x: 501, y: 344, file: 'party-a-2' },
         naomi: { x: 533, y: 346, file: 'party-b-2' }, rani: { x: 563, y: 350, file: 'party-c-2' },
+        // these six come later (isHere), and stand where the table was
+        ad: { x: 44, y: 297, file: 'ad', k: 0.6, late: true }, ram: { x: 90, y: 299, file: 'ram', k: 0.6, late: true },
+        ron: { x: 139, y: 296, file: 'party-m', late: true }, nina: { x: 183, y: 298, file: 'party-n', late: true },
+        sharon: { x: 70, y: 343, file: 'party-o', late: true }, daphna: { x: 158, y: 344, file: 'party-l', late: true },
         kids: { x: 141, y: 356, file: 'party-kids' } // two of them, hand in hand: still, talking, cheering, her blink, his blink
     };
+    const isHere = id => !PARTY[id].late || !!(flags.lateGuests || flags.gameComplete), guestsHere = () => Object.keys(PARTY).filter(isHere);
     const PARTY_GATE = { x: 72, y: 338 };
     const KIDS_FOOT = 52; // where in each picture of the two Noga stands
     const KIDS_WAIT = 300, KIDS_LATER = 348; // where they are before he comes in, and when the table is laid
@@ -10873,6 +11107,15 @@
         idan: { file: 'party-g', hand: [-47, 4], way: [[232, 295], [214, 312], [64, 312], [43, 296]], wait: 0.35, step: 0, after: { x: 209, y: 341 } },
         ori: { file: 'party-h', hand: [-24, -9], way: [[371, 295], [352, 284], [66, 284]], wait: 0, step: 4, after: { x: 238, y: 323 } }
     };
+    // How the late guests walk in: when each one starts, and how far one round of four pictures takes them.
+    const LATE_WALK = {
+        nina: { wait: 0, stride: 66 }, ron: { wait: 0.75, stride: 70 }, ram: { wait: 1.7, stride: 66 }, ad: { wait: 2.5, stride: 66 },
+        daphna: { wait: 0.35, stride: 64 }, sharon: { wait: 1.8, stride: 64 }
+    }, LATE_SPEED = 62, LATE_FROM = -48;
+    function lateWalk(id) {
+        const g = PARTY[id], gone = Math.max(0, engine.party.t - LATE_WALK[id].wait) * LATE_SPEED, x = LATE_FROM + gone;
+        return x < g.x ? { x, y: g.y, facing: 1, walking: true, gone } : g;
+    }
     const PARTY_CHAIRS = [['party-chair-3', 376, 324], ['party-chair-2', 262, 354], ['party-chair-2', 322, 354]];
     const LIFTING = ['call', 'lift', 'carry', 'lower'], CARRY_SECONDS = 3.3, NOAM_HAND = 36;
     const partyClock = { now: 0, home: -99, run: -99, table: -99 };
@@ -10955,6 +11198,7 @@
         if (lift && p && p.phase === 'call') return partyWalk(lift, p.t);
         if (lift && lifting()) return { x: partyTableX() + lift.hand[0] - 34, y: partyTableY() + lift.hand[1], facing: 1 };
         if (lift && flags.partyTable) return lift.after;
+        if (g.late && p && p.phase === 'arriving') return lateWalk(id);
         if (id === 'rani' && p && p.phase === 'up') {
             const k = smooth(Math.min(1, p.t / 1.3)), to = { x: engine.player.x + 44, y: engine.player.y + 2 };
             return { x: g.x + (to.x - g.x) * k, y: g.y + (to.y - g.y) * k - (k < 1 ? Math.abs(Math.sin(p.t * 11)) * 3 : 0), up: k === 1 };
@@ -10964,7 +11208,7 @@
     const partyCarried = () => !!engine.party && ['carried', 'last', 'credits'].includes(engine.party.phase);
     const guestArt = (id) => art(PARTY[id].file);
     function guestSize(id) {
-        const img = guestArt(id), k = 0.5;
+        const img = guestArt(id), k = PARTY[id].k || 0.5;
         if (id === 'kids') return { w: 84, h: img ? img.height : 96 };
         return img ? { w: img.width / 5 * k, h: img.height * k } : { w: 50, h: 140 };
     }
@@ -10980,7 +11224,7 @@
         return { x: at.x, y: at.y - guestSize(id).h };
     }
     // Left to themselves they talk in twos. (Every guest is painted looking left.)
-    const PARTY_FACING = { idan: 1, noa: -1, reut: -1, ori: 1, maya: -1, poppy: 1, dani: -1, yuval: 1, tal: -1, raz: 1, itamar: -1, naomi: 1, rani: -1 };
+    const PARTY_FACING = { idan: 1, noa: -1, reut: -1, ori: 1, maya: -1, poppy: 1, dani: -1, yuval: 1, tal: -1, raz: 1, itamar: -1, naomi: 1, rani: -1, ad: 1, ram: -1, ron: 1, nina: -1, sharon: 1, daphna: -1 };
     function guestFacing(id, at) {
         const p = engine.party, me = engine.player, dx = me.x - at.x, toHim = Math.abs(dx) < 10 ? 0 : Math.sign(dx);
         if (p && ['dark', 'lights', 'hug', 'home'].includes(p.phase)) return -1; // he comes in from the left
@@ -11042,6 +11286,14 @@
             return;
         }
         if (!img || (id === 'rani' && partyCarried())) return;
+        if (at.walking) {
+            const { stride } = LATE_WALK[id], sheet = art('party-late-' + id), k = (PARTY[id].k || 0.5) * 2;
+            if (sheet) {
+                blob(at.x, at.y + 1, 19, 3.5, 'rgba(0, 0, 0, 0.32)');
+                drawSquares('party-late-' + id, 4, Math.floor(at.gone / stride * 4) % 4, at.x, at.y, sheet.width / 8, 1, k);
+                return;
+            }
+        }
         const { w, h } = guestSize(id), n = Object.keys(PARTY).indexOf(id), beat = (time + n * 1.37) % 5.1;
         const talking = engine.dialogueTimer > 0 && (engine.dialogueSpeaker === id || engine.dialogueSpeaker === 'everybody');
         const i = id === 'rani' ? (at.up || (talking && engine.dialogueSpeaker === 'rani') ? 4 : beat > 4.95 ? 2 : beat > 3.4 ? 3 : (time + n) % 3 > 1.5 ? 1 : 0)
@@ -11067,8 +11319,8 @@
     }
     function drawParty(time, front) {
         partyClock.now = time;
-        for (const name of ['party-hug', 'party-noga-run', 'party-adam-run', 'party-noam-carry', 'party-noam-steps', 'party-g-walk', 'party-g-carry', 'party-g-steps', 'party-h-steps', 'party-h-walk', 'party-h-carry', 'party-ride']) art(name); // ready before they are needed
-        const line = engine.player.y, items = Object.keys(PARTY).map(id => ({ y: partySpot(id).y, draw: () => drawGuest(id, time) }));
+        for (const name of ['party-hug', 'party-noga-run', 'party-adam-run', 'party-noam-carry', 'party-noam-steps', 'party-g-walk', 'party-g-carry', 'party-g-steps', 'party-h-steps', 'party-h-walk', 'party-h-carry', 'party-ride', ...Object.keys(LATE_WALK).map(id => 'party-late-' + id)]) art(name); // ready before they are needed
+        const line = engine.player.y, items = guestsHere().map(id => ({ y: partySpot(id).y, draw: () => drawGuest(id, time) }));
         items.push({ y: partyTableY(), draw: drawPartyTable });
         for (const [name, x, y] of PARTY_CHAIRS) items.push({ y, draw: () => { blob(x, y - 1, 20, 3, 'rgba(0, 0, 0, 0.3)'); drawSquares(name, 1, 0, x, y + 2, (art(name)?.width || 50) / 2); } });
         if (!front) {
@@ -11127,11 +11379,13 @@
                 partyClock.table = partyClock.now;
                 world.party.setSolid(true);
                 Object.assign(me, world.party.place(376, 347), { facing: -1 });
-                engine.party = null;
-                endOfTheEvening();
+                lateArrival();
             }        } else if (p.phase === 'hug') {
             if (!kidsSpot().there) p.t = 0; // wait for the short legs
             else if (p.t > HUG[HUG.length - 1][0]) afterTheHug();
+        } else if (p.phase === 'arriving') { // in they come from the left, one after another
+            flags.lateGuests = true;
+            if (Object.keys(LATE_WALK).every(id => !lateWalk(id).walking)) theyAreHere();
         } else if (p.phase === 'dust' && p.t > 2.2) raniComes();
         else if (p.phase === 'last' && p.t > 3) { engine.party = { phase: 'credits', t: 0 }; startCredits(); }
     }
@@ -11161,6 +11415,8 @@
         ['WITH', 'HAZEL, ARTHUR, DANI, POPPY AND REUT'],
         ['AT THE TABLE', 'TAL, YUVAL, IDAN, NOA, ORI AND MAYA'],
         ['AND', 'ITAMAR, NAOMI, RAZ AND RANI'],
+        ['LATE, BUT NEVER MISSING,', 'RON, NINA, SHARON, AD, RAM AND DAPHNA'],
+        ['AT THE FESTIVAL', 'MERI, JONATHAN AND TAL'],
         ['AND, FIRST TO THE GATE,', 'NOGA AND ADAM'],
         ['THE KEY WAS KEPT WARM BY', 'SPINOZA'],
         ['NO DOLPHINS WERE', 'LEFT WITHOUT LUNCH'],
@@ -12862,6 +13118,13 @@
         });
     }
 
+    function showLunchPhoto() {
+        showPaper(`<img src="assets/saba-lunch.png" alt="Saba David eating lunch outside with two of his grandsons" style="display:block;width:auto;max-width:100%;max-height:50vh;margin:0 auto 10px;border:6px solid #f7f0de;image-rendering:pixelated">`,
+            'Put it back', () => sayLines([
+                [null, "Saba David, Idan and me, and three very large sandwiches."],
+                [null, "Nobody said a word until they were finished. It was one of our best conversations."]
+            ]), '#efe6cf');
+    }
     const YEARBOOK_LINES = {
         0: "The sky over our house, in crayon. That's the page Poppy's chart is missing.",
         1: "There's a hole in Poppy's chart, right over New York. This is about the right size."
@@ -12869,6 +13132,7 @@
     function showYearbook() {
         showPaper(`
             <div class="bday-front">HEATHCOTE SCHOOL</div>
+            <img src="assets/class-photo.png" alt="A school class in three rows, with their teacher" style="display:block;width:auto;max-width:100%;max-height:34vh;margin:0 auto 10px;border:6px solid #f7f0de;image-rendering:pixelated">
             <p data-by="narrator"><strong>Class photo.</strong> Three rows. Everybody is squinting, one shoe is untied, and somebody in the back row is holding a sandwich.</p>
             <p data-by="narrator"><strong>Soccer, the travel team.</strong> A whole row of muddy knees. Noam is the one looking at the ball and not at the camera.</p>
             <p data-by="narrator"><strong>Our class project: The Sky Over Home.</strong> A chart with every star joined to the next in wobbly crayon, and one line in the corner: <em>if you go far enough you can see it from the other side.</em></p>
@@ -14234,6 +14498,6 @@
 })();
 </script>
 <script src="telescope.js?v=4"></script>
-<script src="ui.js?v=1274"></script>
+<script src="ui.js?v=1276"></script>
 </body>
 </html>
