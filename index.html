@@ -123,7 +123,7 @@
         credits: [
             ['A STORY ABOUT', 'DAVID FINE, MAN OF STONE'],
             ['STORY AND ART BY', 'IDAN FINE'],
-            ['PROGRAMMED WITH', 'CLAUDE CODE'],
+            ['PLAY-TESTED BY', 'ORI ROY FINE'],
             ['ON THE ENGINE', 'ADVENTURER'],
             ['FOR NOAM\'S 40TH BIRTHDAY', 'AND THE WHOLE FINE FAMILY']
         ]
@@ -4823,6 +4823,12 @@
                         'Use': "I lie down on my back for a moment. Leaves, sky, leaves. 'You've got a bus,' says Reut.",
                         'Pick up': "I pick one blade of grass and try to whistle on it. It sounds like a sad duck."
                     }
+                },
+                {
+                    // The edge of the garden: an arrow, like everywhere else. The bicycle goes to the same bus.
+                    id: 'rWay', name: 'Way to the Bus',
+                    x: 588, y: 282, w: 52, h: 76, walkTo: { x: 606, y: 322 }, defaultVerb: 'Use',
+                    verbs: { 'Look at': "The path out to the road. The bus stops there, if you wave at it.", 'Use': () => takeBus(), 'Open': () => takeBus() }
                 },
                 {
                     id: 'rBike', name: 'Bicycle to the Bus',
@@ -12134,7 +12140,7 @@
 
     // Ways out: a plain click always goes there. Anything else is looked at first, and used from the second click on.
     const WAYS_OUT = new Set(['studioDoorSpot', 'courtyardExitSpot', 'kRoad', 'kDoor', 'jhbDoor', 'farmRoad', 'train', 'wayOut', 'homeDoor', 'trainsStairs', 'grandStairs', 'courtStairs', 'courtWay', 'readingDoor', 'egyptWay', 'rrDoor', 'staffDoor', 'vExit', 'egyptExit', 'duneLeft', 'duneRight',
-        'sDoor', 'sCanalWay', 'cOut', 'nStairs', 'dDoor', 'aDoor', 'fExit', 'clubDoor', 'yDoor', 'yRoad', 'lHall', 'lFront', 'tDoor', 'pDoor', 'jArch', 'rBike', 'mBus', 'ePath', 'eBus', 'oStairs', 'jDoor', 'zDoor', 'workshopSpot', 'wExit', 'bDoor', 'bPath']);
+        'sDoor', 'sCanalWay', 'cOut', 'nStairs', 'dDoor', 'aDoor', 'fExit', 'clubDoor', 'yDoor', 'yRoad', 'lHall', 'lFront', 'tDoor', 'pDoor', 'jArch', 'rBike', 'rWay', 'mBus', 'ePath', 'eBus', 'oStairs', 'jDoor', 'zDoor', 'workshopSpot', 'wExit', 'bDoor', 'bPath']);
     // Which way the arrow points over a way out: off the edge of the picture, towards the player, or in through a door.
     function wayFrom(spot) {
         if (!spot || !(WAYS_OUT.has(spot.id) || spot.id === 'taxi' || (spot.id === 'sStop' && flags.schoolOpen) || (spot.id === 'pHouse' && flags.gameComplete))) return '';
