@@ -247,6 +247,7 @@
         dialsSet: 0,            // Rishpon: how many dials he has turned so far
         dialPicks: '',          // and to what
         dialsSolved: false,     // Rishpon: 1948, 40, 3
+        chatted: '',            // who he has had a little talk with: only then do their useful questions show up
         boardRead: false,       // Eilat: Ad and Ram said that he comes to his own name (it used to be on a board)
         whistleTaken: false,    // Eilat: whistle from the hut; it makes no sound
         whistleFixed: false,    // Rishpon: Reut got the seed out of it
@@ -6668,13 +6669,13 @@
     }
     function salmaMenu() {
         talk([
-            ...(flags.boxTried && !flags.boxDug && !engine.inventory.includes('digTrowel') ? [{ text: 'Could I borrow your trowel?', pick: () => { sayLines([
+            ...(flags.boxTried && !flags.boxDug && !engine.inventory.includes('digTrowel') ? [{ clue: true, text: 'Could I borrow your trowel?', pick: () => { sayLines([
                 ['salma', 'Nobody borrows my trowel.'],
                 [null, "It's my grandfather's box. He would have asked nicely."],
                 ['salma', '...One hour. And you dig DOWN, not sideways. People always dig sideways.']
             ], () => { addItem('digTrowel'); salmaMenu(); }); } }] : []),
             ...(flags.boxOpened ? [{ text: 'I came here by mistake.', pick: () => sayLines([['salma', 'So did Napoleon.']], salmaMenu) }]
-                : canRide() && flags.boxDug && !flags.camelKeyTaken ? [{ text: "It's locked. Do you have the key?", pick: () => sayLines([['salma', "Ask the camel. His family has been looking after that box since the fifties. I asked him once. He looked at me until I apologised."]], salmaMenu) }] : []),
+                : canRide() && flags.boxDug && !flags.camelKeyTaken ? [{ clue: true, text: "It's locked. Do you have the key?", pick: () => sayLines([['salma', "Ask the camel. His family has been looking after that box since the fifties. I asked him once. He looked at me until I apologised."]], salmaMenu) }] : []),
             { text: "My brother's mother-in-law was born here, in Giza.", pick: () => sayLines([
                 ['salma', "Really? Then why are you digging up YOUR family's box?"],
                 [null, "You're right. Wrong family story. That one is for Noa's game."],
@@ -6684,7 +6685,7 @@
                 ['salma', "He's at lunch. He still says it. He is IN Egypt. We have told him."]
             ], salmaMenu) },
             { text: "I'll let you get on.", pick: () => {} }
-        ]);
+        ], 'salma');
     }
 
     for (const [room, spots] of Object.entries({
@@ -7125,15 +7126,15 @@
     }
     function librarianMenu() {
         talk([
-            { text: "I'm looking for David Fine.", pick: () => sayLines([['librarian', "We don't file people here. People move about. We file what they leave behind."]], librarianMenu) },
-            { text: 'How does the catalogue work?', pick: () => sayLines([['librarian', "Beautifully. Every card sends you to another card. For many of our readers it's the only exercise they get."]], librarianMenu) },
             { text: 'Did a sculptor ever sit in here?', pick: () => sayLines([
                 ['librarian', "One did. He came in out of the rain, with clay under his fingernails, and drew my hands when he thought I wasn't looking."],
                 [null, 'Was it any good?'],
                 ['librarian', 'I still have it.']
             ], librarianMenu) },
+            { text: "I'm looking for David Fine.", pick: () => sayLines([['librarian', "We don't file people here. People move about. We file what they leave behind."]], librarianMenu) },
+            { clue: true, text: 'How does the catalogue work?', pick: () => sayLines([['librarian', "Beautifully. Every card sends you to another card. For many of our readers it's the only exercise they get."]], librarianMenu) },
             { text: "I'll keep looking.", pick: () => sayLines([['librarian', "That's what it's for."]]) }
-        ]);
+        ], 'librarian');
         return null;
     }
     function rideLadder() {
@@ -7172,7 +7173,7 @@
 
     function keeperMenu() {
         const opts = [];
-        if (!flags.familyProven) opts.push({ text: "I'm David Fine's grandchild.", pick: () => askProof() });
+        if (!flags.familyProven) opts.push({ clue: true, text: "I'm David Fine's grandchild.", pick: () => askProof() });
         opts.push({ text: 'What is this place?', pick: () => sayLines([
             ['pemberton', 'The Restricted Archives. It is restricted because nobody can find it.'],
             ['pemberton', 'People leave things here to be kept safe. Most of them never come back. I keep them anyway. That is rather the point.']
@@ -7183,7 +7184,7 @@
         ], keeperMenu) });
         opts.push({ text: 'Who is the scarf for?', pick: () => sayLines([['pemberton', 'The scarf is for February.']], keeperMenu) });
         opts.push({ text: "I'll look around.", pick: () => sayLines([['pemberton', 'Do. Touch nothing.']]) });
-        talk(opts);
+        talk(opts, 'pemberton');
     }
 
     function askProof() {
@@ -7471,7 +7472,7 @@
 
     function clockmakerMenu() {
         const opts = [];
-        if (!flags.keyFound) opts.push({ text: 'I need the key to the souterrain.', pick: () => sayLines([
+        if (!flags.keyFound) opts.push({ clue: true, text: 'I need the key to the souterrain.', pick: () => sayLines([
             ['brouwer', 'It is on the counter.'],
             [null, "There's a cat on the counter."],
             ['brouwer', 'Yes.']
@@ -7489,7 +7490,7 @@
             ['brouwer', 'I never repaired it. Everybody should know one honest liar.']
         ], clockmakerMenu) });
         opts.push({ text: 'Tot ziens.', pick: () => sayLines([['brouwer', 'Not bad. Terrible, but not bad.']]) });
-        talk(opts);
+        talk(opts, 'brouwer');
     }
 
     function warmTheCat() {
@@ -7709,7 +7710,7 @@
             ['sal', "The Iron Lily. A bass player opened it, Lou Hartley. He wanted somewhere he couldn't be asked to stop at eleven."],
             ['sal', "Lou's gone now. I still don't stop at eleven."]
         ], salMenu) }];
-        if (!flags.jukeToken) opts.push({ text: 'Does the jukebox work?', pick: () => sayLines([
+        if (!flags.jukeToken) opts.push({ clue: true, text: 'Does the jukebox work?', pick: () => sayLines([
             ['sal', "It works for me. There, I've put a token in. Everybody gets one, and it always comes back."],
             [null, "What do I play?"],
             ['sal', "I never tell people that. It's the only thing I get to find out about them."]
@@ -7719,7 +7720,7 @@
             ['sal', "Lou used to say he played better on the nights that man was in. Somebody was really looking."]
         ], salMenu) });
         opts.push({ text: "I'll look around.", pick: () => sayLines([['sal', "You do that. Nothing in here is in a hurry."]]) });
-        talk(opts);
+        talk(opts, 'sal');
     }
 
     function talkToRegular() {
@@ -7825,26 +7826,26 @@
 
     function daniMenu() {
         const opts = [];
-        if (!flags.passFound) opts.push({ text: 'You have a festival pass for me?', pick: () => sayLines([
+        if (!flags.passFound) opts.push({ clue: true, text: 'You have a festival pass for me?', pick: () => sayLines([
             ['dani', "I did. I had it in my hand this morning. Then the phone rang, and it hasn't stopped since."],
             ['dani', "I was writing my speech for tonight, and I needed a bookmark. So it's in a book. What I can't tell you is which one."]
         ], daniMenu) });
-        else if (!flags.reelGiven) opts.push({ text: 'What do they need at the festival?', pick: () => sayLines([
+        else if (!flags.reelGiven) opts.push({ clue: true, text: 'What do they need at the festival?', pick: () => sayLines([
             ['dani', "Remember the lion? 'Through the Lion's Eyes.' You wrote it, and I always said that one day I'd film it. Well. It's tonight."],
             ['dani', flags.tapeIn ? "The words are in the machine? Then it's only the picture. I gave it to them this morning, in a round tin. How do you lose a round tin?"
                 : flags.cassetteTaken ? "And you have the story with you! The lion never says a word. It's all in what he thinks, and that part is yours. Take it to the booth."
                 : "The picture is ready. But the lion never says a word. It's all in what he thinks, and that part is yours. I need the story you wrote."],
             ...(flags.cassetteTaken ? [] : [[null, "It's on my old computer. In Amsterdam."], ['dani', "Then you'd better hurry. You've been getting me out of trouble for years. Don't stop today."]])
         ], daniMenu) });
-        if (flags.chartJoined) opts.push({ text: 'Look what Poppy drew.', pick: () => showDaniChart() });
-        if (!flags.chartJoined) opts.push({ text: 'What is Poppy up to, in Boston?', pick: () => sayLines([
+        if (flags.chartJoined) opts.push({ clue: true, text: 'Look what Poppy drew.', pick: () => showDaniChart() });
+        if (!flags.chartJoined) opts.push({ clue: true, text: 'What is Poppy up to, in Boston?', pick: () => sayLines([
             ['dani', "She's drawing your whole journey, in stars. Every city where my father left you a piece of the story. When they're all on her chart, you'll see where he's sending you next."],
             ['dani', flags.laidYearbook ? "And she has the piece from here already. She rang me about the crayon."
                 : flags.schoolBoxFound ? "The piece from here was the last thing missing, and now it's in your bag. She'll be at the window."
                 : flags.reelGiven ? "She's still missing the piece from here. It's with your old school things, in the study in Scarsdale. You have the key now."
                 : "She's still missing the piece from here. It's in the study in Scarsdale, with your old school things. I'll see that you get the key. But first, the lion."]
         ], daniMenu) });
-        if (flags.scarsdaleVisited && !flags.reelGiven) opts.push({ text: 'Who has the key to the study in Scarsdale?', pick: () => sayLines([
+        if (flags.scarsdaleVisited && !flags.reelGiven) opts.push({ clue: true, text: 'Who has the key to the study in Scarsdale?', pick: () => sayLines([
             ['dani', "The man at the rope, at the festival. I left it with him, so that I couldn't lose that too. Bring him our film."]
         ], daniMenu) });
         opts.push({ text: 'So this festival is all yours?', pick: () => sayLines([
@@ -7864,7 +7865,7 @@
             ['dani', "I always brushed it off. I wouldn't now. He was my father, and he was my friend. I still save things up to tell him."]
         ], daniMenu) });
         opts.push({ text: "I'd better go.", pick: () => sayLines([['dani', 'Go, go! And look at everything twice. The second time is when you see it.'], ...(flags.supperEaten ? [] : [['dani', "And come back for supper. I made that whole pot for you."]])]) });
-        talk(opts);
+        talk(opts, 'dani');
     }
 
     // The notes on the studio door. The one about his speech comes last.
@@ -7927,16 +7928,19 @@
     const ASK_DIRECTOR = ['doorkeeper', "If you haven't got them, ask the director. He's at home, telling everybody that he's calm."];
     const BOTH_HALVES = "The picture and the words! They only have to meet. That's what we have a booth for.";
     function talkToDoorkeeper() {
-        sayLines([['doorkeeper', flags.reelGiven ? "They're on the second showing. A man in row four has cried twice." : flags.passShown ? engine.inventory.includes('soundReel') ? "Wait. That face. That's the face of somebody with a film." : "Any luck? Two hundred people in there, and nobody has left. They trust him." : 'Good evening. Pass?']], () => talk([
-            ...(!flags.passShown && engine.inventory.includes('guestPass') ? [{ text: "Here's my pass.", pick: () => showPass() }] : []),
-            ...(flags.passShown && !flags.reelGiven && !engine.inventory.includes('soundReel') ? [{ text: 'What exactly is missing?', pick: () => sayLines([
+        sayLines([['doorkeeper', flags.reelGiven ? "They're on the second showing. A man in row four has cried twice." : flags.passShown ? engine.inventory.includes('soundReel') ? "Wait. That face. That's the face of somebody with a film." : "Any luck? Two hundred people in there, and nobody has left. They trust him." : 'Good evening. Pass?']], doorkeeperMenu);
+    }
+    function doorkeeperMenu() {
+        talk([
+            ...(!flags.passShown && engine.inventory.includes('guestPass') ? [{ clue: true, text: "Here's my pass.", pick: () => showPass() }] : []),
+            ...(flags.passShown && !flags.reelGiven && !engine.inventory.includes('soundReel') ? [{ clue: true, text: 'What exactly is missing?', pick: () => sayLines([
                 ...(flags.reelTaken ? [] : [['doorkeeper', "The picture. The director brought it in himself this morning, in a round tin. Then one of us tidied up. It was not my finest hour."]]),
                 ...(flags.cassetteTaken ? [] : [['doorkeeper', "And the words. He said the writer was bringing them. He asked me four times whether you'd come."], ASK_DIRECTOR]),
                 ...(flags.reelTaken && flags.cassetteTaken ? [['doorkeeper', "Nothing, by the look of you. But a picture here and some words there isn't a film. That's what we have a booth for."]] : [])
             ]) }] : []),
-            { text: 'Have you ever let anybody in without a pass?', pick: () => sayLines([['doorkeeper', 'Once. It was a dog. The dog had confidence.']]) },
+            { text: 'Have you ever let anybody in without a pass?', pick: () => sayLines([['doorkeeper', 'Once. It was a dog. The dog had confidence.']], doorkeeperMenu) },
             { text: 'Later.', pick: () => sayLines([['doorkeeper', "I'll be at the rope."]]) }
-        ]));
+        ], 'doorkeeper');
     }
 
     function showPass() {
@@ -8209,12 +8213,12 @@
 
     function poppyMenu() {
         const opts = [];
-        if (!flags.chartJoined) opts.push({ text: 'What are you drawing?', pick: () => sayLines([
+        if (!flags.chartJoined) opts.push({ clue: true, text: 'What are you drawing?', pick: () => sayLines([
             ['poppy', "Your journey, darling. David left a piece of the story in every city, and you've been going round after him, picking them up."],
             ['poppy', "One paper from each city, one star for each paper. When they're all joined up, we'll see where he's sending you next."]
         ], poppyMenu) });
-        if (!flags.chartJoined && laidCount() === 4) opts.push({ text: 'Give me the pencil.', pick: () => joinStars() });
-        else if (!flags.chartJoined) opts.push({ text: 'Which papers do you need?', pick: () => sayLines([
+        if (!flags.chartJoined && laidCount() === 4) opts.push({ clue: true, text: 'Give me the pencil.', pick: () => joinStars() });
+        else if (!flags.chartJoined) opts.push({ clue: true, text: 'Which papers do you need?', pick: () => sayLines([
             ...(laidCount() ? [['poppy', !flags.laidPlan ? "Johannesburg is still empty. I don't know how it began. Somebody had to leave before they could arrive."
                 : !flags.laidNotes ? "There's nothing on my chart between Africa and the rest of you. How did you all get across?"
                 : !flags.laidScript ? "It's very empty over Holland. And you lived there. Were you quiet as a boy? I don't believe it."
@@ -8227,6 +8231,12 @@
         ], poppyMenu) });
         if (!flags.chartJoined && flags.egyptVisited) opts.push({ text: 'Where does Egypt go?', pick: () => sayLines([
             ['poppy', "Egypt was a detour, darling. There's one in every family trip. It goes in the story, not on the chart."]
+        ], poppyMenu) });
+        opts.push({ text: 'Since when do you look at stars?', pick: () => sayLines([
+            ['poppy', "Since I retired. Basil and I were doctors. For all those years, the only thing I ever looked up was a dose."],
+            ['poppy', "Now I keep going home to Greece. No patients, no telephone, no street lights. One night I looked up and thought: who left all of those on?"],
+            [null, "And now you have a telescope in the living room."],
+            ['poppy', "I know. It's not like me at all. I've examined myself, and I can't find anything wrong."]
         ], poppyMenu) });
         opts.push({ text: 'Why stars?', pick: () => sayLines([
             ['poppy', "Because everybody in this story keeps moving. If you want to find your way, you need one thing that doesn't."],
@@ -8250,14 +8260,8 @@
             [null, "I may have been a little bit angry with him. And I may have known where to look."],
             ['poppy', "Darling, I was a doctor. I know a guilty face when I see one. But you were so proud of finding it!"]
         ], poppyMenu) });
-        opts.push({ text: 'Since when do you look at stars?', pick: () => sayLines([
-            ['poppy', "Since I retired. Basil and I were doctors. For all those years, the only thing I ever looked up was a dose."],
-            ['poppy', "Now I keep going home to Greece. No patients, no telephone, no street lights. One night I looked up and thought: who left all of those on?"],
-            [null, "And now you have a telescope in the living room."],
-            ['poppy', "I know. It's not like me at all. I've examined myself, and I can't find anything wrong."]
-        ], poppyMenu) });
         opts.push({ text: "I'll look around.", pick: () => sayLines([['poppy', "Look at anything you like. If it falls on you, it was going to anyway."]]) });
-        talk(opts);
+        talk(opts, 'poppy');
     }
 
     function lookAtTable() {
@@ -8371,18 +8375,18 @@
     }
     function caretakerMenu() {
         talk([
-            ...(flags.toolsTraded ? [{ text: 'It was in the drawer.', pick: () => sayLines(flags.dialsSolved ? [
+            ...(flags.toolsTraded ? [{ clue: true, text: 'It was in the drawer.', pick: () => sayLines(flags.dialsSolved ? [
                 ['caretaker', 'Of course it was in the drawer. In this building things stay where you put them. Also the people.']
             ] : [
                 ['caretaker', "The sculptor's tools. So you are the one who comes and asks for Arthur by name."],
                 ['caretaker', 'He came to visit once, and he told me about a lock he had built. Nobody can open it. He was very proud of this.'],
                 [null, "I know that lock. It's in Reut's garden. My wife can open anything, and she isn't on speaking terms with it."],
                 ['caretaker', 'Your wife is in Rishpon, and you are here, with me? Go, go!']
-            ]) }] : flags.drawerUnlocked ? [{ text: "The drawer won't open.", pick: () => sayLines([
+            ]) }] : flags.drawerUnlocked ? [{ clue: true, text: "The drawer won't open.", pick: () => sayLines([
                 ['caretaker', "The key is good. The wood is old. In winter it drinks the rain, and then it's fat, and then it's stubborn."],
                 [null, 'So what do you do?'],
                 ['caretaker', "Me? I wait for summer. One student couldn't wait. He went down to the sea for a week, and since then the third drawer goes like butter. He never told me how."]
-            ], caretakerMenu) }] : flags.crownSeen && !flags.drawerKeyGiven ? [{ text: "There's a locked drawer in there.", pick: () => whoseDrawer() }] : []),
+            ], caretakerMenu) }] : flags.crownSeen && !flags.drawerKeyGiven ? [{ clue: true, text: "There's a locked drawer in there.", pick: () => whoseDrawer() }] : []),
             { text: 'My dad studied here. And my uncle Dani.', pick: () => sayLines([
                 ['caretaker', 'Two brothers? Then one of them was tidy.'],
                 [null, 'How did you know?'],
@@ -8393,7 +8397,7 @@
                 ['caretaker', "You get used to noise in one week. To quiet, I am still getting used."]
             ], caretakerMenu) },
             { text: "I'll look around.", pick: () => sayLines([['caretaker', 'With the eyes. And the drawers, please, one at a time.']]) }
-        ]);
+        ], 'caretaker');
     }
     // He keeps every key, and he wants a name.
     function whoseDrawer() {
@@ -8581,18 +8585,18 @@
 
     function reutMenu() {
         const opts = [];
-        if (!flags.dialsSolved) opts.push({ text: 'Tell me about the lock.', pick: () => sayLines([
+        if (!flags.dialsSolved) opts.push({ clue: true, text: 'Tell me about the lock.', pick: () => sayLines([
             ['reut', 'Your grandfather built it into the wall, with gears from an old tractor. Three dials. I can fix anything, and that thing just looks at me.'],
             ['reut', "I asked him what was supposed to be on those three plates. He said he'd already cut it once, in stone, and he wasn't going to do it twice."],
             ['reut', "But today you've been everywhere he ever was. So go on, impress me."]
         ], reutMenu) });
-        else if (engine.inventory.includes('brassPart')) opts.push({ text: 'What is this brass part for?', pick: () => sayLines([
+        else if (engine.inventory.includes('brassPart')) opts.push({ clue: true, text: 'What is this brass part for?', pick: () => sayLines([
             ['reut', "Those teeth? No idea. But he once told me he'd made a door with no handle, for a place with no roof. I thought it was a riddle. With him it was usually a door."]
         ], reutMenu) });
-        opts.push({ text: 'Why a container?', pick: () => sayLines([['reut', "Your grandfather told me his whole life came in one crate. So I got a bigger crate."]], reutMenu) });
         opts.push({ text: 'I missed you.', pick: () => sayLines([['reut', "Good. I missed you too. I'd say it more nicely, but I'm in the middle of a hinge."]], reutMenu) });
+        opts.push({ text: 'Why a container?', pick: () => sayLines([['reut', "Your grandfather told me his whole life came in one crate. So I got a bigger crate."]], reutMenu) });
         opts.push({ text: 'See you tonight.', pick: () => sayLines([['reut', "I'll hold you to that. Take an orange for the bus."]]) });
-        talk(opts);
+        talk(opts, 'reut');
     }
 
     // The whistle from Eilat: there is a seed in it, and she has a vise. In an old save it may have worked already.
@@ -8921,7 +8925,7 @@
     function meriMenu() {
         talk([
             { text: 'How is Dani?', pick: () => sayLines([['meri', "Very calm. He has called four times to tell me so."]], meriMenu) },
-            ...(flags.passShown && !flags.reelTaken ? [{ text: 'I heard you lost a film.', pick: () => sayLines([
+            ...(flags.passShown && !flags.reelTaken ? [{ clue: true, text: 'I heard you lost a film.', pick: () => sayLines([
                 ['meri', "It isn't lost. It's in this room somewhere. A round tin, about this big. I put it down for one minute."],
                 ['meri', "One minute is a very long time at a festival. Everybody was tidying up."]
             ], meriMenu) }] : []),
@@ -8931,7 +8935,7 @@
             flags.reelGiven
                 ? { text: 'See you soon, Meri.', pick: () => sayLines([['meri', "Soon, please. And eat something on the way!"]]) }
                 : { text: 'See you inside.', pick: () => sayLines([['meri', "Front row. I kept you a seat, and I told people it was broken."]]) }
-        ]);
+        ], 'meri');
     }
     function talkToJonathan() {
         const met = turns.jonathan; turns.jonathan = 1;
@@ -8949,7 +8953,7 @@
     }
     function jonathanMenu() {
         talk([
-            ...(!flags.reelGiven && !engine.inventory.includes('soundReel') ? [{ text: 'How does that machine work?', pick: () => sayLines([
+            ...(!flags.reelGiven && !engine.inventory.includes('soundReel') ? [{ clue: true, text: 'How does that machine work?', pick: () => sayLines([
                 ['jonathan', "It has two places. The picture goes in one, and the words go in the other. It doesn't mind which comes first."],
                 ['jonathan', "It minds if you hit it. I learned that this morning."]
             ], jonathanMenu) }] : []),
@@ -8959,7 +8963,7 @@
                 ['jonathan', 'It stops. You should have heard them gasp.']
             ], jonathanMenu) },
             { text: "I'll leave you to it.", pick: () => sayLines([['jonathan', flags.reelGiven ? "Go and write the next one. I'll keep the machine warm." : "Bring me something with a lion in it."]]) }
-        ]);
+        ], 'jonathan');
     }
     function talkToYoungTal() {
         const met = turns.taljr; turns.taljr = 1;
@@ -8983,12 +8987,12 @@
                 [null, 'What would you take?'],
                 ['taljr', 'The popcorn is my job, so I take a handful every time I walk past.']
             ], taljrMenu) },
-            ...(!flags.reelTaken ? [{ text: 'Is that machine all right?', pick: () => sayLines([
+            ...(!flags.reelTaken ? [{ clue: true, text: 'Is that machine all right?', pick: () => sayLines([
                 ['taljr', "It wobbled all morning. Then it stopped. I don't ask questions."]
             ], taljrMenu) }] : []),
             { text: 'Do you make films too?', pick: () => sayLines([['taljr', 'Somebody in this family has to watch them.']], taljrMenu) },
             { text: 'Keep some for me.', pick: () => sayLines([['taljr', "I'll try. I can't promise. It's very good popcorn."]]) }
-        ]);
+        ], 'taljr');
     }
 
     // --- Eilat ---
@@ -9011,9 +9015,18 @@
     }
     function diversMenu() {
         talk([
-            { text: 'How do you call a dolphin?', pick: () => { flags.boardRead = true; sayLines([
-                ['ad', "You can't call just any dolphin. Every one of them has a whistle of his own. It's like a name."],
-                ['ram', 'But that one only comes to his own.'],
+            { text: 'What are you guys doing here?', pick: () => sayLines([
+                ['ad', 'We are counting fish.'],
+                ['ram', 'This is our third try. They keep moving.'],
+                ['ad', "And there's a dolphin out there who eats the ones we've already counted."]
+            ], diversMenu) },
+            { text: 'Is it cold in there?', pick: () => sayLines([
+                ['ram', 'Not at all.'],
+                ['ad', "He said that yesterday, too. It took him an hour to say it."]
+            ], diversMenu) },
+            { clue: true, text: 'That dolphin. Does he ever come over here?', pick: () => { flags.boardRead = true; sayLines([
+                ['ad', "When he wants to. You can't call just any dolphin. Every one of them has a whistle of his own. It's like a name."],
+                ['ram', 'And that one only comes to his own.'],
                 [null, 'So what is it?'],
                 ['ad', 'One long, two short.'],
                 ['ram', "No, no. It's one short, one long, one short."],
@@ -9021,16 +9034,12 @@
                 ['ram', 'It is NOT his sister.'],
                 ['ad', 'Then ask him yourself. He tells everybody, all day long.']
             ], diversMenu); } },
-            { text: "Is there anything I shouldn't do?", pick: () => sayLines([
+            ...(flags.boardRead ? [{ clue: true, text: "Is there anything I shouldn't do?", pick: () => sayLines([
                 ['ram', 'Three short. Three short means lunch.'],
                 ['ad', 'Somebody did it last summer. They lost a sandwich and a flipper.']
-            ], diversMenu) },
-            { text: 'What are you two doing down there?', pick: () => sayLines([
-                ['ad', 'We are counting fish.'],
-                ['ram', 'This is our third try. They keep moving.']
-            ], diversMenu) },
+            ], diversMenu) }] : []),
             { text: 'You look good. Wet, but good.', pick: () => sayLines([['ram', 'You too. Dry, but good.']]) }
-        ]);
+        ], 'divers');
     }
     function whistleAtDivers() {
         if (whistleWorks()) sayLines([['ram', 'Not at us! At him!']]);
@@ -12502,8 +12511,15 @@
         engine.choicesOpen = options;
     }
     // Choices that are things he says: he says the one that was picked, and then gets his answer.
-    function talk(options) {
-        showChoices(options.map(o => ({ text: o.text, pick: () => sayLines([[null, o.text]], o.pick) })));
+    // With `who`: small talk first, goodbye last, and a question marked `clue` only once he has asked that person something else.
+    function talk(options, who = null) {
+        const bye = options[options.length - 1], small = options.filter(o => o !== bye && !o.clue);
+        const known = !who || !small.length || flags.chatted.split(' ').includes(who);
+        if (who) options = [...small, ...(known ? options.filter(o => o !== bye && o.clue) : []), bye];
+        showChoices(options.map(o => ({ text: o.text, pick: () => {
+            if (!known && small.includes(o)) flags.chatted = `${flags.chatted} ${who}`.trim();
+            sayLines([[null, o.text]], o.pick);
+        } })));
     }
     function hideChoices() {
         choicesEl.style.display = 'none';
@@ -14504,6 +14520,6 @@
 })();
 </script>
 <script src="telescope.js?v=4"></script>
-<script src="ui.js?v=1276"></script>
+<script src="ui.js?v=1277"></script>
 </body>
 </html>
