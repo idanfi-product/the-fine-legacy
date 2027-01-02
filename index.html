@@ -1676,7 +1676,14 @@
                         'Look at': () => lookAtFamily(),
                         'Pick up': () => takeHazelNote(), 'Pull': () => takeHazelNote(), 'Push': () => takeHazelNote(),
                         'Open': () => takeHazelNote(), 'Use': () => takeHazelNote()
-                    }
+                    },
+                    gone: () => flags.hazelNoteFound
+                },
+                {
+                    id: 'photoDown', name: 'Photograph', // the same one, standing on the floor with its back to him
+                    x: 150, y: 226, w: 64, h: 55, walkTo: { x: 236, y: 286 }, defaultVerb: 'Look at',
+                    verbs: { 'Look at': () => lookAtFamily(), 'Open': () => takeHazelNote(), 'Pick up': () => takeHazelNote(), 'Use': () => takeHazelNote(), 'Push': () => takeHazelNote(), 'Pull': () => takeHazelNote() },
+                    gone: () => !flags.hazelNoteFound
                 },
                 {
                     id: 'deskLampJhb', name: 'Desk Lamp',
@@ -6557,10 +6564,11 @@
         readingroom: [{ who: ['librarian'], file: 'librarian', x: 262, y: 268, h: 75.5, right: true, frames: 8 }]
     };
     const WALKERS = ['walk-jhb-1-2', 'walk-jhb-2-2', 'walk-jhb-3-2'];
-    setTimeout(() => { for (const list of Object.values(LOCALS)) list.forEach(p => art(p.file)); WALKERS.forEach(f => art(f)); art('jhb-balcony-2'); }, 4500);
+    setTimeout(() => { for (const list of Object.values(LOCALS)) list.forEach(p => art(p.file)); art('party-late-ad'); art('party-late-ram'); WALKERS.forEach(f => art(f)); art('jhb-balcony-2'); }, 4500);
 
     const MOUTHS = [1, 2, 1, 0, 1, 2, 0, 1, 0, 2, 1, 1, 0]; // closed, a little open, wide: talking is not a steady flap
     function drawLocal(p, time) {
+        if (engine.divers && DIVE[p.file]) { drawDiver(p, time); return; }
         const img = art(p.file);
         if (!img) return;
         const fw = img.width / (p.frames || 5), w = p.h * fw / img.height, beat = (time + p.x) % 4.7, says = engine.dialogueTimer > 0 ? p.who.indexOf(engine.dialogueSpeaker) : -1;
@@ -6573,6 +6581,73 @@
         if (says >= 0 ? engine.player.x > p.x + 8 : p.right) ctx.scale(-1, 1); // whoever is talking turns to him
         ctx.drawImage(img, f * fw, 0, fw, img.height, -w / 2, p.y - p.h * 0.9861, w, p.h);
         ctx.restore();
+    }
+    // The first time he comes to Eilat they are still in the sea: bubbles, two heads, and then they wade out and walk up to him.
+    // `way` is where each one meets the water or the sand; `at` is when his head comes up.
+    const DIVE = {
+        ad: { at: 2.6, way: [[396, 272], [352, 303], [204, 308]] },
+        ram: { at: 4.2, way: [[418, 275], [384, 306], [270, 309]] }
+    }, DIVE_STRIDE = 84, DIVE_RISE = 0.9;
+    function diversComeOut() {
+        if (ui.calm()) return;
+        Object.assign(engine.player, world.eilat.place(84, 330), { facing: 1 }); // he has just got off the bus
+        engine.divers = { t: 0.5, ad: 0, ram: 0, hold: true }; // they wait under water until he has said his piece about the place
+    }
+    const diveLength = ({ way: [a, b, c] }) => Math.hypot(b[0] - a[0], b[1] - a[1]) + Math.hypot(c[0] - b[0], c[1] - b[1]);
+    // After `gone` along his way: where he is, how big he looks from here, and how much of him is under water.
+    function diverAt(id, gone) {
+        const { way: [a, b, c] } = DIVE[id], first = Math.hypot(b[0] - a[0], b[1] - a[1]), wet = gone < first;
+        const [p, q] = wet ? [a, b] : [b, c], k = Math.min(1, wet ? gone / first : (gone - first) / Math.hypot(c[0] - b[0], c[1] - b[1]));
+        const size = wet ? 0.82 + 0.18 * k : 1;
+        return { x: p[0] + (q[0] - p[0]) * k, y: p[1] + (q[1] - p[1]) * k, size, deep: wet ? 116 * size * 0.79 * (1 - k) : 0, dry: gone - first };
+    }
+    function updateDivers(dt) {
+        const d = engine.divers;
+        if (d.hold && (engine.dialogueTimer > 0 || engine.lineQueue.length || engine.modalOpen)) return;
+        d.hold = false;
+        d.t += dt;
+        for (const id of ['ad', 'ram']) {
+            if (d.t < DIVE[id].at + DIVE_RISE + 0.5) continue;
+            const { deep, dry } = diverAt(id, d[id]);
+            d[id] += dt * (dry < 0 ? 13 + 17 * (1 - deep / 75) : Math.min(68, 32 + dry * 1.6)); // slowly while the water holds on to him
+        }
+        if (['ad', 'ram'].every(id => d[id] >= diveLength(DIVE[id]))) engine.divers = null;
+    }
+    function drawDiver(p, time) {
+        const id = p.file, d = engine.divers, { at } = DIVE[id], t = d.t - at;
+        if (d[id] >= diveLength(DIVE[id])) { engine.divers = null; drawLocal(p, time); engine.divers = d; return; } // he is there already, waiting for the other one
+        const { x, y, size, deep, dry } = diverAt(id, d[id]), half = v => Math.round(v * 2) / 2;
+        if (t < 0) { // bubbles first
+            if (t > -1.6) for (let i = 0; i < 7; i++) { const q = (time * 1.5 + i * 0.29) % 1; ctx.fillStyle = `rgba(232, 252, 255, ${0.9 * (1 - q)})`; ctx.fillRect(half(x - 7 + (i * 5) % 15), half(y - 1 - (i * 3) % 5), 1 + q * 2, 1 + q); }
+            return;
+        }
+        const sheet = art('party-late-' + id);
+        if (!sheet) return;
+        const up = Math.min(1, t / DIVE_RISE), under = deep + 26 * (1 - up) ** 2, k = 1.02 * size, feet = y + under, frame = Math.floor(d[id] / DIVE_STRIDE * 4) % 4;
+        const body = () => drawSquares('party-late-' + id, 4, frame, x, feet, sheet.width / 8, -1, k);
+        if (under < 1) { blob(x, y + 1, 19, 3.5, 'rgba(12, 10, 14, 0.34)'); body(); }
+        else {
+            const line = half(y + Math.sin(time * 2.2 + x * 0.05) * 0.7), shore = seaEdge[Math.max(0, Math.min(seaEdge.length - 1, Math.round((x - 172) / 2)))];
+            ctx.save(); ctx.beginPath(); ctx.rect(x - 60, 0, 120, line); ctx.clip(); body(); ctx.restore();
+            // Near the beach it is clear enough to see his legs
+            if (deep < 45) { ctx.save(); ctx.beginPath(); ctx.rect(x - 60, line, 120, Math.max(0, Math.min(7, shore - line))); ctx.clip(); ctx.globalAlpha = 0.3 * (1 - deep / 45); body(); ctx.restore(); }
+            // White water where it closes round him, and the rings it sends out
+            const wide = (under > 70 * size ? 10 : under > 42 * size ? 15 : 12) * size;
+            for (let i = -3; i <= 3; i++) { ctx.fillStyle = `rgba(240, 253, 255, ${0.55 + 0.35 * Math.sin(time * 7 + i * 2)})`; ctx.fillRect(half(x + i * wide / 3 - 2), half(line - 0.5 + (i % 2 ? 0 : 0.5)), 4, 1); }
+            for (let n = 0; n < 2; n++) {
+                const q = (time * 0.7 + n / 2) % 1, rx = wide + q * 15;
+                ctx.fillStyle = `rgba(226, 250, 250, ${0.6 * (1 - q)})`;
+                for (const side of [-1, 1]) { ctx.fillRect(half(x + side * rx - 3), half(line), 6, 0.5); ctx.fillRect(half(x + side * rx * 0.55 - 3), half(line + 1 + q * 2.5), 6, 0.5); }
+            }
+        }
+        // Coming up throws some water about, and it runs off him all the way up the beach
+        if (t < 0.7) for (let i = 0; i < 12; i++) { const a = (i - 5.5) / 5.5, q = t / 0.7; ctx.fillStyle = `rgba(226, 248, 255, ${1 - q})`; ctx.fillRect(half(x + a * (6 + 20 * q)), half(y - Math.sin(q * Math.PI) * (7 + (i * 5) % 11)), 1.5, 2); }
+        const tall = 112 * size - under;
+        if (up === 1 && tall > 20) for (let i = 0; i < 9; i++) {
+            const q = (time * 1.25 + i * 0.37) % 1, from = tall * (0.25 + 0.6 * ((i * 0.31) % 1));
+            ctx.fillStyle = `rgba(206, 240, 252, ${0.95 * (1 - q * 0.5)})`;
+            ctx.fillRect(half(x - 13 + (i * 11) % 27), half(y - from * (1 - q * q)), 1, 2);
+        }
     }
     // Somebody comes past every now and then, one way or the other
     function drawWalker(time) {
@@ -6705,7 +6780,7 @@
     })) for (const [id, name, x, y, w, h, walkTo, file, look, talks] of spots.reverse()) ROOMS[room].hotspots.unshift({
         id, name, x, y, w, h, walkTo, far: true, defaultVerb: 'Talk to', gone: () => !art(file), verbs: { 'Look at': look, 'Talk to': talks }
     });
-    ROOMS.eilat.hotspots.find(h => h.id === 'divers').onItem = { whistle: () => whistleAtDivers() };
+    Object.assign(ROOMS.eilat.hotspots.find(h => h.id === 'divers'), { onItem: { whistle: () => whistleAtDivers() }, gone: () => !!engine.divers });
 
     const CAB_LINES = {
         'Look at': "An old cream-coloured car, polished until the rust gave up. The little light on the roof says TAXI.",
@@ -6918,6 +6993,7 @@
         const act = { underground: 'ACT II: THE PASSAGE', street: 'ACT III: THE AMSTERDAM SOUTERRAIN', dani: 'ACT IV: THE AMERICAN PASSAGE', jerusalem: 'ACT V: THE SOUTHERN FINALE' }[id];
         if (act) engine.banner = { text: act, timer: 3.5 };
         sayLines(FIRST_VISIT[id]);
+        if (id === 'eilat') diversComeOut();
     }
 
     const goHome = () => enterRoom('home', { x: 560, y: 286, facing: -1 });
@@ -9889,7 +9965,7 @@
     function loadRoom(roomId, customSpawn = null) {
         if (engine.climb) { world[engine.currentRoomId].setSolid(true); engine.climb = null; }
         engine.ending = false; // a loaded game starts with free hands
-        engine.party = engine.egg = engine.film = null;
+        engine.party = engine.egg = engine.film = engine.divers = null;
         if (roomId === 'rishpon' && flags.starPlaced) roomId = 'party'; // from now on Reut is at his parents', with everybody
         const room = ROOMS[roomId];
         if (!room) return;
@@ -9933,6 +10009,7 @@
         if (engine.party) updateParty(dt);
         if (engine.climb) updateClimb(dt);
         if (engine.egg) updateEgg(dt);
+        if (engine.divers) updateDivers(dt);
         if (engine.film) { engine.film.t += dt; engine.film.since += dt; }
         // The play is ready but nobody opened the curtain (he was interrupted, or the game was saved just then)
         if (engine.currentRoomId === 'school' && flags.scriptOrdered && flags.stageLight >= 3 && !flags.curtainOpen
@@ -10429,7 +10506,7 @@
     // a sheet in one row (see frameNow) and the painted thing itself moves.
     const RESULT_ART = [
         { room: 'studio', when: () => true, file: 'studio-bar-gone' /* painted on the floor there, but it stands in the workshop */, x: 120.93, y: 312.19, w: 40.93, h: 16.88 },
-        { room: 'kilkenny', when: () => flags.hazelNoteFound, file: 'kilkenny-2-photo-off', x: 97, y: 68, w: 88, h: 74 },
+        { room: 'kilkenny', when: () => flags.hazelNoteFound, file: 'kilkenny-bare-wall', x: 90, y: 62, w: 100, h: 86 },
         { room: 'kilkenny', when: () => flags.hazelNoteFound, file: 'kilkenny-2-photo-floor', after: 1, x: 150, y: 226, w: 64, h: 55 },
         { room: 'kilkenny', when: () => flags.blankPageFound, file: 'kilkenny-2-drawer-frames', fw: 140, fh: 76, fps: 7, seq: [0, 1, 2, 3], end: 3, x: 90, y: 186, w: 70, h: 38 },
         { room: 'home', when: () => flags.notesTaken, file: 'home-mantel-empty', x: 297, y: 124, w: 32, h: 13 },
@@ -10680,8 +10757,11 @@
         kilkenny(time) {
             // The family, in the frame on the wall
             if (!flags.hazelNoteFound && art('kilkenny-family')) ctx.drawImage(art('kilkenny-family'), 112, 83, 55, 45);
+            // The room was painted with the lamp on: this is the same lamp, switched off. Its piece of wall has the frame's edge in it, or hasn't.
+            const off = art(flags.hazelNoteFound ? 'kilkenny-lamp-off-bare' : 'kilkenny-lamp-off');
+            if (!flags.lampOn && off) ctx.drawImage(off, 52, 60, off.width / 2, off.height / 2);
             // The photograph comes off its nail and is set down
-            const down = sinceIt('kilkenny-2-photo-off', flags.hazelNoteFound, time), photo = art('kilkenny-family-frames');
+            const down = sinceIt('kilkenny-bare-wall', flags.hazelNoteFound, time), photo = art('kilkenny-family-frames');
             if (down < 1 && photo) {
                 const [i, k, from, to] = down < 0.3 ? [0, down / 0.3, [139.4, 105.4], [139, 99]] : down < 0.8 ? [1, (down - 0.3) / 0.5, [139, 99], [170, 200]] : [2, (down - 0.8) / 0.2, [170, 200], [182, 248]];
                 ctx.drawImage(photo, i * 184, 0, 184, 148, from[0] + (to[0] - from[0]) * k - 46, from[1] + (to[1] - from[1]) * k - 37, 92, 74);
@@ -10696,9 +10776,6 @@
             // Arthur's drawing of 1958 stands on the easel, over the landscape that was painted there
             const easel = art('kilkenny-easel-arthur');
             if (easel) ctx.drawImage(easel, 6, 146, 46, 57);
-            // The room was painted with the lamp on: this is the same lamp, switched off
-            const off = art('kilkenny-lamp-off');
-            if (!flags.lampOn && off) ctx.drawImage(off, 52, 60, off.width / 2, off.height / 2);
         },
         liliesleaf(time) {
             for (let i = 0; i < 14; i++) { const q = (time * (0.05 + (i % 3) * 0.012) + i * 0.19) % 1; px((i * 43) % 130 + q * 46 + Math.sin(q * 9 + i) * 7, 60 + (i * 11) % 60 + q * 150, 2.5, 1.8, `rgba(178, 132, 240, ${Math.min(1, (1 - q) * 4)})`); }
@@ -10998,7 +11075,7 @@
                 if (fish) { ctx.save(); ctx.beginPath(); ctx.rect(280, 0, 360, 258); ctx.clip(); ctx.drawImage(fish, 144 * Math.min(3, Math.floor(q * 4)), 0, 144, 128, x - 36, y - 32, 72, 64); ctx.restore(); }
             }
             if (q >= 0 && q < 1.3) for (const [sx, s] of [[342, q], [414, q - 0.95]]) if (s > 0 && s < 0.35) for (let i = 0; i < 9; i++) px(sx + (i - 4) * s * 34, 257 - Math.sin(s / 0.35 * Math.PI) * (6 + (i * 5) % 14), 2, 3, '#dbeafe');
-            if (!flags.lensFound && q > 1.3 && time % 6 < 2.6) { const x = 330 + (time % 6) * 26; prop('dolphin-fin', x - 14, 240, 46.0, 17.5);  }
+            if (!flags.lensFound && !engine.divers && q > 1.3 && time % 6 < 2.6) { const x = 330 + (time % 6) * 26; prop('dolphin-fin', x - 14, 240, 46.0, 17.5);  }
         },
         bezalel(time) { drawChest(time); },
         party(time) { // the little lights in the vine, the lamp by the door, and the stars
